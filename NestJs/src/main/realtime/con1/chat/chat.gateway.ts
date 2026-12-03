@@ -1,5 +1,6 @@
 import {
   ConnectedSocket,
+  Ack,
   MessageBody,
   SubscribeMessage,
   WebSocketGateway,
@@ -68,17 +69,23 @@ export class ChatGateway {
   async handleDeleteMessage(
     @ConnectedSocket() client: Socket,
     @MessageBody() data: { messageId: string; roomUuid: string },
+    @Ack() acknowledge: (result: { success: boolean }) => void,
   ) {
-    const deletedMessage = await this.chatService.deleteMessage(
-      data.messageId,
-      data.roomUuid,
-      this.getUserId(client),
-    );
+    try {
+      const deletedMessage = await this.chatService.deleteMessage(
+        data.messageId,
+        data.roomUuid,
+        this.getUserId(client),
+      );
 
-    this.server.to(deletedMessage.roomUuid).emit('messageDeleted', {
-      messageId: deletedMessage.messageId,
-      roomUuid: deletedMessage.roomUuid,
-    });
+      this.server.to(deletedMessage.roomUuid).emit('messageDeleted', {
+        messageId: deletedMessage.messageId,
+        roomUuid: deletedMessage.roomUuid,
+      });
+      acknowledge({ success: true });
+    } catch {
+      acknowledge({ success: false });
+    }
   }
 
   private getUserId(client: Socket): string {

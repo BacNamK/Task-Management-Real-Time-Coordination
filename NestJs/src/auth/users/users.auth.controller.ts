@@ -7,7 +7,7 @@ import {
   Query,
 } from '@nestjs/common';
 import { UsersRepository } from '../../main/users/users.Repository.js';
-import { EnsureUserDto } from './ensure-user.dto.js';
+import { EnsureUserDto, RecordLoginDto } from './ensure-user.dto.js';
 
 @Controller('auth/users')
 export class UsersAuthController {
@@ -57,5 +57,15 @@ export class UsersAuthController {
       image: user.avatar,
       role: user.roleUsers[0]?.role.roleName,
     };
+  }
+
+  @Post('/login')
+  async recordLogin(@Body() body: RecordLoginDto) {
+    await this.usersRepository.recordLogin(
+      body.email,
+      body.provider,
+      body.providerAccountId,
+    );
+    return { ok: true };
   }
 }

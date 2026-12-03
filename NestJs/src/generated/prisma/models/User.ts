@@ -239,6 +239,7 @@ export type UserWhereInput = {
   notification?: Prisma.NotificationListRelationFilter
   actionrequest?: Prisma.ActionRequestListRelationFilter
   notificationReceipts?: Prisma.NotificationReceiptListRelationFilter
+  quickTasks?: Prisma.QuickTaskListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -263,6 +264,7 @@ export type UserOrderByWithRelationInput = {
   notification?: Prisma.NotificationOrderByRelationAggregateInput
   actionrequest?: Prisma.ActionRequestOrderByRelationAggregateInput
   notificationReceipts?: Prisma.NotificationReceiptOrderByRelationAggregateInput
+  quickTasks?: Prisma.QuickTaskOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -290,6 +292,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   notification?: Prisma.NotificationListRelationFilter
   actionrequest?: Prisma.ActionRequestListRelationFilter
   notificationReceipts?: Prisma.NotificationReceiptListRelationFilter
+  quickTasks?: Prisma.QuickTaskListRelationFilter
 }, "id" | "uuid" | "name" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -340,6 +343,7 @@ export type UserCreateInput = {
   notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  quickTasks?: Prisma.QuickTaskCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -364,6 +368,7 @@ export type UserUncheckedCreateInput = {
   notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  quickTasks?: Prisma.QuickTaskUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -388,6 +393,7 @@ export type UserUpdateInput = {
   notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  quickTasks?: Prisma.QuickTaskUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -412,6 +418,7 @@ export type UserUncheckedUpdateInput = {
   notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  quickTasks?: Prisma.QuickTaskUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -592,6 +599,20 @@ export type UserUpdateOneWithoutTaskNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTaskInput, Prisma.UserUpdateWithoutTaskInput>, Prisma.UserUncheckedUpdateWithoutTaskInput>
 }
 
+export type UserCreateNestedOneWithoutQuickTasksInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutQuickTasksInput, Prisma.UserUncheckedCreateWithoutQuickTasksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutQuickTasksInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutQuickTasksNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutQuickTasksInput, Prisma.UserUncheckedCreateWithoutQuickTasksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutQuickTasksInput
+  upsert?: Prisma.UserUpsertWithoutQuickTasksInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutQuickTasksInput, Prisma.UserUpdateWithoutQuickTasksInput>, Prisma.UserUncheckedUpdateWithoutQuickTasksInput>
+}
+
 export type UserCreateNestedOneWithoutCommentsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutCommentsInput, Prisma.UserUncheckedCreateWithoutCommentsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommentsInput
@@ -739,6 +760,7 @@ export type UserCreateWithoutRoleUsersInput = {
   notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  quickTasks?: Prisma.QuickTaskCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRoleUsersInput = {
@@ -762,6 +784,7 @@ export type UserUncheckedCreateWithoutRoleUsersInput = {
   notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  quickTasks?: Prisma.QuickTaskUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRoleUsersInput = {
@@ -801,6 +824,7 @@ export type UserUpdateWithoutRoleUsersInput = {
   notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  quickTasks?: Prisma.QuickTaskUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRoleUsersInput = {
@@ -824,6 +848,7 @@ export type UserUncheckedUpdateWithoutRoleUsersInput = {
   notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  quickTasks?: Prisma.QuickTaskUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSessionInput = {
@@ -847,6 +872,7 @@ export type UserCreateWithoutSessionInput = {
   notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  quickTasks?: Prisma.QuickTaskCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionInput = {
@@ -870,6 +896,7 @@ export type UserUncheckedCreateWithoutSessionInput = {
   notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  quickTasks?: Prisma.QuickTaskUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionInput = {
@@ -909,6 +936,7 @@ export type UserUpdateWithoutSessionInput = {
   notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  quickTasks?: Prisma.QuickTaskUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionInput = {
@@ -932,6 +960,7 @@ export type UserUncheckedUpdateWithoutSessionInput = {
   notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  quickTasks?: Prisma.QuickTaskUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAccountsInput = {
@@ -955,6 +984,7 @@ export type UserCreateWithoutAccountsInput = {
   notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  quickTasks?: Prisma.QuickTaskCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAccountsInput = {
@@ -978,6 +1008,7 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  quickTasks?: Prisma.QuickTaskUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAccountsInput = {
@@ -1017,6 +1048,7 @@ export type UserUpdateWithoutAccountsInput = {
   notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  quickTasks?: Prisma.QuickTaskUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -1040,6 +1072,7 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  quickTasks?: Prisma.QuickTaskUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutProjectMembersInput = {
@@ -1063,6 +1096,7 @@ export type UserCreateWithoutProjectMembersInput = {
   notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  quickTasks?: Prisma.QuickTaskCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutProjectMembersInput = {
@@ -1086,6 +1120,7 @@ export type UserUncheckedCreateWithoutProjectMembersInput = {
   notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  quickTasks?: Prisma.QuickTaskUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutProjectMembersInput = {
@@ -1125,6 +1160,7 @@ export type UserUpdateWithoutProjectMembersInput = {
   notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  quickTasks?: Prisma.QuickTaskUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProjectMembersInput = {
@@ -1148,6 +1184,7 @@ export type UserUncheckedUpdateWithoutProjectMembersInput = {
   notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  quickTasks?: Prisma.QuickTaskUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCreatedTasksInput = {
@@ -1171,6 +1208,7 @@ export type UserCreateWithoutCreatedTasksInput = {
   notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  quickTasks?: Prisma.QuickTaskCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedTasksInput = {
@@ -1194,6 +1232,7 @@ export type UserUncheckedCreateWithoutCreatedTasksInput = {
   notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  quickTasks?: Prisma.QuickTaskUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedTasksInput = {
@@ -1222,6 +1261,7 @@ export type UserCreateWithoutTaskInput = {
   notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  quickTasks?: Prisma.QuickTaskCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTaskInput = {
@@ -1245,6 +1285,7 @@ export type UserUncheckedCreateWithoutTaskInput = {
   notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  quickTasks?: Prisma.QuickTaskUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTaskInput = {
@@ -1284,6 +1325,7 @@ export type UserUpdateWithoutCreatedTasksInput = {
   notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  quickTasks?: Prisma.QuickTaskUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedTasksInput = {
@@ -1307,6 +1349,7 @@ export type UserUncheckedUpdateWithoutCreatedTasksInput = {
   notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  quickTasks?: Prisma.QuickTaskUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutTaskInput = {
@@ -1341,6 +1384,7 @@ export type UserUpdateWithoutTaskInput = {
   notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  quickTasks?: Prisma.QuickTaskUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTaskInput = {
@@ -1359,6 +1403,119 @@ export type UserUncheckedUpdateWithoutTaskInput = {
   files?: Prisma.FilesUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
   session?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentsUncheckedUpdateManyWithoutUserNestedInput
+  imageAndVideos?: Prisma.ImageAndVideoUncheckedUpdateManyWithoutUserNestedInput
+  notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  quickTasks?: Prisma.QuickTaskUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutQuickTasksInput = {
+  id?: bigint | number
+  uuid?: string
+  name: string
+  email: string
+  avatar?: string | null
+  createdAt?: Date | string
+  roleUsers?: Prisma.RoleUserSysCreateNestedManyWithoutUserInput
+  projectMembers?: Prisma.projectMemberCreateNestedManyWithoutUserInput
+  createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.AssigneedsCreateNestedManyWithoutUserInput
+  messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  chatRoomParticipants?: Prisma.ChatRoomParticipantCreateNestedManyWithoutUserInput
+  files?: Prisma.FilesCreateNestedManyWithoutUserInput
+  accounts?: Prisma.OAuthAccountCreateNestedManyWithoutUserInput
+  session?: Prisma.SessionCreateNestedManyWithoutUserInput
+  task?: Prisma.TaskCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentsCreateNestedManyWithoutUserInput
+  imageAndVideos?: Prisma.ImageAndVideoCreateNestedManyWithoutUserInput
+  notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+}
+
+export type UserUncheckedCreateWithoutQuickTasksInput = {
+  id?: bigint | number
+  uuid?: string
+  name: string
+  email: string
+  avatar?: string | null
+  createdAt?: Date | string
+  roleUsers?: Prisma.RoleUserSysUncheckedCreateNestedManyWithoutUserInput
+  projectMembers?: Prisma.projectMemberUncheckedCreateNestedManyWithoutUserInput
+  createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutUserInput
+  messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  chatRoomParticipants?: Prisma.ChatRoomParticipantUncheckedCreateNestedManyWithoutUserInput
+  files?: Prisma.FilesUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.OAuthAccountUncheckedCreateNestedManyWithoutUserInput
+  session?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  task?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutUserInput
+  imageAndVideos?: Prisma.ImageAndVideoUncheckedCreateNestedManyWithoutUserInput
+  notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+}
+
+export type UserCreateOrConnectWithoutQuickTasksInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutQuickTasksInput, Prisma.UserUncheckedCreateWithoutQuickTasksInput>
+}
+
+export type UserUpsertWithoutQuickTasksInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutQuickTasksInput, Prisma.UserUncheckedUpdateWithoutQuickTasksInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutQuickTasksInput, Prisma.UserUncheckedCreateWithoutQuickTasksInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutQuickTasksInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutQuickTasksInput, Prisma.UserUncheckedUpdateWithoutQuickTasksInput>
+}
+
+export type UserUpdateWithoutQuickTasksInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roleUsers?: Prisma.RoleUserSysUpdateManyWithoutUserNestedInput
+  projectMembers?: Prisma.projectMemberUpdateManyWithoutUserNestedInput
+  createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.AssigneedsUpdateManyWithoutUserNestedInput
+  messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  chatRoomParticipants?: Prisma.ChatRoomParticipantUpdateManyWithoutUserNestedInput
+  files?: Prisma.FilesUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.OAuthAccountUpdateManyWithoutUserNestedInput
+  session?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  task?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentsUpdateManyWithoutUserNestedInput
+  imageAndVideos?: Prisma.ImageAndVideoUpdateManyWithoutUserNestedInput
+  notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+}
+
+export type UserUncheckedUpdateWithoutQuickTasksInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roleUsers?: Prisma.RoleUserSysUncheckedUpdateManyWithoutUserNestedInput
+  projectMembers?: Prisma.projectMemberUncheckedUpdateManyWithoutUserNestedInput
+  createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.AssigneedsUncheckedUpdateManyWithoutUserNestedInput
+  messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  chatRoomParticipants?: Prisma.ChatRoomParticipantUncheckedUpdateManyWithoutUserNestedInput
+  files?: Prisma.FilesUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
+  session?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  task?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutUserNestedInput
   imageAndVideos?: Prisma.ImageAndVideoUncheckedUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
@@ -1387,6 +1544,7 @@ export type UserCreateWithoutCommentsInput = {
   notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  quickTasks?: Prisma.QuickTaskCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCommentsInput = {
@@ -1410,6 +1568,7 @@ export type UserUncheckedCreateWithoutCommentsInput = {
   notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  quickTasks?: Prisma.QuickTaskUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCommentsInput = {
@@ -1449,6 +1608,7 @@ export type UserUpdateWithoutCommentsInput = {
   notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  quickTasks?: Prisma.QuickTaskUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCommentsInput = {
@@ -1472,6 +1632,7 @@ export type UserUncheckedUpdateWithoutCommentsInput = {
   notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  quickTasks?: Prisma.QuickTaskUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutFilesInput = {
@@ -1495,6 +1656,7 @@ export type UserCreateWithoutFilesInput = {
   notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  quickTasks?: Prisma.QuickTaskCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutFilesInput = {
@@ -1518,6 +1680,7 @@ export type UserUncheckedCreateWithoutFilesInput = {
   notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  quickTasks?: Prisma.QuickTaskUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutFilesInput = {
@@ -1557,6 +1720,7 @@ export type UserUpdateWithoutFilesInput = {
   notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  quickTasks?: Prisma.QuickTaskUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFilesInput = {
@@ -1580,6 +1744,7 @@ export type UserUncheckedUpdateWithoutFilesInput = {
   notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  quickTasks?: Prisma.QuickTaskUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutImageAndVideosInput = {
@@ -1603,6 +1768,7 @@ export type UserCreateWithoutImageAndVideosInput = {
   notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  quickTasks?: Prisma.QuickTaskCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutImageAndVideosInput = {
@@ -1626,6 +1792,7 @@ export type UserUncheckedCreateWithoutImageAndVideosInput = {
   notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  quickTasks?: Prisma.QuickTaskUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutImageAndVideosInput = {
@@ -1665,6 +1832,7 @@ export type UserUpdateWithoutImageAndVideosInput = {
   notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  quickTasks?: Prisma.QuickTaskUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutImageAndVideosInput = {
@@ -1688,6 +1856,7 @@ export type UserUncheckedUpdateWithoutImageAndVideosInput = {
   notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  quickTasks?: Prisma.QuickTaskUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAssignedTasksInput = {
@@ -1711,6 +1880,7 @@ export type UserCreateWithoutAssignedTasksInput = {
   notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  quickTasks?: Prisma.QuickTaskCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAssignedTasksInput = {
@@ -1734,6 +1904,7 @@ export type UserUncheckedCreateWithoutAssignedTasksInput = {
   notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  quickTasks?: Prisma.QuickTaskUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAssignedTasksInput = {
@@ -1773,6 +1944,7 @@ export type UserUpdateWithoutAssignedTasksInput = {
   notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  quickTasks?: Prisma.QuickTaskUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedTasksInput = {
@@ -1796,6 +1968,7 @@ export type UserUncheckedUpdateWithoutAssignedTasksInput = {
   notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  quickTasks?: Prisma.QuickTaskUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutMessagesInput = {
@@ -1819,6 +1992,7 @@ export type UserCreateWithoutMessagesInput = {
   notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  quickTasks?: Prisma.QuickTaskCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMessagesInput = {
@@ -1842,6 +2016,7 @@ export type UserUncheckedCreateWithoutMessagesInput = {
   notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  quickTasks?: Prisma.QuickTaskUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMessagesInput = {
@@ -1881,6 +2056,7 @@ export type UserUpdateWithoutMessagesInput = {
   notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  quickTasks?: Prisma.QuickTaskUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMessagesInput = {
@@ -1904,6 +2080,7 @@ export type UserUncheckedUpdateWithoutMessagesInput = {
   notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  quickTasks?: Prisma.QuickTaskUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutChatRoomParticipantsInput = {
@@ -1927,6 +2104,7 @@ export type UserCreateWithoutChatRoomParticipantsInput = {
   notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  quickTasks?: Prisma.QuickTaskCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutChatRoomParticipantsInput = {
@@ -1950,6 +2128,7 @@ export type UserUncheckedCreateWithoutChatRoomParticipantsInput = {
   notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  quickTasks?: Prisma.QuickTaskUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutChatRoomParticipantsInput = {
@@ -1989,6 +2168,7 @@ export type UserUpdateWithoutChatRoomParticipantsInput = {
   notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  quickTasks?: Prisma.QuickTaskUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutChatRoomParticipantsInput = {
@@ -2012,6 +2192,7 @@ export type UserUncheckedUpdateWithoutChatRoomParticipantsInput = {
   notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  quickTasks?: Prisma.QuickTaskUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutNotificationInput = {
@@ -2035,6 +2216,7 @@ export type UserCreateWithoutNotificationInput = {
   imageAndVideos?: Prisma.ImageAndVideoCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  quickTasks?: Prisma.QuickTaskCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutNotificationInput = {
@@ -2058,6 +2240,7 @@ export type UserUncheckedCreateWithoutNotificationInput = {
   imageAndVideos?: Prisma.ImageAndVideoUncheckedCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  quickTasks?: Prisma.QuickTaskUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutNotificationInput = {
@@ -2097,6 +2280,7 @@ export type UserUpdateWithoutNotificationInput = {
   imageAndVideos?: Prisma.ImageAndVideoUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  quickTasks?: Prisma.QuickTaskUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationInput = {
@@ -2120,6 +2304,7 @@ export type UserUncheckedUpdateWithoutNotificationInput = {
   imageAndVideos?: Prisma.ImageAndVideoUncheckedUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  quickTasks?: Prisma.QuickTaskUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutNotificationReceiptsInput = {
@@ -2143,6 +2328,7 @@ export type UserCreateWithoutNotificationReceiptsInput = {
   imageAndVideos?: Prisma.ImageAndVideoCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
+  quickTasks?: Prisma.QuickTaskCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutNotificationReceiptsInput = {
@@ -2166,6 +2352,7 @@ export type UserUncheckedCreateWithoutNotificationReceiptsInput = {
   imageAndVideos?: Prisma.ImageAndVideoUncheckedCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
+  quickTasks?: Prisma.QuickTaskUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutNotificationReceiptsInput = {
@@ -2205,6 +2392,7 @@ export type UserUpdateWithoutNotificationReceiptsInput = {
   imageAndVideos?: Prisma.ImageAndVideoUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
+  quickTasks?: Prisma.QuickTaskUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationReceiptsInput = {
@@ -2228,6 +2416,7 @@ export type UserUncheckedUpdateWithoutNotificationReceiptsInput = {
   imageAndVideos?: Prisma.ImageAndVideoUncheckedUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
+  quickTasks?: Prisma.QuickTaskUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutActionrequestInput = {
@@ -2251,6 +2440,7 @@ export type UserCreateWithoutActionrequestInput = {
   imageAndVideos?: Prisma.ImageAndVideoCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  quickTasks?: Prisma.QuickTaskCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutActionrequestInput = {
@@ -2274,6 +2464,7 @@ export type UserUncheckedCreateWithoutActionrequestInput = {
   imageAndVideos?: Prisma.ImageAndVideoUncheckedCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  quickTasks?: Prisma.QuickTaskUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutActionrequestInput = {
@@ -2313,6 +2504,7 @@ export type UserUpdateWithoutActionrequestInput = {
   imageAndVideos?: Prisma.ImageAndVideoUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  quickTasks?: Prisma.QuickTaskUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutActionrequestInput = {
@@ -2336,6 +2528,7 @@ export type UserUncheckedUpdateWithoutActionrequestInput = {
   imageAndVideos?: Prisma.ImageAndVideoUncheckedUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  quickTasks?: Prisma.QuickTaskUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -2359,6 +2552,7 @@ export type UserCountOutputType = {
   notification: number
   actionrequest: number
   notificationReceipts: number
+  quickTasks: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2377,6 +2571,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   notification?: boolean | UserCountOutputTypeCountNotificationArgs
   actionrequest?: boolean | UserCountOutputTypeCountActionrequestArgs
   notificationReceipts?: boolean | UserCountOutputTypeCountNotificationReceiptsArgs
+  quickTasks?: boolean | UserCountOutputTypeCountQuickTasksArgs
 }
 
 /**
@@ -2494,6 +2689,13 @@ export type UserCountOutputTypeCountNotificationReceiptsArgs<ExtArgs extends run
   where?: Prisma.NotificationReceiptWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountQuickTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.QuickTaskWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2517,6 +2719,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   notification?: boolean | Prisma.User$notificationArgs<ExtArgs>
   actionrequest?: boolean | Prisma.User$actionrequestArgs<ExtArgs>
   notificationReceipts?: boolean | Prisma.User$notificationReceiptsArgs<ExtArgs>
+  quickTasks?: boolean | Prisma.User$quickTasksArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -2564,6 +2767,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   notification?: boolean | Prisma.User$notificationArgs<ExtArgs>
   actionrequest?: boolean | Prisma.User$actionrequestArgs<ExtArgs>
   notificationReceipts?: boolean | Prisma.User$notificationReceiptsArgs<ExtArgs>
+  quickTasks?: boolean | Prisma.User$quickTasksArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -2587,6 +2791,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     notification: Prisma.$NotificationPayload<ExtArgs>[]
     actionrequest: Prisma.$ActionRequestPayload<ExtArgs>[]
     notificationReceipts: Prisma.$NotificationReceiptPayload<ExtArgs>[]
+    quickTasks: Prisma.$QuickTaskPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: bigint
@@ -3004,6 +3209,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   notification<T extends Prisma.User$notificationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   actionrequest<T extends Prisma.User$actionrequestArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$actionrequestArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActionRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notificationReceipts<T extends Prisma.User$notificationReceiptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationReceiptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationReceiptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  quickTasks<T extends Prisma.User$quickTasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$quickTasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuickTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3789,6 +3995,30 @@ export type User$notificationReceiptsArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.NotificationReceiptScalarFieldEnum | Prisma.NotificationReceiptScalarFieldEnum[]
+}
+
+/**
+ * User.quickTasks
+ */
+export type User$quickTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the QuickTask
+   */
+  select?: Prisma.QuickTaskSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the QuickTask
+   */
+  omit?: Prisma.QuickTaskOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuickTaskInclude<ExtArgs> | null
+  where?: Prisma.QuickTaskWhereInput
+  orderBy?: Prisma.QuickTaskOrderByWithRelationInput | Prisma.QuickTaskOrderByWithRelationInput[]
+  cursor?: Prisma.QuickTaskWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.QuickTaskScalarFieldEnum | Prisma.QuickTaskScalarFieldEnum[]
 }
 
 /**

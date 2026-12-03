@@ -148,12 +148,48 @@ export class NotificationRepository {
             title: `You have been assigned to task /${task.title}/.`,
             entityType: 'TASK',
             entityId: task.id.toString(),
-            metadata: { link: link, target: task.title },
+            metadata: { path: link, link, target: task.title },
             receipts: {
               create: { recipientId: BigInt(recipientId) },
             },
           },
-          include: { receipts: { select: { recipientId: true } } },
+          include: {
+            receipts: { select: { recipientId: true } },
+            user: { select: { name: true, avatar: true } },
+          },
+        }),
+      ),
+    );
+  }
+
+  async notificationStageChanged(
+    actorId: string,
+    task: { id: bigint | string; title: string },
+    assigneeIds: string[],
+    fromStage: number | null,
+    toStage: number,
+    path: string | null,
+  ) {
+    const recipients = [...new Set(assigneeIds)];
+    if (!recipients.length) return;
+
+    return prisma.$transaction(
+      recipients.map((recipientId) =>
+        prisma.notification.create({
+          data: {
+            type: 'TASK_UPDATED',
+            actorId: BigInt(actorId),
+            title: `Task /${task.title}/ moved to a different stage.`,
+            message: `Stage changed from ${fromStage ?? 'Queue'} to ${toStage}.`,
+            entityType: 'TASK',
+            entityId: task.id.toString(),
+            metadata: { path, target: task.title, fromStage, toStage },
+            receipts: { create: { recipientId: BigInt(recipientId) } },
+          },
+          include: {
+            receipts: { select: { recipientId: true } },
+            user: { select: { name: true, avatar: true } },
+          },
         }),
       ),
     );

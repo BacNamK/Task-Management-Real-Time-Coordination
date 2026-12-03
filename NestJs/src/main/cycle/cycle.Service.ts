@@ -7,10 +7,10 @@ export class CycleService {
 
   async create(boardId: string) {
     if (!boardId) return;
-    this.cycleRepository.create(BigInt(boardId));
+    return await this.cycleRepository.create(BigInt(boardId));
   }
   async update(cycleId: string, columns: any) {
     if (!cycleId) return;
-    this.cycleRepository.updateColumns(cycleId, columns);
+    return await this.cycleRepository.updateColumns(cycleId, columns);
   }
 }

@@ -18,12 +18,12 @@ export class CycleController {
   ) {}
   @Post('/add')
   async create(@Query('boardId') boardId: string) {
-    this.Service.create(boardId);
+    return await this.Service.create(boardId);
   }
 
   @Put('/put/:id')
   async put(@Body() body: any, @Param('id') cycleId: string) {
-    this.Service.update(cycleId, body);
+    return await this.Service.update(cycleId, body);
   }
 
   @Delete('/delete/:id')

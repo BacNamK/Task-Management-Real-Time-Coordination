@@ -61,6 +61,8 @@ export class ConnectionOne
       typeof userId === 'string'
         ? await this.projectRepository.returnProjectsMemberUuid(userId)
         : [];
-    this.server.to(projectUuids).emit('userOff', userId);
+    if (!hasOtherConnections) {
+      this.server.to(projectUuids).emit('userOff', userId);
+    }
   }
 }

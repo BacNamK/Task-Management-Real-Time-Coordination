@@ -320,6 +320,7 @@ export type TaskWhereInput = {
   creator?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   cycle?: Prisma.XOR<Prisma.CycleNullableScalarRelationFilter, Prisma.CycleWhereInput> | null
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  quickTasks?: Prisma.QuickTaskListRelationFilter
 }
 
 export type TaskOrderByWithRelationInput = {
@@ -345,6 +346,7 @@ export type TaskOrderByWithRelationInput = {
   creator?: Prisma.UserOrderByWithRelationInput
   cycle?: Prisma.CycleOrderByWithRelationInput
   user?: Prisma.UserOrderByWithRelationInput
+  quickTasks?: Prisma.QuickTaskOrderByRelationAggregateInput
 }
 
 export type TaskWhereUniqueInput = Prisma.AtLeast<{
@@ -373,6 +375,7 @@ export type TaskWhereUniqueInput = Prisma.AtLeast<{
   creator?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   cycle?: Prisma.XOR<Prisma.CycleNullableScalarRelationFilter, Prisma.CycleWhereInput> | null
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  quickTasks?: Prisma.QuickTaskListRelationFilter
 }, "id" | "uuid">
 
 export type TaskOrderByWithAggregationInput = {
@@ -436,6 +439,7 @@ export type TaskCreateInput = {
   creator: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
   cycle?: Prisma.CycleCreateNestedOneWithoutTasksInput
   user?: Prisma.UserCreateNestedOneWithoutTaskInput
+  quickTasks?: Prisma.QuickTaskCreateNestedManyWithoutTaskInput
 }
 
 export type TaskUncheckedCreateInput = {
@@ -457,6 +461,7 @@ export type TaskUncheckedCreateInput = {
   files?: Prisma.FilesUncheckedCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutTaskInput
   tags?: Prisma.TaskTagUncheckedCreateNestedManyWithoutTaskInput
+  quickTasks?: Prisma.QuickTaskUncheckedCreateNestedManyWithoutTaskInput
 }
 
 export type TaskUpdateInput = {
@@ -478,6 +483,7 @@ export type TaskUpdateInput = {
   creator?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
   cycle?: Prisma.CycleUpdateOneWithoutTasksNestedInput
   user?: Prisma.UserUpdateOneWithoutTaskNestedInput
+  quickTasks?: Prisma.QuickTaskUpdateManyWithoutTaskNestedInput
 }
 
 export type TaskUncheckedUpdateInput = {
@@ -499,6 +505,7 @@ export type TaskUncheckedUpdateInput = {
   files?: Prisma.FilesUncheckedUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutTaskNestedInput
   tags?: Prisma.TaskTagUncheckedUpdateManyWithoutTaskNestedInput
+  quickTasks?: Prisma.QuickTaskUncheckedUpdateManyWithoutTaskNestedInput
 }
 
 export type TaskCreateManyInput = {
@@ -810,6 +817,20 @@ export type NullableBigIntFieldUpdateOperationsInput = {
   divide?: bigint | number
 }
 
+export type TaskCreateNestedOneWithoutQuickTasksInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutQuickTasksInput, Prisma.TaskUncheckedCreateWithoutQuickTasksInput>
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutQuickTasksInput
+  connect?: Prisma.TaskWhereUniqueInput
+}
+
+export type TaskUpdateOneRequiredWithoutQuickTasksNestedInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutQuickTasksInput, Prisma.TaskUncheckedCreateWithoutQuickTasksInput>
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutQuickTasksInput
+  upsert?: Prisma.TaskUpsertWithoutQuickTasksInput
+  connect?: Prisma.TaskWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TaskUpdateToOneWithWhereWithoutQuickTasksInput, Prisma.TaskUpdateWithoutQuickTasksInput>, Prisma.TaskUncheckedUpdateWithoutQuickTasksInput>
+}
+
 export type TaskCreateNestedOneWithoutTagsInput = {
   create?: Prisma.XOR<Prisma.TaskCreateWithoutTagsInput, Prisma.TaskUncheckedCreateWithoutTagsInput>
   connectOrCreate?: Prisma.TaskCreateOrConnectWithoutTagsInput
@@ -884,6 +905,7 @@ export type TaskCreateWithoutCreatorInput = {
   board: Prisma.BoardCreateNestedOneWithoutTasksInput
   cycle?: Prisma.CycleCreateNestedOneWithoutTasksInput
   user?: Prisma.UserCreateNestedOneWithoutTaskInput
+  quickTasks?: Prisma.QuickTaskCreateNestedManyWithoutTaskInput
 }
 
 export type TaskUncheckedCreateWithoutCreatorInput = {
@@ -904,6 +926,7 @@ export type TaskUncheckedCreateWithoutCreatorInput = {
   files?: Prisma.FilesUncheckedCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutTaskInput
   tags?: Prisma.TaskTagUncheckedCreateNestedManyWithoutTaskInput
+  quickTasks?: Prisma.QuickTaskUncheckedCreateNestedManyWithoutTaskInput
 }
 
 export type TaskCreateOrConnectWithoutCreatorInput = {
@@ -934,6 +957,7 @@ export type TaskCreateWithoutUserInput = {
   board: Prisma.BoardCreateNestedOneWithoutTasksInput
   creator: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
   cycle?: Prisma.CycleCreateNestedOneWithoutTasksInput
+  quickTasks?: Prisma.QuickTaskCreateNestedManyWithoutTaskInput
 }
 
 export type TaskUncheckedCreateWithoutUserInput = {
@@ -954,6 +978,7 @@ export type TaskUncheckedCreateWithoutUserInput = {
   files?: Prisma.FilesUncheckedCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutTaskInput
   tags?: Prisma.TaskTagUncheckedCreateNestedManyWithoutTaskInput
+  quickTasks?: Prisma.QuickTaskUncheckedCreateNestedManyWithoutTaskInput
 }
 
 export type TaskCreateOrConnectWithoutUserInput = {
@@ -1036,6 +1061,7 @@ export type TaskCreateWithoutBoardInput = {
   creator: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
   cycle?: Prisma.CycleCreateNestedOneWithoutTasksInput
   user?: Prisma.UserCreateNestedOneWithoutTaskInput
+  quickTasks?: Prisma.QuickTaskCreateNestedManyWithoutTaskInput
 }
 
 export type TaskUncheckedCreateWithoutBoardInput = {
@@ -1056,6 +1082,7 @@ export type TaskUncheckedCreateWithoutBoardInput = {
   files?: Prisma.FilesUncheckedCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutTaskInput
   tags?: Prisma.TaskTagUncheckedCreateNestedManyWithoutTaskInput
+  quickTasks?: Prisma.QuickTaskUncheckedCreateNestedManyWithoutTaskInput
 }
 
 export type TaskCreateOrConnectWithoutBoardInput = {
@@ -1102,6 +1129,7 @@ export type TaskCreateWithoutCycleInput = {
   board: Prisma.BoardCreateNestedOneWithoutTasksInput
   creator: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
   user?: Prisma.UserCreateNestedOneWithoutTaskInput
+  quickTasks?: Prisma.QuickTaskCreateNestedManyWithoutTaskInput
 }
 
 export type TaskUncheckedCreateWithoutCycleInput = {
@@ -1122,6 +1150,7 @@ export type TaskUncheckedCreateWithoutCycleInput = {
   files?: Prisma.FilesUncheckedCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutTaskInput
   tags?: Prisma.TaskTagUncheckedCreateNestedManyWithoutTaskInput
+  quickTasks?: Prisma.QuickTaskUncheckedCreateNestedManyWithoutTaskInput
 }
 
 export type TaskCreateOrConnectWithoutCycleInput = {
@@ -1150,6 +1179,106 @@ export type TaskUpdateManyWithWhereWithoutCycleInput = {
   data: Prisma.XOR<Prisma.TaskUpdateManyMutationInput, Prisma.TaskUncheckedUpdateManyWithoutCycleInput>
 }
 
+export type TaskCreateWithoutQuickTasksInput = {
+  id?: bigint | number
+  uuid?: string
+  title: string
+  position: number
+  description?: string | null
+  isDelete?: boolean
+  priority?: number
+  createdAt?: Date | string
+  dueDate?: Date | string | null
+  updatedAt?: Date | string | null
+  assigneeds?: Prisma.AssigneedsCreateNestedManyWithoutTaskInput
+  files?: Prisma.FilesCreateNestedManyWithoutTaskInput
+  comments?: Prisma.CommentsCreateNestedManyWithoutTaskInput
+  tags?: Prisma.TaskTagCreateNestedManyWithoutTaskInput
+  board: Prisma.BoardCreateNestedOneWithoutTasksInput
+  creator: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
+  cycle?: Prisma.CycleCreateNestedOneWithoutTasksInput
+  user?: Prisma.UserCreateNestedOneWithoutTaskInput
+}
+
+export type TaskUncheckedCreateWithoutQuickTasksInput = {
+  id?: bigint | number
+  uuid?: string
+  title: string
+  position: number
+  description?: string | null
+  isDelete?: boolean
+  priority?: number
+  censorId?: bigint | number | null
+  createdAt?: Date | string
+  dueDate?: Date | string | null
+  updatedAt?: Date | string | null
+  creatorId: bigint | number
+  cycleId?: bigint | number | null
+  boardId: bigint | number
+  assigneeds?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutTaskInput
+  files?: Prisma.FilesUncheckedCreateNestedManyWithoutTaskInput
+  comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutTaskInput
+  tags?: Prisma.TaskTagUncheckedCreateNestedManyWithoutTaskInput
+}
+
+export type TaskCreateOrConnectWithoutQuickTasksInput = {
+  where: Prisma.TaskWhereUniqueInput
+  create: Prisma.XOR<Prisma.TaskCreateWithoutQuickTasksInput, Prisma.TaskUncheckedCreateWithoutQuickTasksInput>
+}
+
+export type TaskUpsertWithoutQuickTasksInput = {
+  update: Prisma.XOR<Prisma.TaskUpdateWithoutQuickTasksInput, Prisma.TaskUncheckedUpdateWithoutQuickTasksInput>
+  create: Prisma.XOR<Prisma.TaskCreateWithoutQuickTasksInput, Prisma.TaskUncheckedCreateWithoutQuickTasksInput>
+  where?: Prisma.TaskWhereInput
+}
+
+export type TaskUpdateToOneWithWhereWithoutQuickTasksInput = {
+  where?: Prisma.TaskWhereInput
+  data: Prisma.XOR<Prisma.TaskUpdateWithoutQuickTasksInput, Prisma.TaskUncheckedUpdateWithoutQuickTasksInput>
+}
+
+export type TaskUpdateWithoutQuickTasksInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assigneeds?: Prisma.AssigneedsUpdateManyWithoutTaskNestedInput
+  files?: Prisma.FilesUpdateManyWithoutTaskNestedInput
+  comments?: Prisma.CommentsUpdateManyWithoutTaskNestedInput
+  tags?: Prisma.TaskTagUpdateManyWithoutTaskNestedInput
+  board?: Prisma.BoardUpdateOneRequiredWithoutTasksNestedInput
+  creator?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
+  cycle?: Prisma.CycleUpdateOneWithoutTasksNestedInput
+  user?: Prisma.UserUpdateOneWithoutTaskNestedInput
+}
+
+export type TaskUncheckedUpdateWithoutQuickTasksInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
+  censorId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  creatorId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  assigneeds?: Prisma.AssigneedsUncheckedUpdateManyWithoutTaskNestedInput
+  files?: Prisma.FilesUncheckedUpdateManyWithoutTaskNestedInput
+  comments?: Prisma.CommentsUncheckedUpdateManyWithoutTaskNestedInput
+  tags?: Prisma.TaskTagUncheckedUpdateManyWithoutTaskNestedInput
+}
+
 export type TaskCreateWithoutTagsInput = {
   id?: bigint | number
   uuid?: string
@@ -1168,6 +1297,7 @@ export type TaskCreateWithoutTagsInput = {
   creator: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
   cycle?: Prisma.CycleCreateNestedOneWithoutTasksInput
   user?: Prisma.UserCreateNestedOneWithoutTaskInput
+  quickTasks?: Prisma.QuickTaskCreateNestedManyWithoutTaskInput
 }
 
 export type TaskUncheckedCreateWithoutTagsInput = {
@@ -1188,6 +1318,7 @@ export type TaskUncheckedCreateWithoutTagsInput = {
   assigneeds?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutTaskInput
   files?: Prisma.FilesUncheckedCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutTaskInput
+  quickTasks?: Prisma.QuickTaskUncheckedCreateNestedManyWithoutTaskInput
 }
 
 export type TaskCreateOrConnectWithoutTagsInput = {
@@ -1224,6 +1355,7 @@ export type TaskUpdateWithoutTagsInput = {
   creator?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
   cycle?: Prisma.CycleUpdateOneWithoutTasksNestedInput
   user?: Prisma.UserUpdateOneWithoutTaskNestedInput
+  quickTasks?: Prisma.QuickTaskUpdateManyWithoutTaskNestedInput
 }
 
 export type TaskUncheckedUpdateWithoutTagsInput = {
@@ -1244,6 +1376,7 @@ export type TaskUncheckedUpdateWithoutTagsInput = {
   assigneeds?: Prisma.AssigneedsUncheckedUpdateManyWithoutTaskNestedInput
   files?: Prisma.FilesUncheckedUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutTaskNestedInput
+  quickTasks?: Prisma.QuickTaskUncheckedUpdateManyWithoutTaskNestedInput
 }
 
 export type TaskCreateWithoutCommentsInput = {
@@ -1264,6 +1397,7 @@ export type TaskCreateWithoutCommentsInput = {
   creator: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
   cycle?: Prisma.CycleCreateNestedOneWithoutTasksInput
   user?: Prisma.UserCreateNestedOneWithoutTaskInput
+  quickTasks?: Prisma.QuickTaskCreateNestedManyWithoutTaskInput
 }
 
 export type TaskUncheckedCreateWithoutCommentsInput = {
@@ -1284,6 +1418,7 @@ export type TaskUncheckedCreateWithoutCommentsInput = {
   assigneeds?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutTaskInput
   files?: Prisma.FilesUncheckedCreateNestedManyWithoutTaskInput
   tags?: Prisma.TaskTagUncheckedCreateNestedManyWithoutTaskInput
+  quickTasks?: Prisma.QuickTaskUncheckedCreateNestedManyWithoutTaskInput
 }
 
 export type TaskCreateOrConnectWithoutCommentsInput = {
@@ -1320,6 +1455,7 @@ export type TaskUpdateWithoutCommentsInput = {
   creator?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
   cycle?: Prisma.CycleUpdateOneWithoutTasksNestedInput
   user?: Prisma.UserUpdateOneWithoutTaskNestedInput
+  quickTasks?: Prisma.QuickTaskUpdateManyWithoutTaskNestedInput
 }
 
 export type TaskUncheckedUpdateWithoutCommentsInput = {
@@ -1340,6 +1476,7 @@ export type TaskUncheckedUpdateWithoutCommentsInput = {
   assigneeds?: Prisma.AssigneedsUncheckedUpdateManyWithoutTaskNestedInput
   files?: Prisma.FilesUncheckedUpdateManyWithoutTaskNestedInput
   tags?: Prisma.TaskTagUncheckedUpdateManyWithoutTaskNestedInput
+  quickTasks?: Prisma.QuickTaskUncheckedUpdateManyWithoutTaskNestedInput
 }
 
 export type TaskCreateWithoutFilesInput = {
@@ -1360,6 +1497,7 @@ export type TaskCreateWithoutFilesInput = {
   creator: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
   cycle?: Prisma.CycleCreateNestedOneWithoutTasksInput
   user?: Prisma.UserCreateNestedOneWithoutTaskInput
+  quickTasks?: Prisma.QuickTaskCreateNestedManyWithoutTaskInput
 }
 
 export type TaskUncheckedCreateWithoutFilesInput = {
@@ -1380,6 +1518,7 @@ export type TaskUncheckedCreateWithoutFilesInput = {
   assigneeds?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutTaskInput
   tags?: Prisma.TaskTagUncheckedCreateNestedManyWithoutTaskInput
+  quickTasks?: Prisma.QuickTaskUncheckedCreateNestedManyWithoutTaskInput
 }
 
 export type TaskCreateOrConnectWithoutFilesInput = {
@@ -1416,6 +1555,7 @@ export type TaskUpdateWithoutFilesInput = {
   creator?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
   cycle?: Prisma.CycleUpdateOneWithoutTasksNestedInput
   user?: Prisma.UserUpdateOneWithoutTaskNestedInput
+  quickTasks?: Prisma.QuickTaskUpdateManyWithoutTaskNestedInput
 }
 
 export type TaskUncheckedUpdateWithoutFilesInput = {
@@ -1436,6 +1576,7 @@ export type TaskUncheckedUpdateWithoutFilesInput = {
   assigneeds?: Prisma.AssigneedsUncheckedUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutTaskNestedInput
   tags?: Prisma.TaskTagUncheckedUpdateManyWithoutTaskNestedInput
+  quickTasks?: Prisma.QuickTaskUncheckedUpdateManyWithoutTaskNestedInput
 }
 
 export type TaskCreateWithoutAssigneedsInput = {
@@ -1456,6 +1597,7 @@ export type TaskCreateWithoutAssigneedsInput = {
   creator: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
   cycle?: Prisma.CycleCreateNestedOneWithoutTasksInput
   user?: Prisma.UserCreateNestedOneWithoutTaskInput
+  quickTasks?: Prisma.QuickTaskCreateNestedManyWithoutTaskInput
 }
 
 export type TaskUncheckedCreateWithoutAssigneedsInput = {
@@ -1476,6 +1618,7 @@ export type TaskUncheckedCreateWithoutAssigneedsInput = {
   files?: Prisma.FilesUncheckedCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutTaskInput
   tags?: Prisma.TaskTagUncheckedCreateNestedManyWithoutTaskInput
+  quickTasks?: Prisma.QuickTaskUncheckedCreateNestedManyWithoutTaskInput
 }
 
 export type TaskCreateOrConnectWithoutAssigneedsInput = {
@@ -1512,6 +1655,7 @@ export type TaskUpdateWithoutAssigneedsInput = {
   creator?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
   cycle?: Prisma.CycleUpdateOneWithoutTasksNestedInput
   user?: Prisma.UserUpdateOneWithoutTaskNestedInput
+  quickTasks?: Prisma.QuickTaskUpdateManyWithoutTaskNestedInput
 }
 
 export type TaskUncheckedUpdateWithoutAssigneedsInput = {
@@ -1532,6 +1676,7 @@ export type TaskUncheckedUpdateWithoutAssigneedsInput = {
   files?: Prisma.FilesUncheckedUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutTaskNestedInput
   tags?: Prisma.TaskTagUncheckedUpdateManyWithoutTaskNestedInput
+  quickTasks?: Prisma.QuickTaskUncheckedUpdateManyWithoutTaskNestedInput
 }
 
 export type TaskCreateManyCreatorInput = {
@@ -1584,6 +1729,7 @@ export type TaskUpdateWithoutCreatorInput = {
   board?: Prisma.BoardUpdateOneRequiredWithoutTasksNestedInput
   cycle?: Prisma.CycleUpdateOneWithoutTasksNestedInput
   user?: Prisma.UserUpdateOneWithoutTaskNestedInput
+  quickTasks?: Prisma.QuickTaskUpdateManyWithoutTaskNestedInput
 }
 
 export type TaskUncheckedUpdateWithoutCreatorInput = {
@@ -1604,6 +1750,7 @@ export type TaskUncheckedUpdateWithoutCreatorInput = {
   files?: Prisma.FilesUncheckedUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutTaskNestedInput
   tags?: Prisma.TaskTagUncheckedUpdateManyWithoutTaskNestedInput
+  quickTasks?: Prisma.QuickTaskUncheckedUpdateManyWithoutTaskNestedInput
 }
 
 export type TaskUncheckedUpdateManyWithoutCreatorInput = {
@@ -1640,6 +1787,7 @@ export type TaskUpdateWithoutUserInput = {
   board?: Prisma.BoardUpdateOneRequiredWithoutTasksNestedInput
   creator?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
   cycle?: Prisma.CycleUpdateOneWithoutTasksNestedInput
+  quickTasks?: Prisma.QuickTaskUpdateManyWithoutTaskNestedInput
 }
 
 export type TaskUncheckedUpdateWithoutUserInput = {
@@ -1660,6 +1808,7 @@ export type TaskUncheckedUpdateWithoutUserInput = {
   files?: Prisma.FilesUncheckedUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutTaskNestedInput
   tags?: Prisma.TaskTagUncheckedUpdateManyWithoutTaskNestedInput
+  quickTasks?: Prisma.QuickTaskUncheckedUpdateManyWithoutTaskNestedInput
 }
 
 export type TaskUncheckedUpdateManyWithoutUserInput = {
@@ -1712,6 +1861,7 @@ export type TaskUpdateWithoutBoardInput = {
   creator?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
   cycle?: Prisma.CycleUpdateOneWithoutTasksNestedInput
   user?: Prisma.UserUpdateOneWithoutTaskNestedInput
+  quickTasks?: Prisma.QuickTaskUpdateManyWithoutTaskNestedInput
 }
 
 export type TaskUncheckedUpdateWithoutBoardInput = {
@@ -1732,6 +1882,7 @@ export type TaskUncheckedUpdateWithoutBoardInput = {
   files?: Prisma.FilesUncheckedUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutTaskNestedInput
   tags?: Prisma.TaskTagUncheckedUpdateManyWithoutTaskNestedInput
+  quickTasks?: Prisma.QuickTaskUncheckedUpdateManyWithoutTaskNestedInput
 }
 
 export type TaskUncheckedUpdateManyWithoutBoardInput = {
@@ -1784,6 +1935,7 @@ export type TaskUpdateWithoutCycleInput = {
   board?: Prisma.BoardUpdateOneRequiredWithoutTasksNestedInput
   creator?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
   user?: Prisma.UserUpdateOneWithoutTaskNestedInput
+  quickTasks?: Prisma.QuickTaskUpdateManyWithoutTaskNestedInput
 }
 
 export type TaskUncheckedUpdateWithoutCycleInput = {
@@ -1804,6 +1956,7 @@ export type TaskUncheckedUpdateWithoutCycleInput = {
   files?: Prisma.FilesUncheckedUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutTaskNestedInput
   tags?: Prisma.TaskTagUncheckedUpdateManyWithoutTaskNestedInput
+  quickTasks?: Prisma.QuickTaskUncheckedUpdateManyWithoutTaskNestedInput
 }
 
 export type TaskUncheckedUpdateManyWithoutCycleInput = {
@@ -1832,6 +1985,7 @@ export type TaskCountOutputType = {
   files: number
   comments: number
   tags: number
+  quickTasks: number
 }
 
 export type TaskCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1839,6 +1993,7 @@ export type TaskCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   files?: boolean | TaskCountOutputTypeCountFilesArgs
   comments?: boolean | TaskCountOutputTypeCountCommentsArgs
   tags?: boolean | TaskCountOutputTypeCountTagsArgs
+  quickTasks?: boolean | TaskCountOutputTypeCountQuickTasksArgs
 }
 
 /**
@@ -1879,6 +2034,13 @@ export type TaskCountOutputTypeCountTagsArgs<ExtArgs extends runtime.Types.Exten
   where?: Prisma.TaskTagWhereInput
 }
 
+/**
+ * TaskCountOutputType without action
+ */
+export type TaskCountOutputTypeCountQuickTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.QuickTaskWhereInput
+}
+
 
 export type TaskSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1903,6 +2065,7 @@ export type TaskSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   creator?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   cycle?: boolean | Prisma.Task$cycleArgs<ExtArgs>
   user?: boolean | Prisma.Task$userArgs<ExtArgs>
+  quickTasks?: boolean | Prisma.Task$quickTasksArgs<ExtArgs>
   _count?: boolean | Prisma.TaskCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["task"]>
 
@@ -1975,6 +2138,7 @@ export type TaskInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   creator?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   cycle?: boolean | Prisma.Task$cycleArgs<ExtArgs>
   user?: boolean | Prisma.Task$userArgs<ExtArgs>
+  quickTasks?: boolean | Prisma.Task$quickTasksArgs<ExtArgs>
   _count?: boolean | Prisma.TaskCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TaskIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2001,6 +2165,7 @@ export type $TaskPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     creator: Prisma.$UserPayload<ExtArgs>
     cycle: Prisma.$CyclePayload<ExtArgs> | null
     user: Prisma.$UserPayload<ExtArgs> | null
+    quickTasks: Prisma.$QuickTaskPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: bigint
@@ -2419,6 +2584,7 @@ export interface Prisma__TaskClient<T, Null = never, ExtArgs extends runtime.Typ
   creator<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   cycle<T extends Prisma.Task$cycleArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$cycleArgs<ExtArgs>>): Prisma.Prisma__CycleClient<runtime.Types.Result.GetResult<Prisma.$CyclePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   user<T extends Prisma.Task$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  quickTasks<T extends Prisma.Task$quickTasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$quickTasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuickTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2994,6 +3160,30 @@ export type Task$userArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs 
    */
   include?: Prisma.UserInclude<ExtArgs> | null
   where?: Prisma.UserWhereInput
+}
+
+/**
+ * Task.quickTasks
+ */
+export type Task$quickTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the QuickTask
+   */
+  select?: Prisma.QuickTaskSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the QuickTask
+   */
+  omit?: Prisma.QuickTaskOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuickTaskInclude<ExtArgs> | null
+  where?: Prisma.QuickTaskWhereInput
+  orderBy?: Prisma.QuickTaskOrderByWithRelationInput | Prisma.QuickTaskOrderByWithRelationInput[]
+  cursor?: Prisma.QuickTaskWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.QuickTaskScalarFieldEnum | Prisma.QuickTaskScalarFieldEnum[]
 }
 
 /**

@@ -113,6 +113,14 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
                 token.id = user.id;
 
+                if (account && token.email) {
+                    await authClient.recordLogin({
+                        email: token.email,
+                        provider: account.provider,
+                        providerAccountId: account.providerAccountId,
+                    });
+                }
+
                 if (user.role) {
                     token.role = user.role;
                 }

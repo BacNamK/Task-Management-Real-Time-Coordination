@@ -11,3 +11,14 @@ export class EnsureUserDto {
   @IsString()
   readonly picture?: string | null;
 }
+
+export class RecordLoginDto {
+  @IsEmail()
+  readonly email!: string;
+
+  @IsString()
+  readonly provider!: string;
+
+  @IsString()
+  readonly providerAccountId!: string;
+}

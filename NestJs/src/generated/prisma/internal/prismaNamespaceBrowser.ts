@@ -62,6 +62,7 @@ export const ModelName = {
   Board: 'Board',
   Cycle: 'Cycle',
   Task: 'Task',
+  QuickTask: 'QuickTask',
   Tags: 'Tags',
   TaskTag: 'TaskTag',
   Comments: 'Comments',
@@ -220,6 +221,15 @@ export const TaskScalarFieldEnum = {
 } as const
 
 export type TaskScalarFieldEnum = (typeof TaskScalarFieldEnum)[keyof typeof TaskScalarFieldEnum]
+
+
+export const QuickTaskScalarFieldEnum = {
+  userId: 'userId',
+  taskId: 'taskId',
+  createdAt: 'createdAt'
+} as const
+
+export type QuickTaskScalarFieldEnum = (typeof QuickTaskScalarFieldEnum)[keyof typeof QuickTaskScalarFieldEnum]
 
 
 export const TagsScalarFieldEnum = {

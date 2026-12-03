@@ -408,6 +408,7 @@ export const ModelName = {
   Board: 'Board',
   Cycle: 'Cycle',
   Task: 'Task',
+  QuickTask: 'QuickTask',
   Tags: 'Tags',
   TaskTag: 'TaskTag',
   Comments: 'Comments',
@@ -435,7 +436,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "roleUserSys" | "role" | "session" | "oAuthAccount" | "project" | "projectMember" | "permission" | "board" | "cycle" | "task" | "tags" | "taskTag" | "comments" | "files" | "imageAndVideo" | "assigneeds" | "chatRoom" | "message" | "chatRoomParticipant" | "notification" | "notificationReceipt" | "actionRequest"
+    modelProps: "user" | "roleUserSys" | "role" | "session" | "oAuthAccount" | "project" | "projectMember" | "permission" | "board" | "cycle" | "task" | "quickTask" | "tags" | "taskTag" | "comments" | "files" | "imageAndVideo" | "assigneeds" | "chatRoom" | "message" | "chatRoomParticipant" | "notification" | "notificationReceipt" | "actionRequest"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1250,6 +1251,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.TaskCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.TaskCountAggregateOutputType> | number
+        }
+      }
+    }
+    QuickTask: {
+      payload: Prisma.$QuickTaskPayload<ExtArgs>
+      fields: Prisma.QuickTaskFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.QuickTaskFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuickTaskPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.QuickTaskFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuickTaskPayload>
+        }
+        findFirst: {
+          args: Prisma.QuickTaskFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuickTaskPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.QuickTaskFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuickTaskPayload>
+        }
+        findMany: {
+          args: Prisma.QuickTaskFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuickTaskPayload>[]
+        }
+        create: {
+          args: Prisma.QuickTaskCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuickTaskPayload>
+        }
+        createMany: {
+          args: Prisma.QuickTaskCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.QuickTaskCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuickTaskPayload>[]
+        }
+        delete: {
+          args: Prisma.QuickTaskDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuickTaskPayload>
+        }
+        update: {
+          args: Prisma.QuickTaskUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuickTaskPayload>
+        }
+        deleteMany: {
+          args: Prisma.QuickTaskDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.QuickTaskUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.QuickTaskUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuickTaskPayload>[]
+        }
+        upsert: {
+          args: Prisma.QuickTaskUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuickTaskPayload>
+        }
+        aggregate: {
+          args: Prisma.QuickTaskAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateQuickTask>
+        }
+        groupBy: {
+          args: Prisma.QuickTaskGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.QuickTaskGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.QuickTaskCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.QuickTaskCountAggregateOutputType> | number
         }
       }
     }
@@ -2310,6 +2385,15 @@ export const TaskScalarFieldEnum = {
 export type TaskScalarFieldEnum = (typeof TaskScalarFieldEnum)[keyof typeof TaskScalarFieldEnum]
 
 
+export const QuickTaskScalarFieldEnum = {
+  userId: 'userId',
+  taskId: 'taskId',
+  createdAt: 'createdAt'
+} as const
+
+export type QuickTaskScalarFieldEnum = (typeof QuickTaskScalarFieldEnum)[keyof typeof QuickTaskScalarFieldEnum]
+
+
 export const TagsScalarFieldEnum = {
   id: 'id',
   name: 'name'
@@ -2836,6 +2920,7 @@ export type GlobalOmitConfig = {
   board?: Prisma.BoardOmit
   cycle?: Prisma.CycleOmit
   task?: Prisma.TaskOmit
+  quickTask?: Prisma.QuickTaskOmit
   tags?: Prisma.TagsOmit
   taskTag?: Prisma.TaskTagOmit
   comments?: Prisma.CommentsOmit

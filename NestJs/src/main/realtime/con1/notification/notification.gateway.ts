@@ -25,7 +25,12 @@ export class NotificationGateway {
     }>,
   ): void {
     for (const notification of notifications) {
-      const payload = JSON.parse(serializeBigInt(notification));
+      const payload = JSON.parse(
+        serializeBigInt({
+          ...notification,
+          sender: notification.user ?? null,
+        }),
+      );
       for (const { recipientId } of notification.receipts) {
         this.server
           .to(`user:${recipientId.toString()}`)

@@ -1,22 +1,23 @@
-'use client';
+"use client";
 
-import { useEffect } from 'react';
-import { usePathname } from 'next/navigation';
-import { useSidebar } from '../ui/sidebar';
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
+import { useSidebar } from "../ui/sidebar";
 
 export function SidebarController() {
-    // const pathname = usePathname();
-    // const { setOpen } = useSidebar();
+  const pathname = usePathname();
+  const { setOpen } = useSidebar();
+  const lastHandledPath = useRef<string | null>(null);
 
-    // const uuid = pathname.split('/')[2];
+  useEffect(() => {
+    if (lastHandledPath.current === pathname) return;
+    lastHandledPath.current = pathname;
 
-    // useEffect(() => {
-    //     if (pathname.startsWith('/projects/')) {
-    //         if (uuid) {
-    //             setOpen(false);
-    //         }
-    //     }
-    // }, [pathname, setOpen, uuid]);
+    const isTaskPage = /^\/projects\/[^/]+\/[^/]+\/task\/[^/]+\/?$/.test(
+      pathname,
+    );
+    if (isTaskPage) setOpen(false);
+  }, [pathname, setOpen]);
 
-    return null;
+  return null;
 }

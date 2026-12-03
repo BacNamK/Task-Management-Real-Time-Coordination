@@ -12,6 +12,24 @@ async function authHeaders(): Promise<HeadersInit> {
 }
 
 export const authClient = {
+    recordLogin: async (input: {
+        email: string;
+        provider: string;
+        providerAccountId: string;
+    }): Promise<void> => {
+        const response = await fetch(`${AUTH_API_URL}/login`, {
+            method: 'POST',
+            headers: await authHeaders(),
+            body: JSON.stringify(input),
+            cache: 'no-store',
+        });
+
+        if (!response.ok) {
+            const detail = await response.text().catch(() => '');
+            throw new Error(`Failed to record login: ${response.status} ${detail}`);
+        }
+    },
+
     findUserByEmail: async (email: string): Promise<UserType | null> => {
         const response = await fetch(`${AUTH_API_URL}?email=${encodeURIComponent(email)}`, {
             method: 'GET',

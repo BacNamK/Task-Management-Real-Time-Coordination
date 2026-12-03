@@ -26,6 +26,7 @@ export interface Task {
     dueDate?: Date;
     updatedAt?: Date;
     assigneeds: TaskAssignee[];
+    board?: { id: string; title: string; project: { uuid: string; name: string } };
 }
 
 export type TaskCreate = Pick<

@@ -73,6 +73,11 @@ export type Cycle = Prisma.CycleModel
  */
 export type Task = Prisma.TaskModel
 /**
+ * Model QuickTask
+ * 
+ */
+export type QuickTask = Prisma.QuickTaskModel
+/**
  * Model Tags
  * 
  */

@@ -8,7 +8,7 @@ export async function get(projectUuid: string) {
     return await api.get(`${BOARD_API_PATH}?projectUuid=${encodeURIComponent(projectUuid)}`);
 }
 export async function create(formData: { boardName: string; projectUuid: string }) {
-    return await api.post(`${BOARD_API_PATH}/create`, formData);
+    return await api.post<{ id: string; title: string }>(`${BOARD_API_PATH}/create`, formData);
 }
 export async function find(boardId: string) {
     return await api.get<BoardView>(`${BOARD_API_PATH}/${boardId}`);
