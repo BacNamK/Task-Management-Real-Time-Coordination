@@ -1,6 +1,7 @@
 "use client";
 
-import { redirect } from "next/navigation";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { acceptInviteProject } from "../notification/service/notification.action";
 
 export default function PagePreviewCient({
@@ -10,11 +11,25 @@ export default function PagePreviewCient({
   project: any;
   actionId: string;
 }) {
-  const handleActionInvite = async () => {
-    const result: any = await acceptInviteProject(actionId);
+  const router = useRouter();
+  const [isAccepting, setIsAccepting] = useState(false);
+  const [error, setError] = useState("");
 
-    if (result.success) {
-      redirect(`/projects/${project.uuid}`);
+  const handleActionInvite = async () => {
+    setIsAccepting(true);
+    setError("");
+    try {
+      const result: any = await acceptInviteProject(actionId);
+
+      if (result.success) {
+        router.push(`/projects/${project.uuid}`);
+        return;
+      }
+      setError("Lời mời không còn hợp lệ hoặc đã hết hạn.");
+    } catch {
+      setError("Không thể chấp nhận lời mời. Vui lòng thử lại.");
+    } finally {
+      setIsAccepting(false);
     }
   };
   return (
@@ -33,11 +48,13 @@ export default function PagePreviewCient({
           <button
             onClick={handleActionInvite}
             type="button"
+            disabled={isAccepting}
             className="rounded-full bg-black px-5 py-2 text-sm font-medium text-white transition hover:bg-slate-800"
           >
-            Accept
+            {isAccepting ? "Đang chấp nhận..." : "Chấp nhận"}
           </button>
         </div>
+        {error && <p role="alert" className="px-6 text-sm text-rose-600 sm:px-8">{error}</p>}
       </header>
 
       <section className="px-6 py-8 sm:px-8" aria-label="Project description">

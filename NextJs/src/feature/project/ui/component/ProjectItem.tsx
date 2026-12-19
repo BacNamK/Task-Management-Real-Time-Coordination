@@ -41,16 +41,16 @@ export const Item = ({ item }: { item: projectItem }) => {
       />
       <div className="pointer-events-none relative z-10 flex flex-col gap-2">
         {/* Header */}
-        <div className="flex w-full items-center justify-between gap-3">
-          <div className="flex gap-2 items-center justify-center rounded-xl">
-            <div className="size-10 justify-items-center content-center bg-slate-50 text-slate-500 rounded-lg">
+        <div className="flex w-full min-w-0 items-center justify-between gap-3">
+          <div className="flex min-w-0 flex-1 items-center gap-2 rounded-xl">
+            <div className="size-10 shrink-0 justify-items-center content-center bg-slate-50 text-slate-500 rounded-lg">
               <PanelsTopLeft aria-hidden="true" size={22} />
             </div>
-            <h3 className="truncate text-base font-semibold text-slate-900 transition-colors group-hover:text-slate-600">
+            <h3 className="min-w-0 flex-1 truncate text-base font-semibold text-slate-900 transition-colors group-hover:text-slate-600">
               {item.project.name}
             </h3>
           </div>
-          <div className="flex items-center gap-1.5 text-xs text-slate-400">
+          <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs text-slate-400">
             <CalendarDays aria-hidden="true" size={14} />
             {new Date(item.project.createdAt).toLocaleDateString("en-US", {
               year: "numeric",

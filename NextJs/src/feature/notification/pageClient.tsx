@@ -17,7 +17,6 @@ export const PageClient = ({
 }: {
   initialNotifications: NotificationInboxItem[];
 }) => {
-  console.log(initialNotifications);
   const router = useRouter();
 
   // Trong PageClient:
@@ -80,8 +79,9 @@ export const PageClient = ({
     }
 
     if (notification.type === "MEMBER_JOINED") {
-      const path = notification.actionrequest?.metadata.path;
-      if (path) router.push(path);
+      const path = notification.actionrequest?.metadata;
+      const actionId = notification.actionrequest?.id;
+      if (path && actionId) router.push(`${path}?id=${encodeURIComponent(actionId)}`);
       return;
     }
 
@@ -181,6 +181,14 @@ export const PageClient = ({
                 <article
                   key={notification.id}
                   onClick={() => markAsRead(notification)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      void markAsRead(notification);
+                    }
+                  }}
+                  role="button"
+                  tabIndex={0}
                   className={`flex items-center gap-4 shadow p-4 rounded-md ${
                     isRead ? "" : "bg-slate-50"
                   }`}
@@ -234,11 +242,11 @@ export const PageClient = ({
                       </div>
                     </div>
                   </div>
-                  {notification.status !== "ACCEPTED" && (
+                  {notification.actionrequest?.status !== "ACCEPTED" && (
                     <span className="text-sm p-2 ">
                       {(() => {
                         const remaining =
-                          new Date(notification.expiredAt).getTime() - now;
+                          new Date(notification.actionrequest?.expiredAt ?? "").getTime() - now;
 
                         if (!Number.isFinite(remaining) || remaining <= 0)
                           return "";
@@ -274,3 +282,4 @@ export const PageClient = ({
     </div>
   );
 };
+
