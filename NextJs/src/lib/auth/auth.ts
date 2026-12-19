@@ -2,7 +2,7 @@ import NextAuth, { type DefaultSession } from 'next-auth';
 import type { JWT } from 'next-auth/jwt';
 
 import authConfig from './auth.config';
-import { UserType } from '../../feature/user/service/user.type';
+import { AuthUserType } from '../../feature/user/service/user.type';
 import { authClient } from '../../service/authClient.api';
 declare module 'next-auth' {
     interface User {
@@ -10,6 +10,7 @@ declare module 'next-auth' {
     }
     interface Session {
         user: {
+            uuid: string;
             id: string;
             role?: string;
         } & DefaultSession['user'];
@@ -27,7 +28,7 @@ declare module 'next-auth/jwt' {
         accessTokenExpires?: number;
         error?: 'RefreshAccessTokenError';
         role?: string;
-        id?: string;
+        uuid?: string;
         provider?: string;
         providerAccountId?: string;
     }
@@ -103,15 +104,15 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
                 token.role = user.role;
             }
 
-            if (token.email && !token.id) {
-                let user: UserType | null = await authClient.findUserByEmail(token.email);
+            if (token.email && !token.uuid) {
+                let user: AuthUserType | null = await authClient.findUserByEmail(token.email);
 
                 if (!user) {
                     const name = token.name?.trim() || token.email.split('@')[0];
                     user = await authClient.ensureUser(name, token.email, token.picture ?? null);
                 }
 
-                token.id = user.id;
+                token.uuid = user.uuid;
 
                 if (user.role) {
                     token.role = user.role;
@@ -124,8 +125,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             session.error = token.error;
             session.provider = token.provider;
             session.providerAccountId = token.providerAccountId;
-            if (token.id) {
-                session.user.id = token.id;
+            if (token.uuid) {
+                session.user.uuid = token.uuid;
+                session.user.id = token.uuid;
             }
             if (token.role) {
                 session.user.role = token.role;

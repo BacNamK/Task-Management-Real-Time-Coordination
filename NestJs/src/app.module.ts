@@ -2,21 +2,21 @@ import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller.js';
 
-import { UsersModule } from './main/users/user.Module.js';
-import { projectModule } from './main/project/project.Module.js';
-import { AuthMiddleware } from './auth/auth.middleware.js';
-import { UsersAuthModule } from './auth/users/user.auth.module.js';
+import { UsersModule } from './modules/users/user.Module.js';
+import { projectModule } from './modules/projects/project.Module.js';
+import { AuthMiddleware } from './modules/auth/auth.middleware.js';
+import { AuthUsersModule } from './modules/auth/auth-users.module.js';
 import { LoggingMiddleware } from './common/logging/logging.middleware.js';
-import { BoardModule } from './main/board/board.Module.js';
-import { TaskModule } from './main/task/task.Module.js';
-import { CycleModule } from './main/cycle/cycle.module.js';
-import { ConOneModel } from './main/realtime/con1/conOne.model.js';
+import { BoardModule } from './modules/boards/board.Module.js';
+import { TaskModule } from './modules/tasks/task.Module.js';
+import { CycleModule } from './modules/cycles/cycle.module.js';
+import { ConOneModel } from './realtime/realtime.module.js';
 import { APP_GUARD } from '@nestjs/core';
-import { WsAuthGuard } from './auth/ws.auth.guard.js';
+import { WsAuthGuard } from './modules/auth/ws.auth.guard.js';
 
-import { AppCacheModule } from './lib/redis.module.js';
-import { RedisModule } from './redis/redis.module.js';
-import { NotificationsModule } from './main/notification/notification.Module.js';
+import { AppCacheModule } from './infrastructure/cache/redis-cache.module.js';
+import { RedisModule } from './infrastructure/redis/redis.module.js';
+import { NotificationsModule } from './modules/notifications/notification.Module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -34,7 +34,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     BoardModule,
     CycleModule,
     TaskModule,
-    UsersAuthModule,
+    AuthUsersModule,
     ConOneModel,
     AppCacheModule,
     RedisModule,

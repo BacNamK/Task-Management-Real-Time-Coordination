@@ -1,4 +1,4 @@
-import { UserType } from '../feature/user/service/user.type';
+import { AuthUserType } from '../feature/user/service/user.type';
 import { getServiceToken } from './tokenServer.auth';
 
 const BASE_URL = process.env.NEXT_PRIVATE_API_URL;
@@ -12,7 +12,7 @@ async function authHeaders(): Promise<HeadersInit> {
 }
 
 export const authClient = {
-    findUserByEmail: async (email: string): Promise<UserType | null> => {
+    findUserByEmail: async (email: string): Promise<AuthUserType | null> => {
         const response = await fetch(`${AUTH_API_URL}?email=${encodeURIComponent(email)}`, {
             method: 'GET',
             headers: await authHeaders(),
@@ -27,10 +27,10 @@ export const authClient = {
             throw new Error(`Failed to find user: ${response.status} ${response.statusText}`);
         }
 
-        return response.json() as Promise<UserType | null>;
+        return response.json() as Promise<AuthUserType | null>;
     },
 
-    ensureUser: async (name: string, email: string, image: string | null): Promise<UserType> => {
+    ensureUser: async (name: string, email: string, image: string | null): Promise<AuthUserType> => {
         const response = await fetch(`${AUTH_API_URL}/ensure`, {
             method: 'POST',
             headers: await authHeaders(),
@@ -43,6 +43,6 @@ export const authClient = {
             throw new Error(`Failed to ensure user: ${response.status} ${detail}`);
         }
 
-        return response.json() as Promise<UserType>;
+        return response.json() as Promise<AuthUserType>;
     },
 };

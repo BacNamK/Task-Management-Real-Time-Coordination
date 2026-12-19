@@ -10,7 +10,7 @@ const privateKey = readFileSync(join(process.cwd(), 'keys', 'private.pem'), 'utf
 
 export async function GET() {
     const session = await auth();
-    const userId = session?.user?.id;
+    const userId = session?.user?.uuid;
 
     if (!userId) {
         return NextResponse.json(
