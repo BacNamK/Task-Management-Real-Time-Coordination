@@ -400,6 +400,8 @@ export const ModelName = {
   User: 'User',
   RoleUserSys: 'RoleUserSys',
   Role: 'Role',
+  SystemPermission: 'SystemPermission',
+  RolePermission: 'RolePermission',
   Session: 'Session',
   OAuthAccount: 'OAuthAccount',
   project: 'project',
@@ -435,7 +437,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "roleUserSys" | "role" | "session" | "oAuthAccount" | "project" | "projectMember" | "permission" | "board" | "cycle" | "task" | "tags" | "taskTag" | "comments" | "files" | "imageAndVideo" | "assigneeds" | "chatRoom" | "message" | "chatRoomParticipant" | "notification" | "notificationReceipt" | "actionRequest"
+    modelProps: "user" | "roleUserSys" | "role" | "systemPermission" | "rolePermission" | "session" | "oAuthAccount" | "project" | "projectMember" | "permission" | "board" | "cycle" | "task" | "tags" | "taskTag" | "comments" | "files" | "imageAndVideo" | "assigneeds" | "chatRoom" | "message" | "chatRoomParticipant" | "notification" | "notificationReceipt" | "actionRequest"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -658,6 +660,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.RoleCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.RoleCountAggregateOutputType> | number
+        }
+      }
+    }
+    SystemPermission: {
+      payload: Prisma.$SystemPermissionPayload<ExtArgs>
+      fields: Prisma.SystemPermissionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SystemPermissionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SystemPermissionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SystemPermissionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SystemPermissionPayload>
+        }
+        findFirst: {
+          args: Prisma.SystemPermissionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SystemPermissionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SystemPermissionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SystemPermissionPayload>
+        }
+        findMany: {
+          args: Prisma.SystemPermissionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SystemPermissionPayload>[]
+        }
+        create: {
+          args: Prisma.SystemPermissionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SystemPermissionPayload>
+        }
+        createMany: {
+          args: Prisma.SystemPermissionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SystemPermissionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SystemPermissionPayload>[]
+        }
+        delete: {
+          args: Prisma.SystemPermissionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SystemPermissionPayload>
+        }
+        update: {
+          args: Prisma.SystemPermissionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SystemPermissionPayload>
+        }
+        deleteMany: {
+          args: Prisma.SystemPermissionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SystemPermissionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SystemPermissionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SystemPermissionPayload>[]
+        }
+        upsert: {
+          args: Prisma.SystemPermissionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SystemPermissionPayload>
+        }
+        aggregate: {
+          args: Prisma.SystemPermissionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSystemPermission>
+        }
+        groupBy: {
+          args: Prisma.SystemPermissionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SystemPermissionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SystemPermissionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SystemPermissionCountAggregateOutputType> | number
+        }
+      }
+    }
+    RolePermission: {
+      payload: Prisma.$RolePermissionPayload<ExtArgs>
+      fields: Prisma.RolePermissionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RolePermissionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RolePermissionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionPayload>
+        }
+        findFirst: {
+          args: Prisma.RolePermissionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RolePermissionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionPayload>
+        }
+        findMany: {
+          args: Prisma.RolePermissionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionPayload>[]
+        }
+        create: {
+          args: Prisma.RolePermissionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionPayload>
+        }
+        createMany: {
+          args: Prisma.RolePermissionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RolePermissionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionPayload>[]
+        }
+        delete: {
+          args: Prisma.RolePermissionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionPayload>
+        }
+        update: {
+          args: Prisma.RolePermissionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionPayload>
+        }
+        deleteMany: {
+          args: Prisma.RolePermissionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RolePermissionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RolePermissionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionPayload>[]
+        }
+        upsert: {
+          args: Prisma.RolePermissionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RolePermissionPayload>
+        }
+        aggregate: {
+          args: Prisma.RolePermissionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRolePermission>
+        }
+        groupBy: {
+          args: Prisma.RolePermissionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RolePermissionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RolePermissionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RolePermissionCountAggregateOutputType> | number
         }
       }
     }
@@ -2204,10 +2354,29 @@ export type RoleUserSysScalarFieldEnum = (typeof RoleUserSysScalarFieldEnum)[key
 export const RoleScalarFieldEnum = {
   id: 'id',
   roleName: 'roleName',
-  description: 'description'
+  description: 'description',
+  isSystem: 'isSystem',
+  isActive: 'isActive'
 } as const
 
 export type RoleScalarFieldEnum = (typeof RoleScalarFieldEnum)[keyof typeof RoleScalarFieldEnum]
+
+
+export const SystemPermissionScalarFieldEnum = {
+  id: 'id',
+  permissionKey: 'permissionKey',
+  description: 'description'
+} as const
+
+export type SystemPermissionScalarFieldEnum = (typeof SystemPermissionScalarFieldEnum)[keyof typeof SystemPermissionScalarFieldEnum]
+
+
+export const RolePermissionScalarFieldEnum = {
+  roleId: 'roleId',
+  permissionId: 'permissionId'
+} as const
+
+export type RolePermissionScalarFieldEnum = (typeof RolePermissionScalarFieldEnum)[keyof typeof RolePermissionScalarFieldEnum]
 
 
 export const SessionScalarFieldEnum = {
@@ -2564,20 +2733,6 @@ export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
 
 
 /**
- * Reference to a field of type 'EnumRoleSys'
- */
-export type EnumEnumRoleSysFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EnumRoleSys'>
-    
-
-
-/**
- * Reference to a field of type 'EnumRoleSys[]'
- */
-export type ListEnumEnumRoleSysFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EnumRoleSys[]'>
-    
-
-
-/**
  * Reference to a field of type 'Boolean'
  */
 export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
@@ -2828,6 +2983,8 @@ export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   roleUserSys?: Prisma.RoleUserSysOmit
   role?: Prisma.RoleOmit
+  systemPermission?: Prisma.SystemPermissionOmit
+  rolePermission?: Prisma.RolePermissionOmit
   session?: Prisma.SessionOmit
   oAuthAccount?: Prisma.OAuthAccountOmit
   project?: Prisma.projectOmit

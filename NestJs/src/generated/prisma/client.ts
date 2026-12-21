@@ -57,6 +57,16 @@ export type RoleUserSys = Prisma.RoleUserSysModel
  */
 export type Role = Prisma.RoleModel
 /**
+ * Model SystemPermission
+ * 
+ */
+export type SystemPermission = Prisma.SystemPermissionModel
+/**
+ * Model RolePermission
+ * 
+ */
+export type RolePermission = Prisma.RolePermissionModel
+/**
  * Model Session
  * 
  */

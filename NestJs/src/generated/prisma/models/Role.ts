@@ -36,20 +36,26 @@ export type RoleSumAggregateOutputType = {
 
 export type RoleMinAggregateOutputType = {
   id: number | null
-  roleName: $Enums.EnumRoleSys | null
+  roleName: string | null
   description: string | null
+  isSystem: boolean | null
+  isActive: boolean | null
 }
 
 export type RoleMaxAggregateOutputType = {
   id: number | null
-  roleName: $Enums.EnumRoleSys | null
+  roleName: string | null
   description: string | null
+  isSystem: boolean | null
+  isActive: boolean | null
 }
 
 export type RoleCountAggregateOutputType = {
   id: number
   roleName: number
   description: number
+  isSystem: number
+  isActive: number
   _all: number
 }
 
@@ -66,18 +72,24 @@ export type RoleMinAggregateInputType = {
   id?: true
   roleName?: true
   description?: true
+  isSystem?: true
+  isActive?: true
 }
 
 export type RoleMaxAggregateInputType = {
   id?: true
   roleName?: true
   description?: true
+  isSystem?: true
+  isActive?: true
 }
 
 export type RoleCountAggregateInputType = {
   id?: true
   roleName?: true
   description?: true
+  isSystem?: true
+  isActive?: true
   _all?: true
 }
 
@@ -169,8 +181,10 @@ export type RoleGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 
 export type RoleGroupByOutputType = {
   id: number
-  roleName: $Enums.EnumRoleSys
+  roleName: string
   description: string
+  isSystem: boolean
+  isActive: boolean
   _count: RoleCountAggregateOutputType | null
   _avg: RoleAvgAggregateOutputType | null
   _sum: RoleSumAggregateOutputType | null
@@ -198,32 +212,43 @@ export type RoleWhereInput = {
   OR?: Prisma.RoleWhereInput[]
   NOT?: Prisma.RoleWhereInput | Prisma.RoleWhereInput[]
   id?: Prisma.IntFilter<"Role"> | number
-  roleName?: Prisma.EnumEnumRoleSysFilter<"Role"> | $Enums.EnumRoleSys
+  roleName?: Prisma.StringFilter<"Role"> | string
   description?: Prisma.StringFilter<"Role"> | string
+  isSystem?: Prisma.BoolFilter<"Role"> | boolean
+  isActive?: Prisma.BoolFilter<"Role"> | boolean
   roleUsers?: Prisma.RoleUserSysListRelationFilter
+  rolePermissions?: Prisma.RolePermissionListRelationFilter
 }
 
 export type RoleOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   roleName?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  isSystem?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   roleUsers?: Prisma.RoleUserSysOrderByRelationAggregateInput
+  rolePermissions?: Prisma.RolePermissionOrderByRelationAggregateInput
 }
 
 export type RoleWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  roleName?: string
   AND?: Prisma.RoleWhereInput | Prisma.RoleWhereInput[]
   OR?: Prisma.RoleWhereInput[]
   NOT?: Prisma.RoleWhereInput | Prisma.RoleWhereInput[]
-  roleName?: Prisma.EnumEnumRoleSysFilter<"Role"> | $Enums.EnumRoleSys
   description?: Prisma.StringFilter<"Role"> | string
+  isSystem?: Prisma.BoolFilter<"Role"> | boolean
+  isActive?: Prisma.BoolFilter<"Role"> | boolean
   roleUsers?: Prisma.RoleUserSysListRelationFilter
-}, "id">
+  rolePermissions?: Prisma.RolePermissionListRelationFilter
+}, "id" | "roleName">
 
 export type RoleOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   roleName?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  isSystem?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
   _count?: Prisma.RoleCountOrderByAggregateInput
   _avg?: Prisma.RoleAvgOrderByAggregateInput
   _max?: Prisma.RoleMaxOrderByAggregateInput
@@ -236,51 +261,71 @@ export type RoleScalarWhereWithAggregatesInput = {
   OR?: Prisma.RoleScalarWhereWithAggregatesInput[]
   NOT?: Prisma.RoleScalarWhereWithAggregatesInput | Prisma.RoleScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Role"> | number
-  roleName?: Prisma.EnumEnumRoleSysWithAggregatesFilter<"Role"> | $Enums.EnumRoleSys
+  roleName?: Prisma.StringWithAggregatesFilter<"Role"> | string
   description?: Prisma.StringWithAggregatesFilter<"Role"> | string
+  isSystem?: Prisma.BoolWithAggregatesFilter<"Role"> | boolean
+  isActive?: Prisma.BoolWithAggregatesFilter<"Role"> | boolean
 }
 
 export type RoleCreateInput = {
-  roleName: $Enums.EnumRoleSys
+  roleName: string
   description: string
+  isSystem?: boolean
+  isActive?: boolean
   roleUsers?: Prisma.RoleUserSysCreateNestedManyWithoutRoleInput
+  rolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutRoleInput
 }
 
 export type RoleUncheckedCreateInput = {
   id?: number
-  roleName: $Enums.EnumRoleSys
+  roleName: string
   description: string
+  isSystem?: boolean
+  isActive?: boolean
   roleUsers?: Prisma.RoleUserSysUncheckedCreateNestedManyWithoutRoleInput
+  rolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutRoleInput
 }
 
 export type RoleUpdateInput = {
-  roleName?: Prisma.EnumEnumRoleSysFieldUpdateOperationsInput | $Enums.EnumRoleSys
+  roleName?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   roleUsers?: Prisma.RoleUserSysUpdateManyWithoutRoleNestedInput
+  rolePermissions?: Prisma.RolePermissionUpdateManyWithoutRoleNestedInput
 }
 
 export type RoleUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  roleName?: Prisma.EnumEnumRoleSysFieldUpdateOperationsInput | $Enums.EnumRoleSys
+  roleName?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   roleUsers?: Prisma.RoleUserSysUncheckedUpdateManyWithoutRoleNestedInput
+  rolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutRoleNestedInput
 }
 
 export type RoleCreateManyInput = {
   id?: number
-  roleName: $Enums.EnumRoleSys
+  roleName: string
   description: string
+  isSystem?: boolean
+  isActive?: boolean
 }
 
 export type RoleUpdateManyMutationInput = {
-  roleName?: Prisma.EnumEnumRoleSysFieldUpdateOperationsInput | $Enums.EnumRoleSys
+  roleName?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type RoleUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  roleName?: Prisma.EnumEnumRoleSysFieldUpdateOperationsInput | $Enums.EnumRoleSys
+  roleName?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type RoleScalarRelationFilter = {
@@ -292,6 +337,8 @@ export type RoleCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   roleName?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  isSystem?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
 }
 
 export type RoleAvgOrderByAggregateInput = {
@@ -302,12 +349,16 @@ export type RoleMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   roleName?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  isSystem?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
 }
 
 export type RoleMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   roleName?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  isSystem?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
 }
 
 export type RoleSumOrderByAggregateInput = {
@@ -328,19 +379,39 @@ export type RoleUpdateOneRequiredWithoutRoleUsersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.RoleUpdateToOneWithWhereWithoutRoleUsersInput, Prisma.RoleUpdateWithoutRoleUsersInput>, Prisma.RoleUncheckedUpdateWithoutRoleUsersInput>
 }
 
-export type EnumEnumRoleSysFieldUpdateOperationsInput = {
-  set?: $Enums.EnumRoleSys
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
+}
+
+export type RoleCreateNestedOneWithoutRolePermissionsInput = {
+  create?: Prisma.XOR<Prisma.RoleCreateWithoutRolePermissionsInput, Prisma.RoleUncheckedCreateWithoutRolePermissionsInput>
+  connectOrCreate?: Prisma.RoleCreateOrConnectWithoutRolePermissionsInput
+  connect?: Prisma.RoleWhereUniqueInput
+}
+
+export type RoleUpdateOneRequiredWithoutRolePermissionsNestedInput = {
+  create?: Prisma.XOR<Prisma.RoleCreateWithoutRolePermissionsInput, Prisma.RoleUncheckedCreateWithoutRolePermissionsInput>
+  connectOrCreate?: Prisma.RoleCreateOrConnectWithoutRolePermissionsInput
+  upsert?: Prisma.RoleUpsertWithoutRolePermissionsInput
+  connect?: Prisma.RoleWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RoleUpdateToOneWithWhereWithoutRolePermissionsInput, Prisma.RoleUpdateWithoutRolePermissionsInput>, Prisma.RoleUncheckedUpdateWithoutRolePermissionsInput>
 }
 
 export type RoleCreateWithoutRoleUsersInput = {
-  roleName: $Enums.EnumRoleSys
+  roleName: string
   description: string
+  isSystem?: boolean
+  isActive?: boolean
+  rolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutRoleInput
 }
 
 export type RoleUncheckedCreateWithoutRoleUsersInput = {
   id?: number
-  roleName: $Enums.EnumRoleSys
+  roleName: string
   description: string
+  isSystem?: boolean
+  isActive?: boolean
+  rolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutRoleInput
 }
 
 export type RoleCreateOrConnectWithoutRoleUsersInput = {
@@ -360,14 +431,70 @@ export type RoleUpdateToOneWithWhereWithoutRoleUsersInput = {
 }
 
 export type RoleUpdateWithoutRoleUsersInput = {
-  roleName?: Prisma.EnumEnumRoleSysFieldUpdateOperationsInput | $Enums.EnumRoleSys
+  roleName?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rolePermissions?: Prisma.RolePermissionUpdateManyWithoutRoleNestedInput
 }
 
 export type RoleUncheckedUpdateWithoutRoleUsersInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  roleName?: Prisma.EnumEnumRoleSysFieldUpdateOperationsInput | $Enums.EnumRoleSys
+  roleName?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutRoleNestedInput
+}
+
+export type RoleCreateWithoutRolePermissionsInput = {
+  roleName: string
+  description: string
+  isSystem?: boolean
+  isActive?: boolean
+  roleUsers?: Prisma.RoleUserSysCreateNestedManyWithoutRoleInput
+}
+
+export type RoleUncheckedCreateWithoutRolePermissionsInput = {
+  id?: number
+  roleName: string
+  description: string
+  isSystem?: boolean
+  isActive?: boolean
+  roleUsers?: Prisma.RoleUserSysUncheckedCreateNestedManyWithoutRoleInput
+}
+
+export type RoleCreateOrConnectWithoutRolePermissionsInput = {
+  where: Prisma.RoleWhereUniqueInput
+  create: Prisma.XOR<Prisma.RoleCreateWithoutRolePermissionsInput, Prisma.RoleUncheckedCreateWithoutRolePermissionsInput>
+}
+
+export type RoleUpsertWithoutRolePermissionsInput = {
+  update: Prisma.XOR<Prisma.RoleUpdateWithoutRolePermissionsInput, Prisma.RoleUncheckedUpdateWithoutRolePermissionsInput>
+  create: Prisma.XOR<Prisma.RoleCreateWithoutRolePermissionsInput, Prisma.RoleUncheckedCreateWithoutRolePermissionsInput>
+  where?: Prisma.RoleWhereInput
+}
+
+export type RoleUpdateToOneWithWhereWithoutRolePermissionsInput = {
+  where?: Prisma.RoleWhereInput
+  data: Prisma.XOR<Prisma.RoleUpdateWithoutRolePermissionsInput, Prisma.RoleUncheckedUpdateWithoutRolePermissionsInput>
+}
+
+export type RoleUpdateWithoutRolePermissionsInput = {
+  roleName?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  roleUsers?: Prisma.RoleUserSysUpdateManyWithoutRoleNestedInput
+}
+
+export type RoleUncheckedUpdateWithoutRolePermissionsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  roleName?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  roleUsers?: Prisma.RoleUserSysUncheckedUpdateManyWithoutRoleNestedInput
 }
 
 
@@ -377,10 +504,12 @@ export type RoleUncheckedUpdateWithoutRoleUsersInput = {
 
 export type RoleCountOutputType = {
   roleUsers: number
+  rolePermissions: number
 }
 
 export type RoleCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   roleUsers?: boolean | RoleCountOutputTypeCountRoleUsersArgs
+  rolePermissions?: boolean | RoleCountOutputTypeCountRolePermissionsArgs
 }
 
 /**
@@ -400,12 +529,22 @@ export type RoleCountOutputTypeCountRoleUsersArgs<ExtArgs extends runtime.Types.
   where?: Prisma.RoleUserSysWhereInput
 }
 
+/**
+ * RoleCountOutputType without action
+ */
+export type RoleCountOutputTypeCountRolePermissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RolePermissionWhereInput
+}
+
 
 export type RoleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   roleName?: boolean
   description?: boolean
+  isSystem?: boolean
+  isActive?: boolean
   roleUsers?: boolean | Prisma.Role$roleUsersArgs<ExtArgs>
+  rolePermissions?: boolean | Prisma.Role$rolePermissionsArgs<ExtArgs>
   _count?: boolean | Prisma.RoleCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["role"]>
 
@@ -413,23 +552,30 @@ export type RoleSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   id?: boolean
   roleName?: boolean
   description?: boolean
+  isSystem?: boolean
+  isActive?: boolean
 }, ExtArgs["result"]["role"]>
 
 export type RoleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   roleName?: boolean
   description?: boolean
+  isSystem?: boolean
+  isActive?: boolean
 }, ExtArgs["result"]["role"]>
 
 export type RoleSelectScalar = {
   id?: boolean
   roleName?: boolean
   description?: boolean
+  isSystem?: boolean
+  isActive?: boolean
 }
 
-export type RoleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "roleName" | "description", ExtArgs["result"]["role"]>
+export type RoleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "roleName" | "description" | "isSystem" | "isActive", ExtArgs["result"]["role"]>
 export type RoleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   roleUsers?: boolean | Prisma.Role$roleUsersArgs<ExtArgs>
+  rolePermissions?: boolean | Prisma.Role$rolePermissionsArgs<ExtArgs>
   _count?: boolean | Prisma.RoleCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type RoleIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -439,11 +585,14 @@ export type $RolePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   name: "Role"
   objects: {
     roleUsers: Prisma.$RoleUserSysPayload<ExtArgs>[]
+    rolePermissions: Prisma.$RolePermissionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
-    roleName: $Enums.EnumRoleSys
+    roleName: string
     description: string
+    isSystem: boolean
+    isActive: boolean
   }, ExtArgs["result"]["role"]>
   composites: {}
 }
@@ -839,6 +988,7 @@ readonly fields: RoleFieldRefs;
 export interface Prisma__RoleClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   roleUsers<T extends Prisma.Role$roleUsersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Role$roleUsersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RoleUserSysPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  rolePermissions<T extends Prisma.Role$rolePermissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Role$rolePermissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RolePermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -869,8 +1019,10 @@ export interface Prisma__RoleClient<T, Null = never, ExtArgs extends runtime.Typ
  */
 export interface RoleFieldRefs {
   readonly id: Prisma.FieldRef<"Role", 'Int'>
-  readonly roleName: Prisma.FieldRef<"Role", 'EnumRoleSys'>
+  readonly roleName: Prisma.FieldRef<"Role", 'String'>
   readonly description: Prisma.FieldRef<"Role", 'String'>
+  readonly isSystem: Prisma.FieldRef<"Role", 'Boolean'>
+  readonly isActive: Prisma.FieldRef<"Role", 'Boolean'>
 }
     
 
@@ -1285,6 +1437,30 @@ export type Role$roleUsersArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.RoleUserSysScalarFieldEnum | Prisma.RoleUserSysScalarFieldEnum[]
+}
+
+/**
+ * Role.rolePermissions
+ */
+export type Role$rolePermissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RolePermission
+   */
+  select?: Prisma.RolePermissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RolePermission
+   */
+  omit?: Prisma.RolePermissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RolePermissionInclude<ExtArgs> | null
+  where?: Prisma.RolePermissionWhereInput
+  orderBy?: Prisma.RolePermissionOrderByWithRelationInput | Prisma.RolePermissionOrderByWithRelationInput[]
+  cursor?: Prisma.RolePermissionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RolePermissionScalarFieldEnum | Prisma.RolePermissionScalarFieldEnum[]
 }
 
 /**

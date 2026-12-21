@@ -54,6 +54,8 @@ export const ModelName = {
   User: 'User',
   RoleUserSys: 'RoleUserSys',
   Role: 'Role',
+  SystemPermission: 'SystemPermission',
+  RolePermission: 'RolePermission',
   Session: 'Session',
   OAuthAccount: 'OAuthAccount',
   project: 'project',
@@ -116,10 +118,29 @@ export type RoleUserSysScalarFieldEnum = (typeof RoleUserSysScalarFieldEnum)[key
 export const RoleScalarFieldEnum = {
   id: 'id',
   roleName: 'roleName',
-  description: 'description'
+  description: 'description',
+  isSystem: 'isSystem',
+  isActive: 'isActive'
 } as const
 
 export type RoleScalarFieldEnum = (typeof RoleScalarFieldEnum)[keyof typeof RoleScalarFieldEnum]
+
+
+export const SystemPermissionScalarFieldEnum = {
+  id: 'id',
+  permissionKey: 'permissionKey',
+  description: 'description'
+} as const
+
+export type SystemPermissionScalarFieldEnum = (typeof SystemPermissionScalarFieldEnum)[keyof typeof SystemPermissionScalarFieldEnum]
+
+
+export const RolePermissionScalarFieldEnum = {
+  roleId: 'roleId',
+  permissionId: 'permissionId'
+} as const
+
+export type RolePermissionScalarFieldEnum = (typeof RolePermissionScalarFieldEnum)[keyof typeof RolePermissionScalarFieldEnum]
 
 
 export const SessionScalarFieldEnum = {

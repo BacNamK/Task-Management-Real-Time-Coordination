@@ -54,10 +54,18 @@ export class UsersRepository {
         data: { name, email, avatar },
       });
 
+      const defaultRole = await tx.role.findUnique({
+        where: { roleName: 'USER' },
+        select: { id: true },
+      });
+      if (!defaultRole) {
+        throw new Error('System role USER is missing. Run the Prisma seed first.');
+      }
+
       await tx.roleUserSys.create({
         data: {
           userId: (await tx.user.findUnique({ where: { email } }))!.id,
-          roleId: 1, // This is role default (USER) in system 
+          roleId: defaultRole.id,
         },
       });
 

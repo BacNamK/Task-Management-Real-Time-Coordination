@@ -222,14 +222,15 @@ export type RoleUserSysOrderByWithRelationInput = {
 
 export type RoleUserSysWhereUniqueInput = Prisma.AtLeast<{
   id?: bigint | number
-  userId?: bigint | number
+  userId_roleId?: Prisma.RoleUserSysUserIdRoleIdCompoundUniqueInput
   AND?: Prisma.RoleUserSysWhereInput | Prisma.RoleUserSysWhereInput[]
   OR?: Prisma.RoleUserSysWhereInput[]
   NOT?: Prisma.RoleUserSysWhereInput | Prisma.RoleUserSysWhereInput[]
+  userId?: Prisma.BigIntFilter<"RoleUserSys"> | bigint | number
   roleId?: Prisma.IntFilter<"RoleUserSys"> | number
   role?: Prisma.XOR<Prisma.RoleScalarRelationFilter, Prisma.RoleWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-}, "id" | "userId">
+}, "id" | "userId_roleId">
 
 export type RoleUserSysOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -299,6 +300,11 @@ export type RoleUserSysListRelationFilter = {
 
 export type RoleUserSysOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type RoleUserSysUserIdRoleIdCompoundUniqueInput = {
+  userId: bigint | number
+  roleId: number
 }
 
 export type RoleUserSysCountOrderByAggregateInput = {

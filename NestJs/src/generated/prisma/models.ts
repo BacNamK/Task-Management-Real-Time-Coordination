@@ -11,6 +11,8 @@
 export type * from './models/User.js'
 export type * from './models/RoleUserSys.js'
 export type * from './models/Role.js'
+export type * from './models/SystemPermission.js'
+export type * from './models/RolePermission.js'
 export type * from './models/Session.js'
 export type * from './models/OAuthAccount.js'
 export type * from './models/project.js'

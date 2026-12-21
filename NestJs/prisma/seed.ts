@@ -20,23 +20,53 @@ async function main() {
   }
 
   const roles = [
-    { roleName: 'ADMIN' as const, description: 'Quản trị viên' },
-    { roleName: 'MODER' as const, description: 'Điều hành viên' },
-    { roleName: 'USER' as const, description: 'Người dùng' },
+    { roleName: 'ADMIN', description: 'Quản trị viên' },
+    { roleName: 'MODER', description: 'Điều hành viên' },
+    { roleName: 'USER', description: 'Người dùng' },
   ];
 
   for (const role of roles) {
-    const existingRole = await prisma.role.findFirst({
+    await prisma.role.upsert({
       where: { roleName: role.roleName },
+      update: { description: role.description, isSystem: true },
+      create: { ...role, isSystem: true },
     });
+  }
 
-    if (existingRole) {
-      await prisma.role.update({
-        where: { id: existingRole.id },
-        data: { description: role.description },
+  const systemPermissions = [
+    { permissionKey: 'user.read', description: 'Xem thông tin người dùng' },
+    { permissionKey: 'user.manage', description: 'Quản lý người dùng' },
+    { permissionKey: 'project.create', description: 'Tạo project' },
+    { permissionKey: 'project.update', description: 'Cập nhật project' },
+  ];
+
+  for (const permission of systemPermissions) {
+    await prisma.systemPermission.upsert({
+      where: { permissionKey: permission.permissionKey },
+      update: { description: permission.description },
+      create: permission,
+    });
+  }
+
+  const rolePermissions: Record<string, string[]> = {
+    ADMIN: systemPermissions.map(({ permissionKey }) => permissionKey),
+    MODER: ['user.read', 'project.create', 'project.update'],
+    USER: ['project.update'],
+  };
+
+  for (const [roleName, permissionKeys] of Object.entries(rolePermissions)) {
+    const role = await prisma.role.findUniqueOrThrow({ where: { roleName } });
+    for (const permissionKey of permissionKeys) {
+      const permission = await prisma.systemPermission.findUniqueOrThrow({
+        where: { permissionKey },
       });
-    } else {
-      await prisma.role.create({ data: role });
+      await prisma.rolePermission.upsert({
+        where: {
+          roleId_permissionId: { roleId: role.id, permissionId: permission.id },
+        },
+        update: {},
+        create: { roleId: role.id, permissionId: permission.id },
+      });
     }
   }
 

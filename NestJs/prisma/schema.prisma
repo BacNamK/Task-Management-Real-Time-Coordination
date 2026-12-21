@@ -10,12 +10,6 @@ datasource db {
   provider = "postgresql"
 }
 
-enum EnumRoleSys {
-  ADMIN
-  MODER
-  USER
-}
-
 enum projectMemberRole {
   OWNER
   MODER
@@ -56,22 +50,47 @@ model User {
 
 model RoleUserSys {
   id     BigInt @id @default(autoincrement())
-  userId BigInt @unique @map("user_id")
+  userId BigInt @map("user_id")
   roleId Int    @map("role_id")
   role   Role   @relation(fields: [roleId], references: [id], onDelete: Cascade)
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  @@unique([userId, roleId])
+  @@index([userId])
   @@index([roleId])
   @@map("role_user")
 }
 
 model Role {
-  id          Int           @id @default(autoincrement())
-  roleName    EnumRoleSys   @map("role_name")
-  description String        @map("descrition") @db.Text
-  roleUsers   RoleUserSys[]
+  id              Int               @id @default(autoincrement())
+  roleName        String            @unique @map("role_name") @db.VarChar(100)
+  description     String            @db.Text
+  isSystem        Boolean           @default(false) @map("is_system")
+  isActive        Boolean           @default(true) @map("is_active")
+  roleUsers       RoleUserSys[]
+  rolePermissions RolePermission[]
 
   @@map("role")
+}
+
+model SystemPermission {
+  id              Int               @id @default(autoincrement())
+  permissionKey   String            @unique @map("permission_key") @db.VarChar(150)
+  description     String            @db.Text
+  rolePermissions RolePermission[]
+
+  @@map("system_permission")
+}
+
+model RolePermission {
+  roleId       Int             @map("role_id")
+  permissionId Int             @map("permission_id")
+  role         Role            @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   SystemPermission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@index([permissionId])
+  @@map("role_permission")
 }
 
 model Session {

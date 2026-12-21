@@ -9,15 +9,6 @@
 * 🟢 You can import this file directly.
 */
 
-export const EnumRoleSys = {
-  ADMIN: 'ADMIN',
-  MODER: 'MODER',
-  USER: 'USER'
-} as const
-
-export type EnumRoleSys = (typeof EnumRoleSys)[keyof typeof EnumRoleSys]
-
-
 export const projectMemberRole = {
   OWNER: 'OWNER',
   MODER: 'MODER',

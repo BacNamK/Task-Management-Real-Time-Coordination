@@ -164,23 +164,6 @@ export type IntWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedIntFilter<$PrismaModel>
 }
 
-export type EnumEnumRoleSysFilter<$PrismaModel = never> = {
-  equals?: $Enums.EnumRoleSys | Prisma.EnumEnumRoleSysFieldRefInput<$PrismaModel>
-  in?: $Enums.EnumRoleSys[] | Prisma.ListEnumEnumRoleSysFieldRefInput<$PrismaModel>
-  notIn?: $Enums.EnumRoleSys[] | Prisma.ListEnumEnumRoleSysFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumEnumRoleSysFilter<$PrismaModel> | $Enums.EnumRoleSys
-}
-
-export type EnumEnumRoleSysWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.EnumRoleSys | Prisma.EnumEnumRoleSysFieldRefInput<$PrismaModel>
-  in?: $Enums.EnumRoleSys[] | Prisma.ListEnumEnumRoleSysFieldRefInput<$PrismaModel>
-  notIn?: $Enums.EnumRoleSys[] | Prisma.ListEnumEnumRoleSysFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumEnumRoleSysWithAggregatesFilter<$PrismaModel> | $Enums.EnumRoleSys
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumEnumRoleSysFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumEnumRoleSysFilter<$PrismaModel>
-}
-
 export type BoolFilter<$PrismaModel = never> = {
   equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
   not?: Prisma.NestedBoolFilter<$PrismaModel> | boolean
@@ -553,23 +536,6 @@ export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
   _sum?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedIntFilter<$PrismaModel>
   _max?: Prisma.NestedIntFilter<$PrismaModel>
-}
-
-export type NestedEnumEnumRoleSysFilter<$PrismaModel = never> = {
-  equals?: $Enums.EnumRoleSys | Prisma.EnumEnumRoleSysFieldRefInput<$PrismaModel>
-  in?: $Enums.EnumRoleSys[] | Prisma.ListEnumEnumRoleSysFieldRefInput<$PrismaModel>
-  notIn?: $Enums.EnumRoleSys[] | Prisma.ListEnumEnumRoleSysFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumEnumRoleSysFilter<$PrismaModel> | $Enums.EnumRoleSys
-}
-
-export type NestedEnumEnumRoleSysWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.EnumRoleSys | Prisma.EnumEnumRoleSysFieldRefInput<$PrismaModel>
-  in?: $Enums.EnumRoleSys[] | Prisma.ListEnumEnumRoleSysFieldRefInput<$PrismaModel>
-  notIn?: $Enums.EnumRoleSys[] | Prisma.ListEnumEnumRoleSysFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumEnumRoleSysWithAggregatesFilter<$PrismaModel> | $Enums.EnumRoleSys
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumEnumRoleSysFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumEnumRoleSysFilter<$PrismaModel>
 }
 
 export type NestedBoolFilter<$PrismaModel = never> = {
