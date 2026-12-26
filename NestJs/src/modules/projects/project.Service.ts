@@ -1,8 +1,6 @@
+import { ExceptionHandler } from '../../common/exceptions/exception-handler.js';
 import {
-  BadRequestException,
   Injectable,
-  NotFoundException,
-  UnauthorizedException,
 } from '@nestjs/common';
 import { projectRepository } from './project.Repository.js';
 import { ChatRepository } from '../chat/chat.repository.js';
@@ -29,19 +27,19 @@ export class projectService {
 
   async gets(userId: string) {
     if (!userId || !/^\d+$/.test(userId)) {
-      throw new UnauthorizedException('INVALID_USER_ID');
+      throw ExceptionHandler.unauthorized('INVALID_USER_ID');
     }
     return this.Repository.gets(userId);
   }
 
   async target(uuid: string) {
     if (!uuid) {
-      throw new BadRequestException('UUID_REQUIRED');
+      throw ExceptionHandler.badRequest('UUID_REQUIRED');
     }
 
     const project = await this.Repository.target(uuid);
     if (!project) {
-      throw new NotFoundException('PROJECT_NOT_FOUND');
+      throw ExceptionHandler.notFound('PROJECT_NOT_FOUND');
     }
 
     return project;

@@ -17,6 +17,8 @@ import { WsAuthGuard } from './modules/auth/ws.auth.guard.js';
 import { AppCacheModule } from './infrastructure/cache/redis-cache.module.js';
 import { RedisModule } from './infrastructure/redis/redis.module.js';
 import { NotificationsModule } from './modules/notifications/notification.Module.js';
+import { PermissionsModule } from './modules/permissions/permissions.module.js';
+import { ExceptionModule } from './common/exceptions/exception.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -39,6 +41,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     AppCacheModule,
     RedisModule,
     NotificationsModule,
+    PermissionsModule,
+    ExceptionModule,
   ],
   controllers: [AppController],
   providers: [{ provide: APP_GUARD, useExisting: WsAuthGuard }],

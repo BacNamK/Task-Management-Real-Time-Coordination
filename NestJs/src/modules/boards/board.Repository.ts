@@ -1,3 +1,4 @@
+import { ExceptionHandler } from '../../common/exceptions/exception-handler.js';
 import { Injectable } from '@nestjs/common';
 import { prisma } from '../../infrastructure/database/prisma.client.js';
 import { CycleRepository } from '../cycles/cycle.Repository.js';
@@ -15,7 +16,7 @@ export class BoardRepository {
     const project = await this.projectRepository.findProject(projectUuid);
 
     if (!project) {
-      throw new Error('project not found');
+      throw ExceptionHandler.notFound('PROJECT_NOT_FOUND');
     }
 
     const boardCr = await prisma.board.create({

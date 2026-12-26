@@ -1,22 +1,11 @@
-import {
-  Injectable,
-  NestMiddleware,
-  UnauthorizedException,
-} from '@nestjs/common';
-import { Request, Response, NextFunction } from 'express';
-import jwt from 'jsonwebtoken';
+import { Injectable, NestMiddleware } from '@nestjs/common';
+import { Response, NextFunction } from 'express';
+import jwt, { JwtPayload } from 'jsonwebtoken';
+import { ExceptionHandler } from '../../common/exceptions/exception-handler.js';
 
-import { readFileSync } from 'node:fs';
-import { join } from 'path';
+import { publicKey } from './auth.keys.js';
 import { UsersRepository } from '../users/users.Repository.js';
-const publicKey = readFileSync(
-  join(process.cwd(), 'keys', 'public.pem'),
-  'utf8',
-);
-
-export type RequestCustom = Request & {
-  userId: string;
-};
+import type { RequestCustom } from './auth-users.types.js';
 
 @Injectable()
 export class AuthMiddleware implements NestMiddleware {
@@ -32,10 +21,10 @@ export class AuthMiddleware implements NestMiddleware {
     const token = req.headers.authorization?.split(' ')[1];
 
     if (!token) {
-      throw new UnauthorizedException('NO_TOKEN_PROVIDED');
+      throw ExceptionHandler.unauthorized('NO_TOKEN_PROVIDED');
     }
 
-    let payload: string | jwt.JwtPayload;
+    let payload: string | JwtPayload;
     try {
       payload = jwt.verify(token, publicKey, {
         algorithms: ['RS256'],
@@ -43,31 +32,29 @@ export class AuthMiddleware implements NestMiddleware {
         audience: 'nestjs-api',
       });
     } catch {
-      res.status(401).json({ message: 'INVALID_TOKEN_PROVIDED' });
-      return;
+      throw ExceptionHandler.unauthorized('INVALID_TOKEN_PROVIDED');
     }
 
     const isAuthRoute = /(?:^|\/)auth(?:\/|$)/.test(requestPath);
 
     if (!isAuthRoute) {
-      const userId = req.get('User-Uuid');
-      if (!userId) {
-        throw new UnauthorizedException('NO_USER_UUID_PROVIDED');
+      const userUuid = req.get('User-Uuid');
+      if (!userUuid) {
+        throw ExceptionHandler.unauthorized('NO_USER_UUID_PROVIDED');
       }
       if (
         typeof payload === 'string' ||
         typeof payload.uuid !== 'string' ||
-        payload.uuid !== userId
+        payload.uuid !== userUuid
       ) {
         res.status(401).json({ message: 'USER_UUID_MISMATCH' });
         return;
       }
-      const user = await this.usersRepository.returnId(userId);
+      const user = await this.usersRepository.inforUser(userUuid);
       if (!user) {
-        res.status(401).json({ message: 'USER_NOT_FOUND' });
-        return;
+        throw ExceptionHandler.unauthorized('USER_NOT_FOUND');
       }
-      req.userId = user.id.toString();
+      req.user = user;
     }
 
     next();

@@ -1,20 +1,15 @@
 // ws-auth.guard.ts
-import {
-  CanActivate,
-  ExecutionContext,
-  Injectable,
-} from '@nestjs/common';
+import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
 import { WsException } from '@nestjs/websockets';
+
 import jwt from 'jsonwebtoken';
-import { readFileSync } from 'node:fs';
-import { join } from 'path';
-import type { JwtPayload } from 'jsonwebtoken';
-const publicKey = readFileSync(
-  join(process.cwd(), 'keys', 'public.pem'),
-  'utf8',
-);
 import { Socket } from 'socket.io';
+import type { JwtPayload } from 'jsonwebtoken';
+
+import { publicKey } from './auth.keys.js';
+import { ExceptionHandler } from '../../common/exceptions/exception-handler.js';
 import { UsersRepository } from '../users/users.Repository.js';
+
 @Injectable()
 export class WsAuthGuard implements CanActivate {
   constructor(private readonly usersRepository: UsersRepository) {}
@@ -26,7 +21,7 @@ export class WsAuthGuard implements CanActivate {
 
     const client: Socket = context.switchToWs().getClient<Socket>();
     if (typeof client.data.user?.userId !== 'string') {
-      throw new WsException('UNAUTHENTICATED_SOCKET');
+      throw ExceptionHandler.websocket('UNAUTHENTICATED_SOCKET');
     }
 
     return true;
@@ -49,7 +44,7 @@ export class WsAuthGuard implements CanActivate {
     const token = client.handshake.auth?.token || client.handshake.query?.token;
 
     if (typeof token !== 'string') {
-      throw new WsException('TOKEN_NOT_FOUND');
+      throw ExceptionHandler.websocket('TOKEN_NOT_FOUND');
     }
 
     let payload: JwtPayload;
@@ -60,24 +55,24 @@ export class WsAuthGuard implements CanActivate {
         audience: 'nestjs-websocket',
       });
       if (typeof verified === 'string') {
-        throw new WsException('INVALID_TOKEN');
+        throw ExceptionHandler.websocket('INVALID_TOKEN');
       }
       payload = verified;
     } catch {
-      throw new WsException('INVALID_TOKEN');
+      throw ExceptionHandler.websocket('INVALID_TOKEN');
     }
 
     if (
       payload.tokenUse !== 'websocket' ||
-      typeof payload.userId !== 'string' ||
-      payload.sub !== payload.userId
+      typeof payload.userUuid !== 'string' ||
+      payload.sub !== payload.userUuid
     ) {
-      throw new WsException('INVALID_TOKEN');
+      throw ExceptionHandler.websocket('INVALID_TOKEN');
     }
 
-    const user = await this.usersRepository.returnId(payload.userId);
+    const user = await this.usersRepository.inforUser(payload.userUuid);
     if (!user) {
-      throw new WsException('INVALID_TOKEN');
+      throw ExceptionHandler.websocket('INVALID_TOKEN');
     }
     client.data.user = { ...payload, userId: user.id.toString() };
   }

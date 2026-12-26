@@ -1,4 +1,5 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { ExceptionHandler } from '../../common/exceptions/exception-handler.js';
+import { Injectable } from '@nestjs/common';
 import { prisma } from '../../infrastructure/database/prisma.client.js';
 import { UsersRepository } from '../users/users.Repository.js';
 import { serializeBigInt } from '../../common/utils/bigint.util.js';
@@ -185,7 +186,7 @@ export class projectRepository {
     }
     const user = await this.usersRepository.findUserByName(userName);
     if (!user) {
-      return { message: 'User not found' };
+      return { message: 'USER_NOT_FOUND' };
     }
 
     const project = await prisma.project.findUnique({
@@ -199,7 +200,7 @@ export class projectRepository {
     });
 
     if (!project) {
-      throw new NotFoundException('PROJECT_NOT_FOUND');
+      throw ExceptionHandler.notFound('PROJECT_NOT_FOUND');
     }
 
     const checkMember = await prisma.projectMember.findUnique({
@@ -223,7 +224,7 @@ export class projectRepository {
       where: { uuid: projectUuid },
       select: { id: true, uuid: true },
     });
-    if (!project) throw new NotFoundException('PROJECT_NOT_FOUND');
+    if (!project) throw ExceptionHandler.notFound('PROJECT_NOT_FOUND');
     return prisma.$transaction(async (tx) => {
       const noti = await tx.notification.create({
         data: {

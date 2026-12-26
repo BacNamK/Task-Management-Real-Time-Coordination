@@ -1,7 +1,6 @@
+import { ExceptionHandler } from '../../common/exceptions/exception-handler.js';
 import {
-  ForbiddenException,
   Injectable,
-  NotFoundException,
 } from '@nestjs/common';
 import { prisma } from '../../infrastructure/database/prisma.client.js';
 import type { MessageEmit, MessageSendType } from '../../realtime/realtime.types.js';
@@ -23,7 +22,7 @@ export class ChatRepository {
     });
 
     if (!room) {
-      throw new NotFoundException(`Chat room ${data.roomUuid} was not found`);
+      throw ExceptionHandler.notFound('CHAT_ROOM_NOT_FOUND');
     }
 
     if (data.replyToId) {
@@ -37,7 +36,7 @@ export class ChatRepository {
       });
 
       if (!replyTarget) {
-        throw new NotFoundException('Reply target was not found in this room');
+        throw ExceptionHandler.notFound('REPLY_TARGET_NOT_FOUND_IN_THIS_ROOM');
       }
     }
 
@@ -65,7 +64,7 @@ export class ChatRepository {
     });
 
     if (!room) {
-      throw new NotFoundException(`Chat room ${roomUuid} was not found`);
+      throw ExceptionHandler.notFound('CHAT_ROOM_NOT_FOUND');
     }
 
     const membership = await prisma.projectMember.findUnique({
@@ -79,7 +78,7 @@ export class ChatRepository {
     });
 
     if (!membership) {
-      throw new ForbiddenException('You are not a member of this project');
+      throw ExceptionHandler.forbidden('NOT_A_PROJECT_MEMBER');
     }
 
     const messages = await prisma.message.findMany({
@@ -136,7 +135,7 @@ export class ChatRepository {
     });
 
     if (result.count === 0) {
-      throw new NotFoundException('Message was not found or cannot be deleted');
+      throw ExceptionHandler.notFound('MESSAGE_NOT_FOUND_OR_CANNOT_BE_DELETED');
     }
   }
 }

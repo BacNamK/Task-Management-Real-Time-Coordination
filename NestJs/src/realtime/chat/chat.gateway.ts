@@ -1,10 +1,10 @@
+import { ExceptionHandler } from '../../common/exceptions/exception-handler.js';
 import {
   ConnectedSocket,
   MessageBody,
   SubscribeMessage,
   WebSocketGateway,
   WebSocketServer,
-  WsException,
 } from '@nestjs/websockets';
 import type { Namespace, Socket } from 'socket.io';
 import type { MessagePayload, MessageSendType } from '../realtime.types.js';
@@ -84,7 +84,7 @@ export class ChatGateway {
   private getUserId(client: Socket): string {
     const userId: unknown = client.data.user?.userId;
     if (typeof userId !== 'string' || !/^\d+$/.test(userId)) {
-      throw new WsException('USER_ID_NOT_FOUND');
+      throw ExceptionHandler.websocket('USER_ID_NOT_FOUND');
     }
 
     return userId;

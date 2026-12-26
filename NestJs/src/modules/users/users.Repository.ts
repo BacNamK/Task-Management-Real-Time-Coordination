@@ -1,15 +1,20 @@
 import { Injectable } from '@nestjs/common';
 import { prisma } from '../../infrastructure/database/prisma.client.js';
 import { serializeBigInt } from '../../common/utils/bigint.util.js';
-
+import { ExceptionHandler } from '../../common/exceptions/exception-handler.js';
 @Injectable()
 export class UsersRepository {
   constructor() {}
 
-  async returnId(userUuid: string) {
+  async inforUser(userUuid: string) {
     return await prisma.user.findUnique({
       where: { uuid: userUuid },
-      select: { id: true },
+      select: {
+        id: true,
+        name: true,
+        uuid: true,
+        roleUsers: { select: { role: { select: { roleName: true } } } },
+      },
     });
   }
 
@@ -59,7 +64,9 @@ export class UsersRepository {
         select: { id: true },
       });
       if (!defaultRole) {
-        throw new Error('System role USER is missing. Run the Prisma seed first.');
+        throw ExceptionHandler.internal(
+          'SYSTEM_ROLE_USER_MISSING_RUN_PRISMA_SEED',
+        );
       }
 
       await tx.roleUserSys.create({

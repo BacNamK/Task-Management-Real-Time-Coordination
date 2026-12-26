@@ -1,3 +1,4 @@
+import { ExceptionHandler } from '../../common/exceptions/exception-handler.js';
 import { Injectable } from '@nestjs/common';
 import { CycleRepository } from '../cycles/cycle.Repository.js';
 import { BoardRepository } from './board.Repository.js';
@@ -11,10 +12,10 @@ export class BoardService {
 
   async create(name: string, projectUuid: string) {
     if (!name) {
-      throw new Error('Name is required');
+      throw ExceptionHandler.badRequest('NAME_IS_REQUIRED');
     }
     if (!projectUuid) {
-      throw new Error('projectUuid is required');
+      throw ExceptionHandler.badRequest('PROJECT_UUID_IS_REQUIRED');
     }
 
     const board = JSON.parse(
