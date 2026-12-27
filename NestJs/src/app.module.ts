@@ -3,6 +3,7 @@ import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller.js';
 
 import { UsersModule } from './modules/users/user.Module.js';
+import { ProjectMembersModule } from './modules/project_members/project_members.module.js';
 import { projectModule } from './modules/projects/project.Module.js';
 import { AuthMiddleware } from './modules/auth/auth.middleware.js';
 import { AuthUsersModule } from './modules/auth/auth-users.module.js';
@@ -32,6 +33,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       serviceId: 'NestJs',
     }),
     UsersModule,
+    ProjectMembersModule,
     projectModule,
     BoardModule,
     CycleModule,

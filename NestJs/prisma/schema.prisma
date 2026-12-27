@@ -22,6 +22,44 @@ enum EnumStatus {
   ARCHIVED
 }
 
+enum ProjectStatus {
+  PLANNING
+  ACTIVE
+  ON_HOLD
+  COMPLETED
+  ARCHIVED
+}
+
+enum MethodologyType {
+  AGILE
+  SCRUM
+  KANBAN
+  WATERFALL
+  LEAN
+  XP
+  SCRUMBAN
+  CUSTOM
+}
+
+enum WorkflowMode {
+  CONTINUOUS_FLOW
+  ITERATION
+  PHASED
+  HYBRID
+}
+
+enum BoardMemberRole {
+  OWNER
+  MODERATOR
+  MEMBER
+}
+
+enum TaskMemberRole {
+  MEMBER
+  REVIEWER
+  FOLLOWER
+}
+
 model User {
   id                   BigInt                @id @default(autoincrement())
   uuid                 String                @unique @default(dbgenerated("gen_random_uuid()")) @db.Text
@@ -31,6 +69,9 @@ model User {
   createdAt            DateTime              @default(now()) @map("created_at") @db.Timestamp(6)
   roleUsers            RoleUserSys[]
   projectMembers       projectMember[]
+  boardMemberships     BoardMember[]
+  boardActivities      BoardActivity[]       @relation("BoardActivityActor")
+  taskMemberships      TaskMember[]
   createdTasks         Task[]                @relation("CreatedTasks")
   assignedTasks        Assigneeds[]
   messages             Message[]
@@ -44,6 +85,7 @@ model User {
   notification         Notification[]
   actionrequest        ActionRequest[]
   notificationReceipts NotificationReceipt[]
+  ownedProjects        project[]              @relation("ProjectOwner")
 
   @@map("user")
 }
@@ -122,14 +164,57 @@ model project {
   name           String          @db.VarChar
   description    String?         @db.Text
   isDelete       Boolean         @default(false)
+  isSpecial      Boolean         @default(false) @map("is_special")
   createdAt      DateTime        @default(now()) @map("created_at") @db.Timestamp(6)
+  status         ProjectStatus   @default(PLANNING)
+  startDate      DateTime?       @map("start_date") @db.Timestamp(6)
+  targetDate     DateTime?       @map("target_date") @db.Timestamp(6)
+  ownerId        BigInt?         @map("owner_id")
+  goal           String?         @db.Text
+  scope          String?         @db.Text
+  successCriteria String?        @map("success_criteria") @db.Text
+  updatedAt      DateTime        @updatedAt @map("updated_at") @db.Timestamp(6)
+  globalMethodology Boolean      @default(true) @map("global_methodology")
+  owner          User?           @relation("ProjectOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  methodology    Methodology[]
   members        projectMember[]
   boards         Board[]
   chatRooms      ChatRoom[]
   files          Files[]
   imageAndVideos ImageAndVideo[]
 
+  @@index([ownerId])
   @@map("project")
+}
+
+model Methodology {
+  id                         BigInt         @id @default(autoincrement())
+  projectId                  BigInt         @map("project_id")
+  name                       String         @db.VarChar(100)
+  description                String?        @db.Text
+  type                       MethodologyType @default(CUSTOM)
+  workflowMode               WorkflowMode   @default(CONTINUOUS_FLOW) @map("workflow_mode")
+  maxActiveTasks             Int?           @map("max_active_tasks")
+  wipLimit                   Int?           @map("wip_limit")
+  iterationLengthDays        Int?           @map("iteration_length_days")
+  releaseCadenceDays         Int?           @map("release_cadence_days")
+  estimationUnit             String?        @map("estimation_unit") @db.VarChar(50)
+  prioritizationMethod       String?        @map("prioritization_method") @db.VarChar(100)
+  planningCadence            String?        @map("planning_cadence") @db.VarChar(50)
+  requireDueDate             Boolean        @default(false) @map("require_due_date")
+  requireDescription         Boolean        @default(false) @map("require_description")
+  requireAcceptanceCriteria  Boolean        @default(false) @map("require_acceptance_criteria")
+  requireEstimation          Boolean        @default(false) @map("require_estimation")
+  reviewRequired             Boolean        @default(false) @map("review_required")
+  approvalRequired           Boolean        @default(false) @map("approval_required")
+  retrospectiveRequired      Boolean        @default(false) @map("retrospective_required")
+  allowIterationScopeChanges Boolean        @default(true) @map("allow_iteration_scope_changes")
+  definitionOfDone           String?        @map("definition_of_done") @db.Text
+  project                    project        @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  customBoards               Board[]        @relation("BoardCustomMethodology")
+
+  @@index([projectId])
+  @@map("methodology")
 }
 
 model projectMember {
@@ -158,18 +243,55 @@ model Permission {
 }
 
 model Board {
-  id          BigInt   @id @default(autoincrement())
-  title       String   @db.VarChar(255)
-  projectId   BigInt   @map("project_id")
-  description String?  @db.Text
-  isDelete    Boolean  @default(false)
-  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamp(6)
-  project     project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  tasks       Task[]
-  cycles      Cycle[]
+  id                  BigInt       @id @default(autoincrement())
+  title               String       @db.VarChar(255)
+  projectId           BigInt       @map("project_id")
+  description         String?      @db.Text
+  isDelete            Boolean      @default(false)
+  createdAt           DateTime     @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt           DateTime     @updatedAt @map("updated_at") @db.Timestamp(6)
+  useGlobalMethodology Boolean     @default(true) @map("use_global_methodology")
+  customMethodologyId BigInt?      @map("custom_methodology_id")
+  project             project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  customMethodology   Methodology? @relation("BoardCustomMethodology", fields: [customMethodologyId], references: [id], onDelete: SetNull)
+  members             BoardMember[]
+  tasks               Task[]
+  cycles              Cycle[]
+  activities          BoardActivity[]
+  workflowStages      WorkflowStage[]
 
   @@index([projectId])
+  @@index([customMethodologyId])
   @@map("board")
+}
+
+model BoardActivity {
+  id        BigInt   @id @default(autoincrement())
+  boardId   BigInt   @map("board_id")
+  actorId   BigInt?  @map("actor_id")
+  action    String   @db.VarChar(100)
+  details   Json?
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  board     Board    @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  actor     User?    @relation("BoardActivityActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([boardId, createdAt])
+  @@index([actorId])
+  @@map("board_activity")
+}
+
+model BoardMember {
+  id        BigInt          @id @default(autoincrement())
+  boardId   BigInt          @map("board_id")
+  userId    BigInt          @map("user_id")
+  role      BoardMemberRole @default(MEMBER)
+  createdAt DateTime        @default(now()) @map("created_at") @db.Timestamp(6)
+  board     Board           @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([boardId, userId])
+  @@index([userId])
+  @@map("board_member")
 }
 
 model Cycle {
@@ -177,15 +299,33 @@ model Cycle {
   title     String    @db.VarChar
   position  Int       @default(0)
   status    Boolean   @default(true)
-  columns   Json[]
+  startDate DateTime? @map("start_date") @db.Timestamp(6)
+  endDate   DateTime? @map("end_date") @db.Timestamp(6)
   boardId   BigInt    @map("board_id")
   createdAt DateTime  @default(now()) @map("created_at") @db.Timestamp(6)
-  updatedAt DateTime? @map("updated_at") @db.Timestamp(6)
+  updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamp(6)
   board     Board     @relation(fields: [boardId], references: [id], onDelete: Cascade)
   tasks     Task[]
 
   @@index([boardId, position])
   @@map("cycle")
+}
+
+model WorkflowStage {
+  id        BigInt   @id @default(autoincrement())
+  boardId   BigInt   @map("board_id")
+  name      String   @db.VarChar(100)
+  position  Int      @default(0)
+  color     String?  @db.VarChar(30)
+  isComplete Boolean @default(false) @map("is_complete")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(6)
+  board     Board    @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  tasks     Task[]
+
+  @@unique([boardId, position])
+  @@index([boardId])
+  @@map("workflow_stage")
 }
 
 model Task {
@@ -194,28 +334,49 @@ model Task {
   title       String       @db.VarChar
   position    Int
   description String?      @db.Text
+  estimate    Decimal?     @db.Decimal(8, 2)
+  estimateUnit String?     @map("estimate_unit") @db.VarChar(30)
+  acceptanceCriteria String? @map("acceptance_criteria") @db.Text
   isDelete    Boolean      @default(false)
   priority    Int          @default(1)
   censorId    BigInt?      @map("censor_id")
   createdAt   DateTime     @default(now()) @map("created_at") @db.Timestamp(6)
   dueDate     DateTime?    @map("due_date") @db.Timestamp(6)
-  updatedAt   DateTime?    @map("updated_at") @db.Timestamp(6)
+  updatedAt   DateTime     @updatedAt @map("updated_at") @db.Timestamp(6)
   creatorId   BigInt       @map("creator_id")
   cycleId     BigInt?      @map("cycle_id")
+  workflowStageId BigInt?  @map("workflow_stage_id")
   boardId     BigInt       @map("board_id")
   assigneeds  Assigneeds[]
+  members     TaskMember[]
   files       Files[]
   comments    Comments[]
   tags        TaskTag[]
   board       Board        @relation(fields: [boardId], references: [id], onDelete: Cascade)
   creator     User         @relation("CreatedTasks", fields: [creatorId], references: [id], onDelete: Restrict)
   cycle       Cycle?       @relation(fields: [cycleId], references: [id], onDelete: SetNull)
+  workflowStage WorkflowStage? @relation(fields: [workflowStageId], references: [id], onDelete: SetNull)
   user        User?        @relation(fields: [censorId], references: [id], onDelete: SetNull)
 
   @@index([boardId, position])
   @@index([creatorId])
   @@index([cycleId])
+  @@index([workflowStageId])
   @@map("task")
+}
+
+model TaskMember {
+  id        BigInt         @id @default(autoincrement())
+  taskId    BigInt         @map("task_id")
+  userId    BigInt         @map("user_id")
+  role      TaskMemberRole @default(MEMBER)
+  createdAt DateTime       @default(now()) @map("created_at") @db.Timestamp(6)
+  task      Task           @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([taskId, userId])
+  @@index([userId])
+  @@map("task_members")
 }
 
 model Tags {
@@ -259,35 +420,19 @@ model Files {
   provider   String?
   createdAt  DateTime @default(now()) @map("created_at")
   sendById   BigInt   @map("send_by_id")
+  from       String   
+  fromId     String 
   projectId  BigInt   @map("project_id")
-  taskId     BigInt   @map("task_id")
   user       User     @relation(fields: [sendById], references: [id], onDelete: Cascade)
   project    project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
   task       Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
 
   @@index([sendById])
   @@index([projectId])
-  @@index([taskId])
   @@map("files")
 }
 
-model ImageAndVideo {
-  id         String  @id @default(uuid())
-  mimeType   String  @map("mime_type")
-  size       Float
-  storageKey String  @unique @map("storage_key")
-  bucket     String
-  provider   String?
-  messageId  String  @map("message_id")
-  sendById   BigInt  @map("send_by_id")
-  projectId  BigInt  @map("project_id")
-  user       User    @relation(fields: [sendById], references: [id], onDelete: Cascade)
-  project    project @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  message    Message @relation(fields: [messageId], references: [id], onDelete: Cascade)
 
-  @@index([projectId])
-  @@map("imageandvideo")
-}
 
 model Assigneeds {
   id     BigInt @id @default(autoincrement())

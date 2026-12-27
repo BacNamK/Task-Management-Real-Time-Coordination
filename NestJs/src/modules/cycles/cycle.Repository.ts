@@ -12,10 +12,6 @@ export class CycleRepository {
         title: 'Default',
         position: 0,
         boardId: boardId,
-        columns: [
-          { position: 0, name: 'In Progress' },
-          { position: 1, name: 'Done' },
-        ],
       },
     });
     return serializeBigInt(cycle);
@@ -26,7 +22,10 @@ export class CycleRepository {
       where: { id: id },
       data: {
         title: rawdData.nameCycle,
-        columns: rawdData.columns,
+        position: rawdData.position,
+        status: rawdData.status,
+        startDate: rawdData.startDate,
+        endDate: rawdData.endDate,
       },
     });
     return serializeBigInt(cycle);

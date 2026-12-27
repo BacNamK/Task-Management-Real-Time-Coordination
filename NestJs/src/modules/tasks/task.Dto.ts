@@ -3,8 +3,10 @@ import {
   IsArray,
   IsDateString,
   IsInt,
+  IsNumber,
   IsNotEmpty,
   IsNumberString,
+  Min,
   IsOptional,
   IsString,
   ValidateNested,
@@ -26,6 +28,19 @@ export class TaskDto {
   @IsOptional()
   @IsString()
   readonly description?: string;
+
+  @IsOptional()
+  @IsNumber()
+  @Min(0)
+  readonly estimate?: number | null;
+
+  @IsOptional()
+  @IsString()
+  readonly estimateUnit?: string | null;
+
+  @IsOptional()
+  @IsString()
+  readonly acceptanceCriteria?: string | null;
 
   @IsOptional()
   @IsNumberString()

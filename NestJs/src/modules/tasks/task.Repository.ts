@@ -10,6 +10,9 @@ export class TaskRepository {
         data: {
           title: data.title,
           description: data.description || null,
+          estimate: data.estimate ?? null,
+          estimateUnit: data.estimateUnit ?? null,
+          acceptanceCriteria: data.acceptanceCriteria ?? null,
           position: data.position,
           dueDate: data.dueDate || null,
           cycleId: data.cycleId ? BigInt(data.cycleId) : null,
