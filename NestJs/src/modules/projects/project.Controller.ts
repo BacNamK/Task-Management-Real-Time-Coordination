@@ -8,15 +8,17 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
-import { projectService } from './project.Service.js';
+import { projectService } from './service/project.Service.js';
 import { CreateDto } from './project.Dto.js';
 import { UserId } from '../../common/decorators/decorator-id.js';
 import { NotificationGateway } from '../../realtime/notifications/notification.gateway.js';
+import { ProjectNotificationService } from './service/project-notification.service.js';
 @Controller('/projects')
 export class projectController {
   constructor(
     private readonly Service: projectService,
     private readonly NotificationGateway: NotificationGateway,
+    private readonly projectNotificationService: ProjectNotificationService,
   ) {}
 
   @Post('/create')
@@ -52,6 +54,21 @@ export class projectController {
     // Gửi thông báo đến người được mời tham gia dự án
     this.NotificationGateway.payloadUserActives(userId, data.noti);
     return { success: true };
+  }
+
+  @Post('/acceptinvite')
+  async acceptAction(
+    @UserId() userId: string,
+    @Body() Body: { acctionId: string },
+  ) {
+    const result = await this.projectNotificationService.acceptInviteProject(
+      Body.acctionId,
+      userId,
+    );
+
+    if (!result) return { success: false };
+
+    return { data: result, success: true };
   }
 
   @Get('/:uuid/preview')

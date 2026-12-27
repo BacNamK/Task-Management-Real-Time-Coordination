@@ -120,10 +120,9 @@ export class NotificationRepository {
       projectId: member.projectId.toString(),
     };
   }
-  async updateSatus(listIds: string[]) {
-    console.log(listIds);
+  async updateStatus(notificationIds: string[]) {
     await prisma.notificationReceipt.updateMany({
-      where: { notificationId: { in: listIds } },
+      where: { notificationId: { in: notificationIds } },
       data: {
         isRead: true,
       },

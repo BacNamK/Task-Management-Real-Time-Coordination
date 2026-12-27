@@ -31,7 +31,7 @@ export class UsersRepository {
   async findUserByName(name: string) {
     return await prisma.user.findUnique({
       where: { name },
-      select: { name: true, avatar: true, uuid: true },
+      select: { name: true, avatar: true, id: true, uuid: true },
     });
   }
   async findUserByEmail(email: string) {

@@ -6,9 +6,9 @@ import { prisma } from '../../../../infrastructure/database/prisma.client.js';
 
 @Injectable()
 export class UserRoleService {
-  private async authorize(userUuid: string) {
+  private async authorize(userId: string) {
     const user = await prisma.user.findUnique({
-      where: { uuid: userUuid },
+      where: { id: BigInt(userId) },
       select: {
         roleUsers: {
           select: {
@@ -34,8 +34,8 @@ export class UserRoleService {
     if (!allowed) throw ExceptionHandler.forbidden('MISSING_USER_MANAGE_PERMISSION');
   }
 
-  async list(userUuid: string, targetUserUuid: string) {
-    await this.authorize(userUuid);
+  async list(userId: string, targetUserUuid: string) {
+    await this.authorize(userId);
     const user = await prisma.user.findUnique({
       where: { uuid: targetUserUuid },
       select: {
@@ -49,8 +49,8 @@ export class UserRoleService {
     return user;
   }
 
-  async assign(userUuid: string, targetUserUuid: string, roleId: number) {
-    await this.authorize(userUuid);
+  async assign(userId: string, targetUserUuid: string, roleId: number) {
+    await this.authorize(userId);
     const [user, role] = await Promise.all([
       prisma.user.findUnique({ where: { uuid: targetUserUuid }, select: { id: true } }),
       prisma.role.findUnique({ where: { id: roleId } }),
@@ -62,16 +62,16 @@ export class UserRoleService {
       update: {},
       create: { userId: user.id, roleId },
     });
-    return this.list(userUuid, targetUserUuid);
+    return this.list(userId, targetUserUuid);
   }
 
   async change(
-    userUuid: string,
+    userId: string,
     targetUserUuid: string,
     currentRoleId: number,
     nextRoleId: number,
   ) {
-    await this.authorize(userUuid);
+    await this.authorize(userId);
     const user = await prisma.user.findUnique({
       where: { uuid: targetUserUuid },
       select: { id: true },
@@ -93,11 +93,11 @@ export class UserRoleService {
         create: { userId: user.id, roleId: nextRoleId },
       }),
     ]);
-    return this.list(userUuid, targetUserUuid);
+    return this.list(userId, targetUserUuid);
   }
 
-  async revoke(userUuid: string, targetUserUuid: string, roleId: number) {
-    await this.authorize(userUuid);
+  async revoke(userId: string, targetUserUuid: string, roleId: number) {
+    await this.authorize(userId);
     const user = await prisma.user.findUnique({
       where: { uuid: targetUserUuid },
       select: { id: true },
@@ -114,6 +114,6 @@ export class UserRoleService {
     await prisma.roleUserSys.delete({
       where: { userId_roleId: { userId: user.id, roleId } },
     });
-    return this.list(userUuid, targetUserUuid);
+    return this.list(userId, targetUserUuid);
   }
 }

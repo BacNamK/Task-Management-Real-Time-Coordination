@@ -1,48 +1,37 @@
-import {
-  Body,
-  Controller,
-  Get,
-  HttpCode,
-  Param,
-  Patch,
-  Post,
-  Query,
-} from '@nestjs/common';
+import { Body, Controller, Get, Patch, Post } from '@nestjs/common';
 import { UserId } from '../../common/decorators/decorator-id.js';
 import { NotificationService } from './notification.Service.js';
-import { NotificationRepository } from './notification.Repository.js';
-import { ok } from 'assert';
+import { ProjectNotificationService } from '../projects/service/project-notification.service.js';
 
 @Controller('notifications')
 export class NotificationController {
   constructor(
-    private readonly service: NotificationService,
-    private readonly repository: NotificationRepository,
+    private readonly notificationService: NotificationService,
+    private readonly projectNotificationService: ProjectNotificationService,
   ) {}
 
   @Get()
   findForCurrentUser(@UserId() userId: string) {
-    return this.service.findByRecipientId(userId);
+    return this.notificationService.findByRecipientId(userId);
   }
 
   @Post('/acceptinvite')
-  async acceptAction(
+  async acceptInvite(
     @UserId() userId: string,
-    @Body() Body: { acctionId: string },
+    @Body() body: { acctionId: string },
   ) {
-    const result = await this.repository.acceptInviteProject(
-      Body.acctionId,
+    const result = await this.projectNotificationService.acceptInviteProject(
+      body.acctionId,
       userId,
     );
 
     if (!result) return { success: false };
-
     return { data: result, success: true };
   }
 
   @Patch('/updatesatus')
   async updateStatus(@Body() body: string[]) {
-    await this.service.updateStatus(body);
+    await this.notificationService.updateStatus(body);
     return { success: true };
   }
 }

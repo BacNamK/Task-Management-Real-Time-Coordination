@@ -6,9 +6,9 @@ import { prisma } from '../../../../infrastructure/database/prisma.client.js';
 
 @Injectable()
 export class PermissionManagementService {
-  private async authorize(userUuid: string) {
+  private async authorize(userId: string) {
     const user = await prisma.user.findUnique({
-      where: { uuid: userUuid },
+      where: { id: BigInt(userId) },
       select: {
         roleUsers: {
           select: {
@@ -34,18 +34,18 @@ export class PermissionManagementService {
     if (!allowed) throw ExceptionHandler.forbidden('MISSING_USER_MANAGE_PERMISSION');
   }
 
-  async list(userUuid: string) {
-    await this.authorize(userUuid);
+  async list(userId: string) {
+    await this.authorize(userId);
     return prisma.systemPermission.findMany({
       orderBy: { permissionKey: 'asc' },
     });
   }
 
   async create(
-    userUuid: string,
+    userId: string,
     body: { permissionKey: string; description: string },
   ) {
-    await this.authorize(userUuid);
+    await this.authorize(userId);
     try {
       return await prisma.systemPermission.create({ data: body });
     } catch {
@@ -54,11 +54,11 @@ export class PermissionManagementService {
   }
 
   async update(
-    userUuid: string,
+    userId: string,
     permissionId: number,
     body: { permissionKey?: string; description?: string },
   ) {
-    await this.authorize(userUuid);
+    await this.authorize(userId);
     const permission = await prisma.systemPermission.findUnique({
       where: { id: permissionId },
     });
@@ -73,8 +73,8 @@ export class PermissionManagementService {
     }
   }
 
-  async delete(userUuid: string, permissionId: number) {
-    await this.authorize(userUuid);
+  async delete(userId: string, permissionId: number) {
+    await this.authorize(userId);
     const permission = await prisma.systemPermission.findUnique({
       where: { id: permissionId },
       include: { _count: { select: { rolePermissions: true } } },

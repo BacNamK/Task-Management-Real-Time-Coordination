@@ -21,7 +21,7 @@ export class TaskController {
   async update(
     @Query('id') id: bigint,
     @Body() data: any,
-    @UserId() userId: bigint,
+    @UserId() userId: string,
   ) {
     return await this.Service.update(id, data, userId);
   }

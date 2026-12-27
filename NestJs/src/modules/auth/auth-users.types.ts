@@ -18,9 +18,9 @@ export type AuthUserResponse = {
 
 export type RequestCustom = Request & {
   user: {
-    id: BigInt;
+    id: bigint;
     name: string;
     uuid: string;
     roleUsers: { role: { roleName: string } }[];
-  }; // Replace 'any' with the actual type of your user object
+  };
 };

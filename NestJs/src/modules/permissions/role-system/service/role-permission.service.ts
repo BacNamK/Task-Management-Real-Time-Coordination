@@ -6,9 +6,9 @@ import { prisma } from '../../../../infrastructure/database/prisma.client.js';
 
 @Injectable()
 export class RolePermissionService {
-  private async authorize(userUuid: string) {
+  private async authorize(userId: string) {
     const user = await prisma.user.findUnique({
-      where: { uuid: userUuid },
+      where: { id: BigInt(userId) },
       select: {
         roleUsers: {
           select: {
@@ -34,8 +34,8 @@ export class RolePermissionService {
     if (!allowed) throw ExceptionHandler.forbidden('MISSING_USER_MANAGE_PERMISSION');
   }
 
-  async list(userUuid: string, roleId: number) {
-    await this.authorize(userUuid);
+  async list(userId: string, roleId: number) {
+    await this.authorize(userId);
     const role = await prisma.role.findUnique({
       where: { id: roleId },
       include: { rolePermissions: { include: { permission: true } } },
@@ -44,8 +44,8 @@ export class RolePermissionService {
     return role.rolePermissions.map(({ permission }) => permission);
   }
 
-  async set(userUuid: string, roleId: number, permissionIds: number[]) {
-    await this.authorize(userUuid);
+  async set(userId: string, roleId: number, permissionIds: number[]) {
+    await this.authorize(userId);
     const role = await prisma.role.findUnique({ where: { id: roleId } });
     if (!role) throw ExceptionHandler.notFound('ROLE_NOT_FOUND');
     const permissions = await prisma.systemPermission.findMany({
@@ -61,11 +61,11 @@ export class RolePermissionService {
         prisma.rolePermission.create({ data: { roleId, permissionId } }),
       ),
     ]);
-    return this.list(userUuid, roleId);
+    return this.list(userId, roleId);
   }
 
-  async add(userUuid: string, roleId: number, permissionId: number) {
-    await this.authorize(userUuid);
+  async add(userId: string, roleId: number, permissionId: number) {
+    await this.authorize(userId);
     const [role, permission] = await Promise.all([
       prisma.role.findUnique({ where: { id: roleId }, select: { id: true } }),
       prisma.systemPermission.findUnique({
@@ -80,11 +80,11 @@ export class RolePermissionService {
       update: {},
       create: { roleId, permissionId },
     });
-    return this.list(userUuid, roleId);
+    return this.list(userId, roleId);
   }
 
-  async remove(userUuid: string, roleId: number, permissionId: number) {
-    await this.authorize(userUuid);
+  async remove(userId: string, roleId: number, permissionId: number) {
+    await this.authorize(userId);
     const assignment = await prisma.rolePermission.findUnique({
       where: { roleId_permissionId: { roleId, permissionId } },
     });
@@ -92,6 +92,6 @@ export class RolePermissionService {
     await prisma.rolePermission.delete({
       where: { roleId_permissionId: { roleId, permissionId } },
     });
-    return this.list(userUuid, roleId);
+    return this.list(userId, roleId);
   }
 }

@@ -6,9 +6,9 @@ import { prisma } from '../../../../infrastructure/database/prisma.client.js';
 
 @Injectable()
 export class RoleManagementService {
-  private async authorize(userUuid: string) {
+  private async authorize(userId: string) {
     const user = await prisma.user.findUnique({
-      where: { uuid: userUuid },
+      where: { id: BigInt(userId) },
       select: {
         roleUsers: {
           select: {
@@ -34,8 +34,8 @@ export class RoleManagementService {
     if (!allowed) throw ExceptionHandler.forbidden('MISSING_USER_MANAGE_PERMISSION');
   }
 
-  async list(userUuid: string) {
-    await this.authorize(userUuid);
+  async list(userId: string) {
+    await this.authorize(userId);
     return prisma.role.findMany({
       include: {
         rolePermissions: { include: { permission: true } },
@@ -45,8 +45,8 @@ export class RoleManagementService {
     });
   }
 
-  async get(userUuid: string, roleId: number) {
-    await this.authorize(userUuid);
+  async get(userId: string, roleId: number) {
+    await this.authorize(userId);
     const role = await prisma.role.findUnique({
       where: { id: roleId },
       include: { rolePermissions: { include: { permission: true } } },
@@ -56,10 +56,10 @@ export class RoleManagementService {
   }
 
   async create(
-    userUuid: string,
+    userId: string,
     body: { roleName: string; description?: string; isActive?: boolean },
   ) {
-    await this.authorize(userUuid);
+    await this.authorize(userId);
     try {
       return await prisma.role.create({
         data: {
@@ -74,11 +74,11 @@ export class RoleManagementService {
   }
 
   async update(
-    userUuid: string,
+    userId: string,
     roleId: number,
     body: { roleName?: string; description?: string; isActive?: boolean },
   ) {
-    await this.authorize(userUuid);
+    await this.authorize(userId);
     const role = await prisma.role.findUnique({ where: { id: roleId } });
     if (!role) throw ExceptionHandler.notFound('ROLE_NOT_FOUND');
     try {
@@ -88,8 +88,8 @@ export class RoleManagementService {
     }
   }
 
-  async delete(userUuid: string, roleId: number) {
-    await this.authorize(userUuid);
+  async delete(userId: string, roleId: number) {
+    await this.authorize(userId);
     const role = await prisma.role.findUnique({
       where: { id: roleId },
       include: { _count: { select: { roleUsers: true } } },

@@ -1,25 +1,25 @@
-import { ExceptionHandler } from '../../common/exceptions/exception-handler.js';
-import {
-  Injectable,
-} from '@nestjs/common';
-import { projectRepository } from './project.Repository.js';
-import { ChatRepository } from '../chat/chat.repository.js';
-import { serializeBigInt } from '../../common/utils/bigint.util.js';
+import { ExceptionHandler } from '../../../common/exceptions/exception-handler.js';
+import { Injectable } from '@nestjs/common';
+import { projectRepository } from '../project.Repository.js';
+import { ChatRepository } from '../../chat/chat.repository.js';
+import { serializeBigInt } from '../../../common/utils/bigint.util.js';
+import { projectMembersService } from './project-members.service.js';
 
 @Injectable()
 export class projectService {
   constructor(
     private readonly Repository: projectRepository,
     private readonly ChatRepository: ChatRepository,
+    private readonly membersService: projectMembersService,
   ) {}
 
   async create(projectName: string, userId: string) {
     const project = await this.Repository.create(projectName, userId);
 
-    if (!project) return;
-    // Bắt lỗi
+    if (!project) {
+      throw ExceptionHandler.badRequest('CREATE_PROJECT_FAILED');
+    }
 
-    //
     await this.ChatRepository.createRoom(BigInt(project.id));
 
     return serializeBigInt(project);
@@ -46,13 +46,11 @@ export class projectService {
   }
 
   async checkMember(projectUuid: string, userName: string) {
-    const member = await this.Repository.checkMember(projectUuid, userName);
-
-    return member;
+    return this.membersService.checkMember(projectUuid, userName);
   }
 
   async addMember(projectUuid: string, userId: string, actorId: string) {
-    return await this.Repository.addMember(projectUuid, userId, actorId);
+    return this.membersService.addMember(projectUuid, userId, actorId);
   }
 
   async verify(userId: string, projectUuid: string) {
