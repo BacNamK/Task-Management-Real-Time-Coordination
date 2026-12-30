@@ -1,11 +1,8 @@
 import { Request } from 'express';
 
 export type AuthUserRecord = {
-  id: string;
-  uuid: string;
+  id: bigint;
   name: string;
-  email: string;
-  avatar: string | null;
   roleUsers: { role: { roleName: string } }[];
 };
 
@@ -20,7 +17,6 @@ export type RequestCustom = Request & {
   user: {
     id: bigint;
     name: string;
-    uuid: string;
     roleUsers: { role: { roleName: string } }[];
   };
 };

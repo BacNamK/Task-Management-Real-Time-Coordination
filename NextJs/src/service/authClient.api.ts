@@ -30,11 +30,23 @@ export const authClient = {
         return response.json() as Promise<AuthUserType | null>;
     },
 
-    ensureUser: async (name: string, email: string, image: string | null): Promise<AuthUserType> => {
+    ensureUser: async (
+        name: string,
+        email: string,
+        image: string | null,
+        provider?: string,
+        providerAccountId?: string,
+    ): Promise<AuthUserType> => {
         const response = await fetch(`${AUTH_API_URL}/ensure`, {
             method: 'POST',
             headers: await authHeaders(),
-            body: JSON.stringify({ name, email, picture: image }),
+            body: JSON.stringify({
+                name,
+                email,
+                picture: image,
+                provider,
+                providerAccountId,
+            }),
             cache: 'no-store',
         });
 

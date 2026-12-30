@@ -2,7 +2,10 @@
 node_modules
 .git
 .env*
-Dockerfile
+.windsurf
+.tsugrader
+dist
+test
 dockerfile
 README.md
 *.log

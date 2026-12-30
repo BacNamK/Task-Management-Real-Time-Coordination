@@ -10,4 +10,12 @@ export class EnsureUserDto {
   @IsOptional()
   @IsString()
   readonly picture?: string | null;
+
+  @IsOptional()
+  @IsString()
+  readonly provider?: string;
+
+  @IsOptional()
+  @IsString()
+  readonly providerAccountId?: string;
 }

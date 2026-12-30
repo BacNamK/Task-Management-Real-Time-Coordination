@@ -1,15 +1,22 @@
-import { Injectable, NestMiddleware } from '@nestjs/common';
+import { publicKey } from './auth.keys.js';
 import { Response, NextFunction } from 'express';
 import jwt, { JwtPayload } from 'jsonwebtoken';
-import { ExceptionHandler } from '../../common/exceptions/exception-handler.js';
+import type { Redis } from 'ioredis';
 
-import { publicKey } from './auth.keys.js';
+import { Injectable, NestMiddleware } from '@nestjs/common';
+import { ExceptionHandler } from '../../common/exceptions/exception-handler.js';
+import { REDIS_CLIENT } from '../../infrastructure/redis/redis.constants.js';
+import { Inject } from '@nestjs/common';
+
 import { UsersRepository } from '../users/users.Repository.js';
-import type { RequestCustom } from './auth-users.types.js';
+import type { AuthUserRecord, RequestCustom } from './auth-users.types.js';
 
 @Injectable()
 export class AuthMiddleware implements NestMiddleware {
-  constructor(private readonly usersRepository: UsersRepository) {}
+  constructor(
+    private readonly usersRepository: UsersRepository,
+    @Inject(REDIS_CLIENT) private readonly redisClient: Redis,
+  ) {}
 
   async use(req: RequestCustom, res: Response, next: NextFunction) {
     const requestPath = (req.originalUrl || req.path).split('?')[0];
@@ -39,18 +46,34 @@ export class AuthMiddleware implements NestMiddleware {
 
     if (!isAuthRoute) {
       const userUuid = req.get('User-Uuid');
+
       if (!userUuid) {
         throw ExceptionHandler.unauthorized('NO_USER_UUID_PROVIDED');
       }
+
       if (
         typeof payload === 'string' ||
         typeof payload.uuid !== 'string' ||
         payload.uuid !== userUuid
       ) {
-        res.status(401).json({ message: 'USER_UUID_MISMATCH' });
-        return;
+        throw ExceptionHandler.unauthorized('USER_UUID_MISMATCH');
       }
-      const user = await this.usersRepository.inforUser(userUuid);
+
+      let user = (await this.redisClient.get(
+        `AuthUser:${userUuid}`,
+      )) as AuthUserRecord | null;
+
+      if (!user) {
+        user = ((await this.usersRepository.findAuthByUuid(userUuid)) ||
+          null) as AuthUserRecord | null;
+        await this.redisClient.set(
+          `AuthUser:${userUuid}`,
+          JSON.stringify(user),
+          'EX',
+          60 * 5,
+        );
+      }
+
       if (!user) {
         throw ExceptionHandler.unauthorized('USER_NOT_FOUND');
       }

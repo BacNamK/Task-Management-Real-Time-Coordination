@@ -109,7 +109,13 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
                 if (!user) {
                     const name = token.name?.trim() || token.email.split('@')[0];
-                    user = await authClient.ensureUser(name, token.email, token.picture ?? null);
+                    user = await authClient.ensureUser(
+                        name,
+                        token.email,
+                        token.picture ?? null,
+                        token.provider,
+                        token.providerAccountId,
+                    );
                 }
 
                 token.uuid = user.uuid;

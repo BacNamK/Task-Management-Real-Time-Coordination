@@ -6,6 +6,10 @@
 # TypeScript build cache
 *.tsbuildinfo
 
+.agents
+.claude
+.windsurf
+
 # Logs
 logs
 *.log
@@ -30,6 +34,7 @@ lerna-debug.log*
 *.launch
 .settings/
 *.sublime-project
+skills*
 
 # IDE - VSCode
 .vscode/*

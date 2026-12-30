@@ -6,7 +6,7 @@ import { ExceptionHandler } from '../../common/exceptions/exception-handler.js';
 export class UsersRepository {
   constructor() {}
 
-  async inforUser(userUuid: string) {
+  async findAuthByUuid(userUuid: string) {
     return await prisma.user.findUnique({
       where: { uuid: userUuid },
       select: {
@@ -28,14 +28,14 @@ export class UsersRepository {
     });
   }
 
-  async findUserByName(name: string) {
+  async findByName(name: string) {
     return await prisma.user.findUnique({
       where: { name },
       select: { name: true, avatar: true, id: true, uuid: true },
     });
   }
-  async findUserByEmail(email: string) {
-    const user = await prisma.user.findUnique({
+  async findPublicByEmail(email: string) {
+    return await prisma.user.findUnique({
       where: { email },
       select: {
         uuid: true,
@@ -50,12 +50,17 @@ export class UsersRepository {
         },
       },
     });
-    return serializeBigInt(user);
   }
 
-  async ensureUser(name: string, email: string, avatar: string | null) {
-    const user = await prisma.$transaction(async (tx) => {
-      await tx.user.create({
+  async ensurePublic(
+    name: string,
+    email: string,
+    avatar: string | null,
+    provider = 'google',
+    providerAccountId = email,
+  ) {
+    await prisma.$transaction(async (tx) => {
+      const createdUser = await tx.user.create({
         data: { name, email, avatar },
       });
 
@@ -71,13 +76,28 @@ export class UsersRepository {
 
       await tx.roleUserSys.create({
         data: {
-          userId: (await tx.user.findUnique({ where: { email } }))!.id,
+          userId: createdUser.id,
           roleId: defaultRole.id,
         },
       });
 
+      await tx.session.create({
+        data: {
+          userId: createdUser.id,
+          expiredAt: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000),
+        },
+      });
+
+      await tx.oAuthAccount.create({
+        data: {
+          userId: createdUser.id,
+          provider,
+          providerAccountId,
+        },
+      });
+
       return tx.user.findUnique({
-        where: { email },
+        where: { id: createdUser.id },
         select: {
           uuid: true,
           name: true,
@@ -86,6 +106,5 @@ export class UsersRepository {
         },
       });
     });
-    return serializeBigInt(user);
   }
 }

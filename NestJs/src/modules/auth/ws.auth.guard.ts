@@ -9,6 +9,7 @@ import type { JwtPayload } from 'jsonwebtoken';
 import { publicKey } from './auth.keys.js';
 import { ExceptionHandler } from '../../common/exceptions/exception-handler.js';
 import { UsersRepository } from '../users/users.Repository.js';
+import type { AuthUserRecord } from './auth-users.types.js';
 
 @Injectable()
 export class WsAuthGuard implements CanActivate {
@@ -70,7 +71,9 @@ export class WsAuthGuard implements CanActivate {
       throw ExceptionHandler.websocket('INVALID_TOKEN');
     }
 
-    const user = await this.usersRepository.inforUser(payload.userUuid);
+    const user = (await this.usersRepository.findAuthByUuid(
+      payload.userUuid,
+    )) as AuthUserRecord;
     if (!user) {
       throw ExceptionHandler.websocket('INVALID_TOKEN');
     }

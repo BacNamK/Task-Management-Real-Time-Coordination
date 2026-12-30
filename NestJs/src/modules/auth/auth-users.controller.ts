@@ -11,8 +11,7 @@ export class AuthUsersController {
 
   @Get()
   async get(@Query('email') email: string): Promise<AuthUserResponse | any> {
-    const serializedUser = await this.usersRepository.findUserByEmail(email);
-    const user = JSON.parse(serializedUser) as AuthUserRecord | null;
+    const user = await this.usersRepository.findPublicByEmail(email);
 
     if (!user) throw ExceptionHandler.notFound('USER_NOT_FOUND');
 
@@ -28,33 +27,18 @@ export class AuthUsersController {
   @Post('/ensure')
   async ensure(@Body() body: EnsureUserDto): Promise<AuthUserResponse | any> {
     try {
-      const serializedUser = await this.usersRepository.ensureUser(
+      return await this.usersRepository.ensurePublic(
         body.name,
         body.email,
         body.picture ?? null,
+        body.provider,
+        body.providerAccountId,
       );
-
-      return formatResponse(serializedUser);
     } catch (error: any) {
       if (error.code === 'P2002') {
-        await this.usersRepository
-          .findUserByEmail(body.email)
-          .then((serializedUser) => {
-            return formatResponse(serializedUser);
-          });
-
-        throw ExceptionHandler.internal('FAILED_TO_ENSURE_USER');
+        return await this.usersRepository.findPublicByEmail(body.email);
       }
+      throw ExceptionHandler.internal('FAILED_TO_ENSURE_USER');
     }
   }
 }
-
-const formatResponse = (serializedUser: string): AuthUserResponse => {
-  const user = JSON.parse(serializedUser) as AuthUserRecord;
-  return {
-    uuid: user.uuid,
-    name: user.name,
-    image: user.avatar,
-    role: user.roleUsers[0]?.role.roleName,
-  };
-};
