@@ -57,15 +57,20 @@ export type RoleUserSys = Prisma.RoleUserSysModel
  */
 export type Role = Prisma.RoleModel
 /**
- * Model SystemPermission
+ * Model Permission
  * 
  */
-export type SystemPermission = Prisma.SystemPermissionModel
+export type Permission = Prisma.PermissionModel
 /**
  * Model RolePermission
  * 
  */
 export type RolePermission = Prisma.RolePermissionModel
+/**
+ * Model ProjectPermission
+ * 
+ */
+export type ProjectPermission = Prisma.ProjectPermissionModel
 /**
  * Model Session
  * 
@@ -82,30 +87,55 @@ export type OAuthAccount = Prisma.OAuthAccountModel
  */
 export type project = Prisma.projectModel
 /**
+ * Model Methodology
+ * 
+ */
+export type Methodology = Prisma.MethodologyModel
+/**
  * Model projectMember
  * 
  */
 export type projectMember = Prisma.projectMemberModel
-/**
- * Model Permission
- * 
- */
-export type Permission = Prisma.PermissionModel
 /**
  * Model Board
  * 
  */
 export type Board = Prisma.BoardModel
 /**
+ * Model BoardActivity
+ * 
+ */
+export type BoardActivity = Prisma.BoardActivityModel
+/**
+ * Model BoardMember
+ * 
+ */
+export type BoardMember = Prisma.BoardMemberModel
+/**
  * Model Cycle
  * 
  */
 export type Cycle = Prisma.CycleModel
 /**
+ * Model WorkflowStage
+ * 
+ */
+export type WorkflowStage = Prisma.WorkflowStageModel
+/**
  * Model Task
  * 
  */
 export type Task = Prisma.TaskModel
+/**
+ * Model TaskContent
+ * 
+ */
+export type TaskContent = Prisma.TaskContentModel
+/**
+ * Model TaskMember
+ * 
+ */
+export type TaskMember = Prisma.TaskMemberModel
 /**
  * Model Tags
  * 
@@ -126,11 +156,6 @@ export type Comments = Prisma.CommentsModel
  * 
  */
 export type Files = Prisma.FilesModel
-/**
- * Model ImageAndVideo
- * 
- */
-export type ImageAndVideo = Prisma.ImageAndVideoModel
 /**
  * Model Assigneeds
  * 

@@ -30,14 +30,14 @@ export type ProjectMemberAvgAggregateOutputType = {
   id: number | null
   projectId: number | null
   userId: number | null
-  permissionId: number | null
+  projectPermissionId: number | null
 }
 
 export type ProjectMemberSumAggregateOutputType = {
   id: bigint | null
   projectId: bigint | null
   userId: bigint | null
-  permissionId: number | null
+  projectPermissionId: number | null
 }
 
 export type ProjectMemberMinAggregateOutputType = {
@@ -45,7 +45,7 @@ export type ProjectMemberMinAggregateOutputType = {
   projectId: bigint | null
   userId: bigint | null
   role: $Enums.projectMemberRole | null
-  permissionId: number | null
+  projectPermissionId: number | null
   createdAt: Date | null
 }
 
@@ -54,7 +54,7 @@ export type ProjectMemberMaxAggregateOutputType = {
   projectId: bigint | null
   userId: bigint | null
   role: $Enums.projectMemberRole | null
-  permissionId: number | null
+  projectPermissionId: number | null
   createdAt: Date | null
 }
 
@@ -63,7 +63,7 @@ export type ProjectMemberCountAggregateOutputType = {
   projectId: number
   userId: number
   role: number
-  permissionId: number
+  projectPermissionId: number
   createdAt: number
   _all: number
 }
@@ -73,14 +73,14 @@ export type ProjectMemberAvgAggregateInputType = {
   id?: true
   projectId?: true
   userId?: true
-  permissionId?: true
+  projectPermissionId?: true
 }
 
 export type ProjectMemberSumAggregateInputType = {
   id?: true
   projectId?: true
   userId?: true
-  permissionId?: true
+  projectPermissionId?: true
 }
 
 export type ProjectMemberMinAggregateInputType = {
@@ -88,7 +88,7 @@ export type ProjectMemberMinAggregateInputType = {
   projectId?: true
   userId?: true
   role?: true
-  permissionId?: true
+  projectPermissionId?: true
   createdAt?: true
 }
 
@@ -97,7 +97,7 @@ export type ProjectMemberMaxAggregateInputType = {
   projectId?: true
   userId?: true
   role?: true
-  permissionId?: true
+  projectPermissionId?: true
   createdAt?: true
 }
 
@@ -106,7 +106,7 @@ export type ProjectMemberCountAggregateInputType = {
   projectId?: true
   userId?: true
   role?: true
-  permissionId?: true
+  projectPermissionId?: true
   createdAt?: true
   _all?: true
 }
@@ -202,7 +202,7 @@ export type ProjectMemberGroupByOutputType = {
   projectId: bigint
   userId: bigint
   role: $Enums.projectMemberRole
-  permissionId: number
+  projectPermissionId: number
   createdAt: Date
   _count: ProjectMemberCountAggregateOutputType | null
   _avg: ProjectMemberAvgAggregateOutputType | null
@@ -234,11 +234,11 @@ export type projectMemberWhereInput = {
   projectId?: Prisma.BigIntFilter<"projectMember"> | bigint | number
   userId?: Prisma.BigIntFilter<"projectMember"> | bigint | number
   role?: Prisma.EnumprojectMemberRoleFilter<"projectMember"> | $Enums.projectMemberRole
-  permissionId?: Prisma.IntFilter<"projectMember"> | number
+  projectPermissionId?: Prisma.IntFilter<"projectMember"> | number
   createdAt?: Prisma.DateTimeFilter<"projectMember"> | Date | string
   project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.projectWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  permission?: Prisma.XOR<Prisma.PermissionScalarRelationFilter, Prisma.PermissionWhereInput>
+  projectPermission?: Prisma.XOR<Prisma.ProjectPermissionScalarRelationFilter, Prisma.ProjectPermissionWhereInput>
 }
 
 export type projectMemberOrderByWithRelationInput = {
@@ -246,11 +246,11 @@ export type projectMemberOrderByWithRelationInput = {
   projectId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   role?: Prisma.SortOrder
-  permissionId?: Prisma.SortOrder
+  projectPermissionId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   project?: Prisma.projectOrderByWithRelationInput
   user?: Prisma.UserOrderByWithRelationInput
-  permission?: Prisma.PermissionOrderByWithRelationInput
+  projectPermission?: Prisma.ProjectPermissionOrderByWithRelationInput
 }
 
 export type projectMemberWhereUniqueInput = Prisma.AtLeast<{
@@ -262,11 +262,11 @@ export type projectMemberWhereUniqueInput = Prisma.AtLeast<{
   projectId?: Prisma.BigIntFilter<"projectMember"> | bigint | number
   userId?: Prisma.BigIntFilter<"projectMember"> | bigint | number
   role?: Prisma.EnumprojectMemberRoleFilter<"projectMember"> | $Enums.projectMemberRole
-  permissionId?: Prisma.IntFilter<"projectMember"> | number
+  projectPermissionId?: Prisma.IntFilter<"projectMember"> | number
   createdAt?: Prisma.DateTimeFilter<"projectMember"> | Date | string
   project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.projectWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  permission?: Prisma.XOR<Prisma.PermissionScalarRelationFilter, Prisma.PermissionWhereInput>
+  projectPermission?: Prisma.XOR<Prisma.ProjectPermissionScalarRelationFilter, Prisma.ProjectPermissionWhereInput>
 }, "id" | "projectId_userId">
 
 export type projectMemberOrderByWithAggregationInput = {
@@ -274,7 +274,7 @@ export type projectMemberOrderByWithAggregationInput = {
   projectId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   role?: Prisma.SortOrder
-  permissionId?: Prisma.SortOrder
+  projectPermissionId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.projectMemberCountOrderByAggregateInput
   _avg?: Prisma.projectMemberAvgOrderByAggregateInput
@@ -291,7 +291,7 @@ export type projectMemberScalarWhereWithAggregatesInput = {
   projectId?: Prisma.BigIntWithAggregatesFilter<"projectMember"> | bigint | number
   userId?: Prisma.BigIntWithAggregatesFilter<"projectMember"> | bigint | number
   role?: Prisma.EnumprojectMemberRoleWithAggregatesFilter<"projectMember"> | $Enums.projectMemberRole
-  permissionId?: Prisma.IntWithAggregatesFilter<"projectMember"> | number
+  projectPermissionId?: Prisma.IntWithAggregatesFilter<"projectMember"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"projectMember"> | Date | string
 }
 
@@ -301,7 +301,7 @@ export type projectMemberCreateInput = {
   createdAt?: Date | string
   project: Prisma.projectCreateNestedOneWithoutMembersInput
   user: Prisma.UserCreateNestedOneWithoutProjectMembersInput
-  permission: Prisma.PermissionCreateNestedOneWithoutMembersInput
+  projectPermission: Prisma.ProjectPermissionCreateNestedOneWithoutMembersInput
 }
 
 export type projectMemberUncheckedCreateInput = {
@@ -309,7 +309,7 @@ export type projectMemberUncheckedCreateInput = {
   projectId: bigint | number
   userId: bigint | number
   role?: $Enums.projectMemberRole
-  permissionId: number
+  projectPermissionId: number
   createdAt?: Date | string
 }
 
@@ -319,7 +319,7 @@ export type projectMemberUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   project?: Prisma.projectUpdateOneRequiredWithoutMembersNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutProjectMembersNestedInput
-  permission?: Prisma.PermissionUpdateOneRequiredWithoutMembersNestedInput
+  projectPermission?: Prisma.ProjectPermissionUpdateOneRequiredWithoutMembersNestedInput
 }
 
 export type projectMemberUncheckedUpdateInput = {
@@ -327,7 +327,7 @@ export type projectMemberUncheckedUpdateInput = {
   projectId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   userId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   role?: Prisma.EnumprojectMemberRoleFieldUpdateOperationsInput | $Enums.projectMemberRole
-  permissionId?: Prisma.IntFieldUpdateOperationsInput | number
+  projectPermissionId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -336,7 +336,7 @@ export type projectMemberCreateManyInput = {
   projectId: bigint | number
   userId: bigint | number
   role?: $Enums.projectMemberRole
-  permissionId: number
+  projectPermissionId: number
   createdAt?: Date | string
 }
 
@@ -351,7 +351,7 @@ export type projectMemberUncheckedUpdateManyInput = {
   projectId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   userId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   role?: Prisma.EnumprojectMemberRoleFieldUpdateOperationsInput | $Enums.projectMemberRole
-  permissionId?: Prisma.IntFieldUpdateOperationsInput | number
+  projectPermissionId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -375,7 +375,7 @@ export type projectMemberCountOrderByAggregateInput = {
   projectId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   role?: Prisma.SortOrder
-  permissionId?: Prisma.SortOrder
+  projectPermissionId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -383,7 +383,7 @@ export type projectMemberAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  permissionId?: Prisma.SortOrder
+  projectPermissionId?: Prisma.SortOrder
 }
 
 export type projectMemberMaxOrderByAggregateInput = {
@@ -391,7 +391,7 @@ export type projectMemberMaxOrderByAggregateInput = {
   projectId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   role?: Prisma.SortOrder
-  permissionId?: Prisma.SortOrder
+  projectPermissionId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -400,7 +400,7 @@ export type projectMemberMinOrderByAggregateInput = {
   projectId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   role?: Prisma.SortOrder
-  permissionId?: Prisma.SortOrder
+  projectPermissionId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -408,7 +408,7 @@ export type projectMemberSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  permissionId?: Prisma.SortOrder
+  projectPermissionId?: Prisma.SortOrder
 }
 
 export type projectMemberCreateNestedManyWithoutUserInput = {
@@ -450,6 +450,48 @@ export type projectMemberUncheckedUpdateManyWithoutUserNestedInput = {
   connect?: Prisma.projectMemberWhereUniqueInput | Prisma.projectMemberWhereUniqueInput[]
   update?: Prisma.projectMemberUpdateWithWhereUniqueWithoutUserInput | Prisma.projectMemberUpdateWithWhereUniqueWithoutUserInput[]
   updateMany?: Prisma.projectMemberUpdateManyWithWhereWithoutUserInput | Prisma.projectMemberUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.projectMemberScalarWhereInput | Prisma.projectMemberScalarWhereInput[]
+}
+
+export type projectMemberCreateNestedManyWithoutProjectPermissionInput = {
+  create?: Prisma.XOR<Prisma.projectMemberCreateWithoutProjectPermissionInput, Prisma.projectMemberUncheckedCreateWithoutProjectPermissionInput> | Prisma.projectMemberCreateWithoutProjectPermissionInput[] | Prisma.projectMemberUncheckedCreateWithoutProjectPermissionInput[]
+  connectOrCreate?: Prisma.projectMemberCreateOrConnectWithoutProjectPermissionInput | Prisma.projectMemberCreateOrConnectWithoutProjectPermissionInput[]
+  createMany?: Prisma.projectMemberCreateManyProjectPermissionInputEnvelope
+  connect?: Prisma.projectMemberWhereUniqueInput | Prisma.projectMemberWhereUniqueInput[]
+}
+
+export type projectMemberUncheckedCreateNestedManyWithoutProjectPermissionInput = {
+  create?: Prisma.XOR<Prisma.projectMemberCreateWithoutProjectPermissionInput, Prisma.projectMemberUncheckedCreateWithoutProjectPermissionInput> | Prisma.projectMemberCreateWithoutProjectPermissionInput[] | Prisma.projectMemberUncheckedCreateWithoutProjectPermissionInput[]
+  connectOrCreate?: Prisma.projectMemberCreateOrConnectWithoutProjectPermissionInput | Prisma.projectMemberCreateOrConnectWithoutProjectPermissionInput[]
+  createMany?: Prisma.projectMemberCreateManyProjectPermissionInputEnvelope
+  connect?: Prisma.projectMemberWhereUniqueInput | Prisma.projectMemberWhereUniqueInput[]
+}
+
+export type projectMemberUpdateManyWithoutProjectPermissionNestedInput = {
+  create?: Prisma.XOR<Prisma.projectMemberCreateWithoutProjectPermissionInput, Prisma.projectMemberUncheckedCreateWithoutProjectPermissionInput> | Prisma.projectMemberCreateWithoutProjectPermissionInput[] | Prisma.projectMemberUncheckedCreateWithoutProjectPermissionInput[]
+  connectOrCreate?: Prisma.projectMemberCreateOrConnectWithoutProjectPermissionInput | Prisma.projectMemberCreateOrConnectWithoutProjectPermissionInput[]
+  upsert?: Prisma.projectMemberUpsertWithWhereUniqueWithoutProjectPermissionInput | Prisma.projectMemberUpsertWithWhereUniqueWithoutProjectPermissionInput[]
+  createMany?: Prisma.projectMemberCreateManyProjectPermissionInputEnvelope
+  set?: Prisma.projectMemberWhereUniqueInput | Prisma.projectMemberWhereUniqueInput[]
+  disconnect?: Prisma.projectMemberWhereUniqueInput | Prisma.projectMemberWhereUniqueInput[]
+  delete?: Prisma.projectMemberWhereUniqueInput | Prisma.projectMemberWhereUniqueInput[]
+  connect?: Prisma.projectMemberWhereUniqueInput | Prisma.projectMemberWhereUniqueInput[]
+  update?: Prisma.projectMemberUpdateWithWhereUniqueWithoutProjectPermissionInput | Prisma.projectMemberUpdateWithWhereUniqueWithoutProjectPermissionInput[]
+  updateMany?: Prisma.projectMemberUpdateManyWithWhereWithoutProjectPermissionInput | Prisma.projectMemberUpdateManyWithWhereWithoutProjectPermissionInput[]
+  deleteMany?: Prisma.projectMemberScalarWhereInput | Prisma.projectMemberScalarWhereInput[]
+}
+
+export type projectMemberUncheckedUpdateManyWithoutProjectPermissionNestedInput = {
+  create?: Prisma.XOR<Prisma.projectMemberCreateWithoutProjectPermissionInput, Prisma.projectMemberUncheckedCreateWithoutProjectPermissionInput> | Prisma.projectMemberCreateWithoutProjectPermissionInput[] | Prisma.projectMemberUncheckedCreateWithoutProjectPermissionInput[]
+  connectOrCreate?: Prisma.projectMemberCreateOrConnectWithoutProjectPermissionInput | Prisma.projectMemberCreateOrConnectWithoutProjectPermissionInput[]
+  upsert?: Prisma.projectMemberUpsertWithWhereUniqueWithoutProjectPermissionInput | Prisma.projectMemberUpsertWithWhereUniqueWithoutProjectPermissionInput[]
+  createMany?: Prisma.projectMemberCreateManyProjectPermissionInputEnvelope
+  set?: Prisma.projectMemberWhereUniqueInput | Prisma.projectMemberWhereUniqueInput[]
+  disconnect?: Prisma.projectMemberWhereUniqueInput | Prisma.projectMemberWhereUniqueInput[]
+  delete?: Prisma.projectMemberWhereUniqueInput | Prisma.projectMemberWhereUniqueInput[]
+  connect?: Prisma.projectMemberWhereUniqueInput | Prisma.projectMemberWhereUniqueInput[]
+  update?: Prisma.projectMemberUpdateWithWhereUniqueWithoutProjectPermissionInput | Prisma.projectMemberUpdateWithWhereUniqueWithoutProjectPermissionInput[]
+  updateMany?: Prisma.projectMemberUpdateManyWithWhereWithoutProjectPermissionInput | Prisma.projectMemberUpdateManyWithWhereWithoutProjectPermissionInput[]
   deleteMany?: Prisma.projectMemberScalarWhereInput | Prisma.projectMemberScalarWhereInput[]
 }
 
@@ -499,61 +541,19 @@ export type EnumprojectMemberRoleFieldUpdateOperationsInput = {
   set?: $Enums.projectMemberRole
 }
 
-export type projectMemberCreateNestedManyWithoutPermissionInput = {
-  create?: Prisma.XOR<Prisma.projectMemberCreateWithoutPermissionInput, Prisma.projectMemberUncheckedCreateWithoutPermissionInput> | Prisma.projectMemberCreateWithoutPermissionInput[] | Prisma.projectMemberUncheckedCreateWithoutPermissionInput[]
-  connectOrCreate?: Prisma.projectMemberCreateOrConnectWithoutPermissionInput | Prisma.projectMemberCreateOrConnectWithoutPermissionInput[]
-  createMany?: Prisma.projectMemberCreateManyPermissionInputEnvelope
-  connect?: Prisma.projectMemberWhereUniqueInput | Prisma.projectMemberWhereUniqueInput[]
-}
-
-export type projectMemberUncheckedCreateNestedManyWithoutPermissionInput = {
-  create?: Prisma.XOR<Prisma.projectMemberCreateWithoutPermissionInput, Prisma.projectMemberUncheckedCreateWithoutPermissionInput> | Prisma.projectMemberCreateWithoutPermissionInput[] | Prisma.projectMemberUncheckedCreateWithoutPermissionInput[]
-  connectOrCreate?: Prisma.projectMemberCreateOrConnectWithoutPermissionInput | Prisma.projectMemberCreateOrConnectWithoutPermissionInput[]
-  createMany?: Prisma.projectMemberCreateManyPermissionInputEnvelope
-  connect?: Prisma.projectMemberWhereUniqueInput | Prisma.projectMemberWhereUniqueInput[]
-}
-
-export type projectMemberUpdateManyWithoutPermissionNestedInput = {
-  create?: Prisma.XOR<Prisma.projectMemberCreateWithoutPermissionInput, Prisma.projectMemberUncheckedCreateWithoutPermissionInput> | Prisma.projectMemberCreateWithoutPermissionInput[] | Prisma.projectMemberUncheckedCreateWithoutPermissionInput[]
-  connectOrCreate?: Prisma.projectMemberCreateOrConnectWithoutPermissionInput | Prisma.projectMemberCreateOrConnectWithoutPermissionInput[]
-  upsert?: Prisma.projectMemberUpsertWithWhereUniqueWithoutPermissionInput | Prisma.projectMemberUpsertWithWhereUniqueWithoutPermissionInput[]
-  createMany?: Prisma.projectMemberCreateManyPermissionInputEnvelope
-  set?: Prisma.projectMemberWhereUniqueInput | Prisma.projectMemberWhereUniqueInput[]
-  disconnect?: Prisma.projectMemberWhereUniqueInput | Prisma.projectMemberWhereUniqueInput[]
-  delete?: Prisma.projectMemberWhereUniqueInput | Prisma.projectMemberWhereUniqueInput[]
-  connect?: Prisma.projectMemberWhereUniqueInput | Prisma.projectMemberWhereUniqueInput[]
-  update?: Prisma.projectMemberUpdateWithWhereUniqueWithoutPermissionInput | Prisma.projectMemberUpdateWithWhereUniqueWithoutPermissionInput[]
-  updateMany?: Prisma.projectMemberUpdateManyWithWhereWithoutPermissionInput | Prisma.projectMemberUpdateManyWithWhereWithoutPermissionInput[]
-  deleteMany?: Prisma.projectMemberScalarWhereInput | Prisma.projectMemberScalarWhereInput[]
-}
-
-export type projectMemberUncheckedUpdateManyWithoutPermissionNestedInput = {
-  create?: Prisma.XOR<Prisma.projectMemberCreateWithoutPermissionInput, Prisma.projectMemberUncheckedCreateWithoutPermissionInput> | Prisma.projectMemberCreateWithoutPermissionInput[] | Prisma.projectMemberUncheckedCreateWithoutPermissionInput[]
-  connectOrCreate?: Prisma.projectMemberCreateOrConnectWithoutPermissionInput | Prisma.projectMemberCreateOrConnectWithoutPermissionInput[]
-  upsert?: Prisma.projectMemberUpsertWithWhereUniqueWithoutPermissionInput | Prisma.projectMemberUpsertWithWhereUniqueWithoutPermissionInput[]
-  createMany?: Prisma.projectMemberCreateManyPermissionInputEnvelope
-  set?: Prisma.projectMemberWhereUniqueInput | Prisma.projectMemberWhereUniqueInput[]
-  disconnect?: Prisma.projectMemberWhereUniqueInput | Prisma.projectMemberWhereUniqueInput[]
-  delete?: Prisma.projectMemberWhereUniqueInput | Prisma.projectMemberWhereUniqueInput[]
-  connect?: Prisma.projectMemberWhereUniqueInput | Prisma.projectMemberWhereUniqueInput[]
-  update?: Prisma.projectMemberUpdateWithWhereUniqueWithoutPermissionInput | Prisma.projectMemberUpdateWithWhereUniqueWithoutPermissionInput[]
-  updateMany?: Prisma.projectMemberUpdateManyWithWhereWithoutPermissionInput | Prisma.projectMemberUpdateManyWithWhereWithoutPermissionInput[]
-  deleteMany?: Prisma.projectMemberScalarWhereInput | Prisma.projectMemberScalarWhereInput[]
-}
-
 export type projectMemberCreateWithoutUserInput = {
   id?: bigint | number
   role?: $Enums.projectMemberRole
   createdAt?: Date | string
   project: Prisma.projectCreateNestedOneWithoutMembersInput
-  permission: Prisma.PermissionCreateNestedOneWithoutMembersInput
+  projectPermission: Prisma.ProjectPermissionCreateNestedOneWithoutMembersInput
 }
 
 export type projectMemberUncheckedCreateWithoutUserInput = {
   id?: bigint | number
   projectId: bigint | number
   role?: $Enums.projectMemberRole
-  permissionId: number
+  projectPermissionId: number
   createdAt?: Date | string
 }
 
@@ -591,8 +591,50 @@ export type projectMemberScalarWhereInput = {
   projectId?: Prisma.BigIntFilter<"projectMember"> | bigint | number
   userId?: Prisma.BigIntFilter<"projectMember"> | bigint | number
   role?: Prisma.EnumprojectMemberRoleFilter<"projectMember"> | $Enums.projectMemberRole
-  permissionId?: Prisma.IntFilter<"projectMember"> | number
+  projectPermissionId?: Prisma.IntFilter<"projectMember"> | number
   createdAt?: Prisma.DateTimeFilter<"projectMember"> | Date | string
+}
+
+export type projectMemberCreateWithoutProjectPermissionInput = {
+  id?: bigint | number
+  role?: $Enums.projectMemberRole
+  createdAt?: Date | string
+  project: Prisma.projectCreateNestedOneWithoutMembersInput
+  user: Prisma.UserCreateNestedOneWithoutProjectMembersInput
+}
+
+export type projectMemberUncheckedCreateWithoutProjectPermissionInput = {
+  id?: bigint | number
+  projectId: bigint | number
+  userId: bigint | number
+  role?: $Enums.projectMemberRole
+  createdAt?: Date | string
+}
+
+export type projectMemberCreateOrConnectWithoutProjectPermissionInput = {
+  where: Prisma.projectMemberWhereUniqueInput
+  create: Prisma.XOR<Prisma.projectMemberCreateWithoutProjectPermissionInput, Prisma.projectMemberUncheckedCreateWithoutProjectPermissionInput>
+}
+
+export type projectMemberCreateManyProjectPermissionInputEnvelope = {
+  data: Prisma.projectMemberCreateManyProjectPermissionInput | Prisma.projectMemberCreateManyProjectPermissionInput[]
+  skipDuplicates?: boolean
+}
+
+export type projectMemberUpsertWithWhereUniqueWithoutProjectPermissionInput = {
+  where: Prisma.projectMemberWhereUniqueInput
+  update: Prisma.XOR<Prisma.projectMemberUpdateWithoutProjectPermissionInput, Prisma.projectMemberUncheckedUpdateWithoutProjectPermissionInput>
+  create: Prisma.XOR<Prisma.projectMemberCreateWithoutProjectPermissionInput, Prisma.projectMemberUncheckedCreateWithoutProjectPermissionInput>
+}
+
+export type projectMemberUpdateWithWhereUniqueWithoutProjectPermissionInput = {
+  where: Prisma.projectMemberWhereUniqueInput
+  data: Prisma.XOR<Prisma.projectMemberUpdateWithoutProjectPermissionInput, Prisma.projectMemberUncheckedUpdateWithoutProjectPermissionInput>
+}
+
+export type projectMemberUpdateManyWithWhereWithoutProjectPermissionInput = {
+  where: Prisma.projectMemberScalarWhereInput
+  data: Prisma.XOR<Prisma.projectMemberUpdateManyMutationInput, Prisma.projectMemberUncheckedUpdateManyWithoutProjectPermissionInput>
 }
 
 export type projectMemberCreateWithoutProjectInput = {
@@ -600,14 +642,14 @@ export type projectMemberCreateWithoutProjectInput = {
   role?: $Enums.projectMemberRole
   createdAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutProjectMembersInput
-  permission: Prisma.PermissionCreateNestedOneWithoutMembersInput
+  projectPermission: Prisma.ProjectPermissionCreateNestedOneWithoutMembersInput
 }
 
 export type projectMemberUncheckedCreateWithoutProjectInput = {
   id?: bigint | number
   userId: bigint | number
   role?: $Enums.projectMemberRole
-  permissionId: number
+  projectPermissionId: number
   createdAt?: Date | string
 }
 
@@ -637,53 +679,11 @@ export type projectMemberUpdateManyWithWhereWithoutProjectInput = {
   data: Prisma.XOR<Prisma.projectMemberUpdateManyMutationInput, Prisma.projectMemberUncheckedUpdateManyWithoutProjectInput>
 }
 
-export type projectMemberCreateWithoutPermissionInput = {
-  id?: bigint | number
-  role?: $Enums.projectMemberRole
-  createdAt?: Date | string
-  project: Prisma.projectCreateNestedOneWithoutMembersInput
-  user: Prisma.UserCreateNestedOneWithoutProjectMembersInput
-}
-
-export type projectMemberUncheckedCreateWithoutPermissionInput = {
-  id?: bigint | number
-  projectId: bigint | number
-  userId: bigint | number
-  role?: $Enums.projectMemberRole
-  createdAt?: Date | string
-}
-
-export type projectMemberCreateOrConnectWithoutPermissionInput = {
-  where: Prisma.projectMemberWhereUniqueInput
-  create: Prisma.XOR<Prisma.projectMemberCreateWithoutPermissionInput, Prisma.projectMemberUncheckedCreateWithoutPermissionInput>
-}
-
-export type projectMemberCreateManyPermissionInputEnvelope = {
-  data: Prisma.projectMemberCreateManyPermissionInput | Prisma.projectMemberCreateManyPermissionInput[]
-  skipDuplicates?: boolean
-}
-
-export type projectMemberUpsertWithWhereUniqueWithoutPermissionInput = {
-  where: Prisma.projectMemberWhereUniqueInput
-  update: Prisma.XOR<Prisma.projectMemberUpdateWithoutPermissionInput, Prisma.projectMemberUncheckedUpdateWithoutPermissionInput>
-  create: Prisma.XOR<Prisma.projectMemberCreateWithoutPermissionInput, Prisma.projectMemberUncheckedCreateWithoutPermissionInput>
-}
-
-export type projectMemberUpdateWithWhereUniqueWithoutPermissionInput = {
-  where: Prisma.projectMemberWhereUniqueInput
-  data: Prisma.XOR<Prisma.projectMemberUpdateWithoutPermissionInput, Prisma.projectMemberUncheckedUpdateWithoutPermissionInput>
-}
-
-export type projectMemberUpdateManyWithWhereWithoutPermissionInput = {
-  where: Prisma.projectMemberScalarWhereInput
-  data: Prisma.XOR<Prisma.projectMemberUpdateManyMutationInput, Prisma.projectMemberUncheckedUpdateManyWithoutPermissionInput>
-}
-
 export type projectMemberCreateManyUserInput = {
   id?: bigint | number
   projectId: bigint | number
   role?: $Enums.projectMemberRole
-  permissionId: number
+  projectPermissionId: number
   createdAt?: Date | string
 }
 
@@ -692,14 +692,14 @@ export type projectMemberUpdateWithoutUserInput = {
   role?: Prisma.EnumprojectMemberRoleFieldUpdateOperationsInput | $Enums.projectMemberRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   project?: Prisma.projectUpdateOneRequiredWithoutMembersNestedInput
-  permission?: Prisma.PermissionUpdateOneRequiredWithoutMembersNestedInput
+  projectPermission?: Prisma.ProjectPermissionUpdateOneRequiredWithoutMembersNestedInput
 }
 
 export type projectMemberUncheckedUpdateWithoutUserInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   projectId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   role?: Prisma.EnumprojectMemberRoleFieldUpdateOperationsInput | $Enums.projectMemberRole
-  permissionId?: Prisma.IntFieldUpdateOperationsInput | number
+  projectPermissionId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -707,7 +707,39 @@ export type projectMemberUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   projectId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   role?: Prisma.EnumprojectMemberRoleFieldUpdateOperationsInput | $Enums.projectMemberRole
-  permissionId?: Prisma.IntFieldUpdateOperationsInput | number
+  projectPermissionId?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type projectMemberCreateManyProjectPermissionInput = {
+  id?: bigint | number
+  projectId: bigint | number
+  userId: bigint | number
+  role?: $Enums.projectMemberRole
+  createdAt?: Date | string
+}
+
+export type projectMemberUpdateWithoutProjectPermissionInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  role?: Prisma.EnumprojectMemberRoleFieldUpdateOperationsInput | $Enums.projectMemberRole
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  project?: Prisma.projectUpdateOneRequiredWithoutMembersNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutProjectMembersNestedInput
+}
+
+export type projectMemberUncheckedUpdateWithoutProjectPermissionInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  projectId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  userId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  role?: Prisma.EnumprojectMemberRoleFieldUpdateOperationsInput | $Enums.projectMemberRole
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type projectMemberUncheckedUpdateManyWithoutProjectPermissionInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  projectId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  userId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  role?: Prisma.EnumprojectMemberRoleFieldUpdateOperationsInput | $Enums.projectMemberRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -715,7 +747,7 @@ export type projectMemberCreateManyProjectInput = {
   id?: bigint | number
   userId: bigint | number
   role?: $Enums.projectMemberRole
-  permissionId: number
+  projectPermissionId: number
   createdAt?: Date | string
 }
 
@@ -724,14 +756,14 @@ export type projectMemberUpdateWithoutProjectInput = {
   role?: Prisma.EnumprojectMemberRoleFieldUpdateOperationsInput | $Enums.projectMemberRole
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutProjectMembersNestedInput
-  permission?: Prisma.PermissionUpdateOneRequiredWithoutMembersNestedInput
+  projectPermission?: Prisma.ProjectPermissionUpdateOneRequiredWithoutMembersNestedInput
 }
 
 export type projectMemberUncheckedUpdateWithoutProjectInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   userId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   role?: Prisma.EnumprojectMemberRoleFieldUpdateOperationsInput | $Enums.projectMemberRole
-  permissionId?: Prisma.IntFieldUpdateOperationsInput | number
+  projectPermissionId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -739,39 +771,7 @@ export type projectMemberUncheckedUpdateManyWithoutProjectInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   userId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   role?: Prisma.EnumprojectMemberRoleFieldUpdateOperationsInput | $Enums.projectMemberRole
-  permissionId?: Prisma.IntFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type projectMemberCreateManyPermissionInput = {
-  id?: bigint | number
-  projectId: bigint | number
-  userId: bigint | number
-  role?: $Enums.projectMemberRole
-  createdAt?: Date | string
-}
-
-export type projectMemberUpdateWithoutPermissionInput = {
-  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  role?: Prisma.EnumprojectMemberRoleFieldUpdateOperationsInput | $Enums.projectMemberRole
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  project?: Prisma.projectUpdateOneRequiredWithoutMembersNestedInput
-  user?: Prisma.UserUpdateOneRequiredWithoutProjectMembersNestedInput
-}
-
-export type projectMemberUncheckedUpdateWithoutPermissionInput = {
-  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  projectId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  userId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  role?: Prisma.EnumprojectMemberRoleFieldUpdateOperationsInput | $Enums.projectMemberRole
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type projectMemberUncheckedUpdateManyWithoutPermissionInput = {
-  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  projectId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  userId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  role?: Prisma.EnumprojectMemberRoleFieldUpdateOperationsInput | $Enums.projectMemberRole
+  projectPermissionId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -782,11 +782,11 @@ export type projectMemberSelect<ExtArgs extends runtime.Types.Extensions.Interna
   projectId?: boolean
   userId?: boolean
   role?: boolean
-  permissionId?: boolean
+  projectPermissionId?: boolean
   createdAt?: boolean
   project?: boolean | Prisma.projectDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  permission?: boolean | Prisma.PermissionDefaultArgs<ExtArgs>
+  projectPermission?: boolean | Prisma.ProjectPermissionDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["projectMember"]>
 
 export type projectMemberSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -794,11 +794,11 @@ export type projectMemberSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   projectId?: boolean
   userId?: boolean
   role?: boolean
-  permissionId?: boolean
+  projectPermissionId?: boolean
   createdAt?: boolean
   project?: boolean | Prisma.projectDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  permission?: boolean | Prisma.PermissionDefaultArgs<ExtArgs>
+  projectPermission?: boolean | Prisma.ProjectPermissionDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["projectMember"]>
 
 export type projectMemberSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -806,11 +806,11 @@ export type projectMemberSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   projectId?: boolean
   userId?: boolean
   role?: boolean
-  permissionId?: boolean
+  projectPermissionId?: boolean
   createdAt?: boolean
   project?: boolean | Prisma.projectDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  permission?: boolean | Prisma.PermissionDefaultArgs<ExtArgs>
+  projectPermission?: boolean | Prisma.ProjectPermissionDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["projectMember"]>
 
 export type projectMemberSelectScalar = {
@@ -818,25 +818,25 @@ export type projectMemberSelectScalar = {
   projectId?: boolean
   userId?: boolean
   role?: boolean
-  permissionId?: boolean
+  projectPermissionId?: boolean
   createdAt?: boolean
 }
 
-export type projectMemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "projectId" | "userId" | "role" | "permissionId" | "createdAt", ExtArgs["result"]["projectMember"]>
+export type projectMemberOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "projectId" | "userId" | "role" | "projectPermissionId" | "createdAt", ExtArgs["result"]["projectMember"]>
 export type projectMemberInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   project?: boolean | Prisma.projectDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  permission?: boolean | Prisma.PermissionDefaultArgs<ExtArgs>
+  projectPermission?: boolean | Prisma.ProjectPermissionDefaultArgs<ExtArgs>
 }
 export type projectMemberIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   project?: boolean | Prisma.projectDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  permission?: boolean | Prisma.PermissionDefaultArgs<ExtArgs>
+  projectPermission?: boolean | Prisma.ProjectPermissionDefaultArgs<ExtArgs>
 }
 export type projectMemberIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   project?: boolean | Prisma.projectDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  permission?: boolean | Prisma.PermissionDefaultArgs<ExtArgs>
+  projectPermission?: boolean | Prisma.ProjectPermissionDefaultArgs<ExtArgs>
 }
 
 export type $projectMemberPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -844,14 +844,14 @@ export type $projectMemberPayload<ExtArgs extends runtime.Types.Extensions.Inter
   objects: {
     project: Prisma.$projectPayload<ExtArgs>
     user: Prisma.$UserPayload<ExtArgs>
-    permission: Prisma.$PermissionPayload<ExtArgs>
+    projectPermission: Prisma.$ProjectPermissionPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: bigint
     projectId: bigint
     userId: bigint
     role: $Enums.projectMemberRole
-    permissionId: number
+    projectPermissionId: number
     createdAt: Date
   }, ExtArgs["result"]["projectMember"]>
   composites: {}
@@ -1249,7 +1249,7 @@ export interface Prisma__projectMemberClient<T, Null = never, ExtArgs extends ru
   readonly [Symbol.toStringTag]: "PrismaPromise"
   project<T extends Prisma.projectDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.projectDefaultArgs<ExtArgs>>): Prisma.Prisma__projectClient<runtime.Types.Result.GetResult<Prisma.$projectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  permission<T extends Prisma.PermissionDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PermissionDefaultArgs<ExtArgs>>): Prisma.Prisma__PermissionClient<runtime.Types.Result.GetResult<Prisma.$PermissionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  projectPermission<T extends Prisma.ProjectPermissionDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProjectPermissionDefaultArgs<ExtArgs>>): Prisma.Prisma__ProjectPermissionClient<runtime.Types.Result.GetResult<Prisma.$ProjectPermissionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1283,7 +1283,7 @@ export interface projectMemberFieldRefs {
   readonly projectId: Prisma.FieldRef<"projectMember", 'BigInt'>
   readonly userId: Prisma.FieldRef<"projectMember", 'BigInt'>
   readonly role: Prisma.FieldRef<"projectMember", 'projectMemberRole'>
-  readonly permissionId: Prisma.FieldRef<"projectMember", 'Int'>
+  readonly projectPermissionId: Prisma.FieldRef<"projectMember", 'Int'>
   readonly createdAt: Prisma.FieldRef<"projectMember", 'DateTime'>
 }
     

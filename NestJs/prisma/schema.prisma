@@ -60,6 +60,17 @@ enum TaskMemberRole {
   FOLLOWER
 }
 
+enum TaskContentType {
+  TEXT
+  LINK
+  DRAWING
+}
+
+enum PermissionScope {
+  systems
+  projects
+}
+
 model User {
   id                   BigInt                @id @default(autoincrement())
   uuid                 String                @unique @default(dbgenerated("gen_random_uuid()")) @db.Text
@@ -81,7 +92,6 @@ model User {
   session              Session[]
   task                 Task[]
   comments             Comments[]
-  imageAndVideos       ImageAndVideo[]
   notification         Notification[]
   actionrequest        ActionRequest[]
   notificationReceipts NotificationReceipt[]
@@ -115,24 +125,36 @@ model Role {
   @@map("role")
 }
 
-model SystemPermission {
+model Permission {
   id              Int               @id @default(autoincrement())
   permissionKey   String            @unique @map("permission_key") @db.VarChar(150)
   description     String            @db.Text
   rolePermissions RolePermission[]
+  projectPermissions ProjectPermission[]
+  scope           PermissionScope
 
-  @@map("system_permission")
+  @@map("permission")
 }
 
 model RolePermission {
   roleId       Int             @map("role_id")
   permissionId Int             @map("permission_id")
   role         Role            @relation(fields: [roleId], references: [id], onDelete: Cascade)
-  permission   SystemPermission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+  permission   Permission      @relation(fields: [permissionId], references: [id], onDelete: Cascade)
 
   @@id([roleId, permissionId])
   @@index([permissionId])
   @@map("role_permission")
+}
+
+model ProjectPermission {
+  id           Int        @id @default(autoincrement())
+  permissionId Int        @map("permission_id")
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+  members      projectMember[]
+
+  @@unique([permissionId])
+  @@map("project_permission")
 }
 
 model Session {
@@ -181,7 +203,6 @@ model project {
   boards         Board[]
   chatRooms      ChatRoom[]
   files          Files[]
-  imageAndVideos ImageAndVideo[]
 
   @@index([ownerId])
   @@map("project")
@@ -222,24 +243,15 @@ model projectMember {
   projectId    BigInt            @map("project_id")
   userId       BigInt            @map("user_id")
   role         projectMemberRole @default(MEMBER)
-  permissionId Int               @map("permission_id")
+  projectPermissionId Int        @map("project_permission_id")
   createdAt    DateTime          @default(now()) @map("created_at") @db.Timestamp(6)
   project      project           @relation(fields: [projectId], references: [id], onDelete: Cascade)
   user         User              @relation(fields: [userId], references: [id], onDelete: Cascade)
-  permission   Permission        @relation(fields: [permissionId], references: [id], onDelete: Restrict)
+  projectPermission ProjectPermission @relation(fields: [projectPermissionId], references: [id], onDelete: Restrict)
 
   @@unique([projectId, userId])
-  @@index([permissionId])
+  @@index([projectPermissionId])
   @@map("project_member")
-}
-
-model Permission {
-  id          Int             @id @default(autoincrement())
-  name        String          @unique @db.Text
-  description String          @db.Text
-  members     projectMember[]
-
-  @@map("permission")
 }
 
 model Board {
@@ -349,9 +361,9 @@ model Task {
   boardId     BigInt       @map("board_id")
   assigneeds  Assigneeds[]
   members     TaskMember[]
-  files       Files[]
   comments    Comments[]
   tags        TaskTag[]
+  contents    TaskContent[]
   board       Board        @relation(fields: [boardId], references: [id], onDelete: Cascade)
   creator     User         @relation("CreatedTasks", fields: [creatorId], references: [id], onDelete: Restrict)
   cycle       Cycle?       @relation(fields: [cycleId], references: [id], onDelete: SetNull)
@@ -363,6 +375,22 @@ model Task {
   @@index([cycleId])
   @@index([workflowStageId])
   @@map("task")
+}
+
+model TaskContent {
+  id        BigInt          @id @default(autoincrement())
+  taskId    BigInt          @map("task_id")
+  type      TaskContentType
+  title     String          @db.VarChar(255)
+  content   String?         @db.Text
+  data      Json?
+  position  Int             @default(0)
+  createdAt DateTime        @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime        @updatedAt @map("updated_at") @db.Timestamp(6)
+  task      Task            @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@index([taskId, position])
+  @@map("task_content")
 }
 
 model TaskMember {
@@ -425,7 +453,6 @@ model Files {
   projectId  BigInt   @map("project_id")
   user       User     @relation(fields: [sendById], references: [id], onDelete: Cascade)
   project    project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  task       Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
 
   @@index([sendById])
   @@index([projectId])
@@ -433,7 +460,7 @@ model Files {
 }
 
 
-
+ 
 model Assigneeds {
   id     BigInt @id @default(autoincrement())
   taskId BigInt @map("task_id")
@@ -474,7 +501,6 @@ model Message {
   replyToId     String?         @map("reply_to_id") @db.Text
   replyTo       Message?        @relation("MessageReplies", fields: [replyToId], references: [id], onDelete: SetNull)
   replies       Message[]       @relation("MessageReplies")
-  imageandvideo ImageAndVideo[]
 
   @@index([senderId])
   @@index([roomId, createdAt])
@@ -486,6 +512,7 @@ model ChatRoomParticipant {
   id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Text
   chatRoomId BigInt   @map("chat_room_id")
   userId     BigInt   @map("user_id")
+  
   chatRoom   ChatRoom @relation(fields: [chatRoomId], references: [id], onDelete: Cascade)
   user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 

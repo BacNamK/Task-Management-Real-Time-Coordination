@@ -16,13 +16,21 @@ export class projectRepository {
           name: projectName.trim(),
         },
       });
+      const permission = await tx.permission.findUniqueOrThrow({
+        where: { permissionKey: 'EDIT' },
+        select: { id: true },
+      });
+      const defaultPermission = await tx.projectPermission.findUniqueOrThrow({
+        where: { permissionId: permission.id },
+        select: { id: true },
+      });
 
       await tx.projectMember.create({
         data: {
           projectId: project.id,
           userId: BigInt(userId),
           role: 'OWNER',
-          permissionId: 3, // Assuming 3 is the ID for the default permission
+          projectPermissionId: defaultPermission.id,
         },
       });
 
@@ -317,3 +325,4 @@ export class projectRepository {
     });
   }
 }
+

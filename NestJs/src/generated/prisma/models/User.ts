@@ -226,6 +226,9 @@ export type UserWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   roleUsers?: Prisma.RoleUserSysListRelationFilter
   projectMembers?: Prisma.ProjectMemberListRelationFilter
+  boardMemberships?: Prisma.BoardMemberListRelationFilter
+  boardActivities?: Prisma.BoardActivityListRelationFilter
+  taskMemberships?: Prisma.TaskMemberListRelationFilter
   createdTasks?: Prisma.TaskListRelationFilter
   assignedTasks?: Prisma.AssigneedsListRelationFilter
   messages?: Prisma.MessageListRelationFilter
@@ -235,10 +238,10 @@ export type UserWhereInput = {
   session?: Prisma.SessionListRelationFilter
   task?: Prisma.TaskListRelationFilter
   comments?: Prisma.CommentsListRelationFilter
-  imageAndVideos?: Prisma.ImageAndVideoListRelationFilter
   notification?: Prisma.NotificationListRelationFilter
   actionrequest?: Prisma.ActionRequestListRelationFilter
   notificationReceipts?: Prisma.NotificationReceiptListRelationFilter
+  ownedProjects?: Prisma.ProjectListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -250,6 +253,9 @@ export type UserOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   roleUsers?: Prisma.RoleUserSysOrderByRelationAggregateInput
   projectMembers?: Prisma.projectMemberOrderByRelationAggregateInput
+  boardMemberships?: Prisma.BoardMemberOrderByRelationAggregateInput
+  boardActivities?: Prisma.BoardActivityOrderByRelationAggregateInput
+  taskMemberships?: Prisma.TaskMemberOrderByRelationAggregateInput
   createdTasks?: Prisma.TaskOrderByRelationAggregateInput
   assignedTasks?: Prisma.AssigneedsOrderByRelationAggregateInput
   messages?: Prisma.MessageOrderByRelationAggregateInput
@@ -259,10 +265,10 @@ export type UserOrderByWithRelationInput = {
   session?: Prisma.SessionOrderByRelationAggregateInput
   task?: Prisma.TaskOrderByRelationAggregateInput
   comments?: Prisma.CommentsOrderByRelationAggregateInput
-  imageAndVideos?: Prisma.ImageAndVideoOrderByRelationAggregateInput
   notification?: Prisma.NotificationOrderByRelationAggregateInput
   actionrequest?: Prisma.ActionRequestOrderByRelationAggregateInput
   notificationReceipts?: Prisma.NotificationReceiptOrderByRelationAggregateInput
+  ownedProjects?: Prisma.projectOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -277,6 +283,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   roleUsers?: Prisma.RoleUserSysListRelationFilter
   projectMembers?: Prisma.ProjectMemberListRelationFilter
+  boardMemberships?: Prisma.BoardMemberListRelationFilter
+  boardActivities?: Prisma.BoardActivityListRelationFilter
+  taskMemberships?: Prisma.TaskMemberListRelationFilter
   createdTasks?: Prisma.TaskListRelationFilter
   assignedTasks?: Prisma.AssigneedsListRelationFilter
   messages?: Prisma.MessageListRelationFilter
@@ -286,10 +295,10 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   session?: Prisma.SessionListRelationFilter
   task?: Prisma.TaskListRelationFilter
   comments?: Prisma.CommentsListRelationFilter
-  imageAndVideos?: Prisma.ImageAndVideoListRelationFilter
   notification?: Prisma.NotificationListRelationFilter
   actionrequest?: Prisma.ActionRequestListRelationFilter
   notificationReceipts?: Prisma.NotificationReceiptListRelationFilter
+  ownedProjects?: Prisma.ProjectListRelationFilter
 }, "id" | "uuid" | "name" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -327,6 +336,9 @@ export type UserCreateInput = {
   createdAt?: Date | string
   roleUsers?: Prisma.RoleUserSysCreateNestedManyWithoutUserInput
   projectMembers?: Prisma.projectMemberCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberCreateNestedManyWithoutUserInput
   createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
   assignedTasks?: Prisma.AssigneedsCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -336,10 +348,10 @@ export type UserCreateInput = {
   session?: Prisma.SessionCreateNestedManyWithoutUserInput
   task?: Prisma.TaskCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentsCreateNestedManyWithoutUserInput
-  imageAndVideos?: Prisma.ImageAndVideoCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -351,6 +363,9 @@ export type UserUncheckedCreateInput = {
   createdAt?: Date | string
   roleUsers?: Prisma.RoleUserSysUncheckedCreateNestedManyWithoutUserInput
   projectMembers?: Prisma.projectMemberUncheckedCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberUncheckedCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityUncheckedCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutUserInput
   createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
   assignedTasks?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -360,10 +375,10 @@ export type UserUncheckedCreateInput = {
   session?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   task?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutUserInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUpdateInput = {
@@ -375,6 +390,9 @@ export type UserUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roleUsers?: Prisma.RoleUserSysUpdateManyWithoutUserNestedInput
   projectMembers?: Prisma.projectMemberUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUpdateManyWithoutUserNestedInput
   createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
   assignedTasks?: Prisma.AssigneedsUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -384,10 +402,10 @@ export type UserUpdateInput = {
   session?: Prisma.SessionUpdateManyWithoutUserNestedInput
   task?: Prisma.TaskUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentsUpdateManyWithoutUserNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -399,6 +417,9 @@ export type UserUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roleUsers?: Prisma.RoleUserSysUncheckedUpdateManyWithoutUserNestedInput
   projectMembers?: Prisma.projectMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUncheckedUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUncheckedUpdateManyWithoutUserNestedInput
   createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
   assignedTasks?: Prisma.AssigneedsUncheckedUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -408,10 +429,10 @@ export type UserUncheckedUpdateInput = {
   session?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   task?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutUserNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -548,6 +569,22 @@ export type UserUpdateOneRequiredWithoutAccountsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAccountsInput, Prisma.UserUpdateWithoutAccountsInput>, Prisma.UserUncheckedUpdateWithoutAccountsInput>
 }
 
+export type UserCreateNestedOneWithoutOwnedProjectsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOwnedProjectsInput, Prisma.UserUncheckedCreateWithoutOwnedProjectsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOwnedProjectsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutOwnedProjectsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutOwnedProjectsInput, Prisma.UserUncheckedCreateWithoutOwnedProjectsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutOwnedProjectsInput
+  upsert?: Prisma.UserUpsertWithoutOwnedProjectsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutOwnedProjectsInput, Prisma.UserUpdateWithoutOwnedProjectsInput>, Prisma.UserUncheckedUpdateWithoutOwnedProjectsInput>
+}
+
 export type UserCreateNestedOneWithoutProjectMembersInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutProjectMembersInput, Prisma.UserUncheckedCreateWithoutProjectMembersInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutProjectMembersInput
@@ -560,6 +597,36 @@ export type UserUpdateOneRequiredWithoutProjectMembersNestedInput = {
   upsert?: Prisma.UserUpsertWithoutProjectMembersInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutProjectMembersInput, Prisma.UserUpdateWithoutProjectMembersInput>, Prisma.UserUncheckedUpdateWithoutProjectMembersInput>
+}
+
+export type UserCreateNestedOneWithoutBoardActivitiesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBoardActivitiesInput, Prisma.UserUncheckedCreateWithoutBoardActivitiesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBoardActivitiesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutBoardActivitiesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBoardActivitiesInput, Prisma.UserUncheckedCreateWithoutBoardActivitiesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBoardActivitiesInput
+  upsert?: Prisma.UserUpsertWithoutBoardActivitiesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutBoardActivitiesInput, Prisma.UserUpdateWithoutBoardActivitiesInput>, Prisma.UserUncheckedUpdateWithoutBoardActivitiesInput>
+}
+
+export type UserCreateNestedOneWithoutBoardMembershipsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBoardMembershipsInput, Prisma.UserUncheckedCreateWithoutBoardMembershipsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBoardMembershipsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutBoardMembershipsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBoardMembershipsInput, Prisma.UserUncheckedCreateWithoutBoardMembershipsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBoardMembershipsInput
+  upsert?: Prisma.UserUpsertWithoutBoardMembershipsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutBoardMembershipsInput, Prisma.UserUpdateWithoutBoardMembershipsInput>, Prisma.UserUncheckedUpdateWithoutBoardMembershipsInput>
 }
 
 export type UserCreateNestedOneWithoutCreatedTasksInput = {
@@ -592,6 +659,20 @@ export type UserUpdateOneWithoutTaskNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTaskInput, Prisma.UserUpdateWithoutTaskInput>, Prisma.UserUncheckedUpdateWithoutTaskInput>
 }
 
+export type UserCreateNestedOneWithoutTaskMembershipsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTaskMembershipsInput, Prisma.UserUncheckedCreateWithoutTaskMembershipsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTaskMembershipsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTaskMembershipsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTaskMembershipsInput, Prisma.UserUncheckedCreateWithoutTaskMembershipsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTaskMembershipsInput
+  upsert?: Prisma.UserUpsertWithoutTaskMembershipsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTaskMembershipsInput, Prisma.UserUpdateWithoutTaskMembershipsInput>, Prisma.UserUncheckedUpdateWithoutTaskMembershipsInput>
+}
+
 export type UserCreateNestedOneWithoutCommentsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutCommentsInput, Prisma.UserUncheckedCreateWithoutCommentsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutCommentsInput
@@ -618,20 +699,6 @@ export type UserUpdateOneRequiredWithoutFilesNestedInput = {
   upsert?: Prisma.UserUpsertWithoutFilesInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutFilesInput, Prisma.UserUpdateWithoutFilesInput>, Prisma.UserUncheckedUpdateWithoutFilesInput>
-}
-
-export type UserCreateNestedOneWithoutImageAndVideosInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutImageAndVideosInput, Prisma.UserUncheckedCreateWithoutImageAndVideosInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutImageAndVideosInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserUpdateOneRequiredWithoutImageAndVideosNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutImageAndVideosInput, Prisma.UserUncheckedCreateWithoutImageAndVideosInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutImageAndVideosInput
-  upsert?: Prisma.UserUpsertWithoutImageAndVideosInput
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutImageAndVideosInput, Prisma.UserUpdateWithoutImageAndVideosInput>, Prisma.UserUncheckedUpdateWithoutImageAndVideosInput>
 }
 
 export type UserCreateNestedOneWithoutAssignedTasksInput = {
@@ -726,6 +793,9 @@ export type UserCreateWithoutRoleUsersInput = {
   avatar?: string | null
   createdAt?: Date | string
   projectMembers?: Prisma.projectMemberCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberCreateNestedManyWithoutUserInput
   createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
   assignedTasks?: Prisma.AssigneedsCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -735,10 +805,10 @@ export type UserCreateWithoutRoleUsersInput = {
   session?: Prisma.SessionCreateNestedManyWithoutUserInput
   task?: Prisma.TaskCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentsCreateNestedManyWithoutUserInput
-  imageAndVideos?: Prisma.ImageAndVideoCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutRoleUsersInput = {
@@ -749,6 +819,9 @@ export type UserUncheckedCreateWithoutRoleUsersInput = {
   avatar?: string | null
   createdAt?: Date | string
   projectMembers?: Prisma.projectMemberUncheckedCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberUncheckedCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityUncheckedCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutUserInput
   createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
   assignedTasks?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -758,10 +831,10 @@ export type UserUncheckedCreateWithoutRoleUsersInput = {
   session?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   task?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutUserInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutRoleUsersInput = {
@@ -788,6 +861,9 @@ export type UserUpdateWithoutRoleUsersInput = {
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   projectMembers?: Prisma.projectMemberUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUpdateManyWithoutUserNestedInput
   createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
   assignedTasks?: Prisma.AssigneedsUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -797,10 +873,10 @@ export type UserUpdateWithoutRoleUsersInput = {
   session?: Prisma.SessionUpdateManyWithoutUserNestedInput
   task?: Prisma.TaskUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentsUpdateManyWithoutUserNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRoleUsersInput = {
@@ -811,6 +887,9 @@ export type UserUncheckedUpdateWithoutRoleUsersInput = {
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   projectMembers?: Prisma.projectMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUncheckedUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUncheckedUpdateManyWithoutUserNestedInput
   createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
   assignedTasks?: Prisma.AssigneedsUncheckedUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -820,10 +899,10 @@ export type UserUncheckedUpdateWithoutRoleUsersInput = {
   session?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   task?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutUserNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutSessionInput = {
@@ -835,6 +914,9 @@ export type UserCreateWithoutSessionInput = {
   createdAt?: Date | string
   roleUsers?: Prisma.RoleUserSysCreateNestedManyWithoutUserInput
   projectMembers?: Prisma.projectMemberCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberCreateNestedManyWithoutUserInput
   createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
   assignedTasks?: Prisma.AssigneedsCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -843,10 +925,10 @@ export type UserCreateWithoutSessionInput = {
   accounts?: Prisma.OAuthAccountCreateNestedManyWithoutUserInput
   task?: Prisma.TaskCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentsCreateNestedManyWithoutUserInput
-  imageAndVideos?: Prisma.ImageAndVideoCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutSessionInput = {
@@ -858,6 +940,9 @@ export type UserUncheckedCreateWithoutSessionInput = {
   createdAt?: Date | string
   roleUsers?: Prisma.RoleUserSysUncheckedCreateNestedManyWithoutUserInput
   projectMembers?: Prisma.projectMemberUncheckedCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberUncheckedCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityUncheckedCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutUserInput
   createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
   assignedTasks?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -866,10 +951,10 @@ export type UserUncheckedCreateWithoutSessionInput = {
   accounts?: Prisma.OAuthAccountUncheckedCreateNestedManyWithoutUserInput
   task?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutUserInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutSessionInput = {
@@ -897,6 +982,9 @@ export type UserUpdateWithoutSessionInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roleUsers?: Prisma.RoleUserSysUpdateManyWithoutUserNestedInput
   projectMembers?: Prisma.projectMemberUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUpdateManyWithoutUserNestedInput
   createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
   assignedTasks?: Prisma.AssigneedsUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -905,10 +993,10 @@ export type UserUpdateWithoutSessionInput = {
   accounts?: Prisma.OAuthAccountUpdateManyWithoutUserNestedInput
   task?: Prisma.TaskUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentsUpdateManyWithoutUserNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionInput = {
@@ -920,6 +1008,9 @@ export type UserUncheckedUpdateWithoutSessionInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roleUsers?: Prisma.RoleUserSysUncheckedUpdateManyWithoutUserNestedInput
   projectMembers?: Prisma.projectMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUncheckedUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUncheckedUpdateManyWithoutUserNestedInput
   createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
   assignedTasks?: Prisma.AssigneedsUncheckedUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -928,10 +1019,10 @@ export type UserUncheckedUpdateWithoutSessionInput = {
   accounts?: Prisma.OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
   task?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutUserNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutAccountsInput = {
@@ -943,6 +1034,9 @@ export type UserCreateWithoutAccountsInput = {
   createdAt?: Date | string
   roleUsers?: Prisma.RoleUserSysCreateNestedManyWithoutUserInput
   projectMembers?: Prisma.projectMemberCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberCreateNestedManyWithoutUserInput
   createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
   assignedTasks?: Prisma.AssigneedsCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -951,10 +1045,10 @@ export type UserCreateWithoutAccountsInput = {
   session?: Prisma.SessionCreateNestedManyWithoutUserInput
   task?: Prisma.TaskCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentsCreateNestedManyWithoutUserInput
-  imageAndVideos?: Prisma.ImageAndVideoCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutAccountsInput = {
@@ -966,6 +1060,9 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   createdAt?: Date | string
   roleUsers?: Prisma.RoleUserSysUncheckedCreateNestedManyWithoutUserInput
   projectMembers?: Prisma.projectMemberUncheckedCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberUncheckedCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityUncheckedCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutUserInput
   createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
   assignedTasks?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -974,10 +1071,10 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   session?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   task?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutUserInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutAccountsInput = {
@@ -1005,6 +1102,9 @@ export type UserUpdateWithoutAccountsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roleUsers?: Prisma.RoleUserSysUpdateManyWithoutUserNestedInput
   projectMembers?: Prisma.projectMemberUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUpdateManyWithoutUserNestedInput
   createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
   assignedTasks?: Prisma.AssigneedsUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -1013,10 +1113,10 @@ export type UserUpdateWithoutAccountsInput = {
   session?: Prisma.SessionUpdateManyWithoutUserNestedInput
   task?: Prisma.TaskUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentsUpdateManyWithoutUserNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -1028,6 +1128,9 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roleUsers?: Prisma.RoleUserSysUncheckedUpdateManyWithoutUserNestedInput
   projectMembers?: Prisma.projectMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUncheckedUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUncheckedUpdateManyWithoutUserNestedInput
   createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
   assignedTasks?: Prisma.AssigneedsUncheckedUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -1036,7 +1139,127 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   session?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   task?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutUserNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedUpdateManyWithoutUserNestedInput
+  notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUncheckedUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserCreateWithoutOwnedProjectsInput = {
+  id?: bigint | number
+  uuid?: string
+  name: string
+  email: string
+  avatar?: string | null
+  createdAt?: Date | string
+  roleUsers?: Prisma.RoleUserSysCreateNestedManyWithoutUserInput
+  projectMembers?: Prisma.projectMemberCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberCreateNestedManyWithoutUserInput
+  createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.AssigneedsCreateNestedManyWithoutUserInput
+  messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  chatRoomParticipants?: Prisma.ChatRoomParticipantCreateNestedManyWithoutUserInput
+  files?: Prisma.FilesCreateNestedManyWithoutUserInput
+  accounts?: Prisma.OAuthAccountCreateNestedManyWithoutUserInput
+  session?: Prisma.SessionCreateNestedManyWithoutUserInput
+  task?: Prisma.TaskCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentsCreateNestedManyWithoutUserInput
+  notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+}
+
+export type UserUncheckedCreateWithoutOwnedProjectsInput = {
+  id?: bigint | number
+  uuid?: string
+  name: string
+  email: string
+  avatar?: string | null
+  createdAt?: Date | string
+  roleUsers?: Prisma.RoleUserSysUncheckedCreateNestedManyWithoutUserInput
+  projectMembers?: Prisma.projectMemberUncheckedCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberUncheckedCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityUncheckedCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutUserInput
+  createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutUserInput
+  messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  chatRoomParticipants?: Prisma.ChatRoomParticipantUncheckedCreateNestedManyWithoutUserInput
+  files?: Prisma.FilesUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.OAuthAccountUncheckedCreateNestedManyWithoutUserInput
+  session?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  task?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutUserInput
+  notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+}
+
+export type UserCreateOrConnectWithoutOwnedProjectsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutOwnedProjectsInput, Prisma.UserUncheckedCreateWithoutOwnedProjectsInput>
+}
+
+export type UserUpsertWithoutOwnedProjectsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutOwnedProjectsInput, Prisma.UserUncheckedUpdateWithoutOwnedProjectsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutOwnedProjectsInput, Prisma.UserUncheckedCreateWithoutOwnedProjectsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutOwnedProjectsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutOwnedProjectsInput, Prisma.UserUncheckedUpdateWithoutOwnedProjectsInput>
+}
+
+export type UserUpdateWithoutOwnedProjectsInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roleUsers?: Prisma.RoleUserSysUpdateManyWithoutUserNestedInput
+  projectMembers?: Prisma.projectMemberUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUpdateManyWithoutUserNestedInput
+  createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.AssigneedsUpdateManyWithoutUserNestedInput
+  messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  chatRoomParticipants?: Prisma.ChatRoomParticipantUpdateManyWithoutUserNestedInput
+  files?: Prisma.FilesUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.OAuthAccountUpdateManyWithoutUserNestedInput
+  session?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  task?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentsUpdateManyWithoutUserNestedInput
+  notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+}
+
+export type UserUncheckedUpdateWithoutOwnedProjectsInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roleUsers?: Prisma.RoleUserSysUncheckedUpdateManyWithoutUserNestedInput
+  projectMembers?: Prisma.projectMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUncheckedUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUncheckedUpdateManyWithoutUserNestedInput
+  createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.AssigneedsUncheckedUpdateManyWithoutUserNestedInput
+  messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  chatRoomParticipants?: Prisma.ChatRoomParticipantUncheckedUpdateManyWithoutUserNestedInput
+  files?: Prisma.FilesUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
+  session?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  task?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentsUncheckedUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
@@ -1050,6 +1273,9 @@ export type UserCreateWithoutProjectMembersInput = {
   avatar?: string | null
   createdAt?: Date | string
   roleUsers?: Prisma.RoleUserSysCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberCreateNestedManyWithoutUserInput
   createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
   assignedTasks?: Prisma.AssigneedsCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -1059,10 +1285,10 @@ export type UserCreateWithoutProjectMembersInput = {
   session?: Prisma.SessionCreateNestedManyWithoutUserInput
   task?: Prisma.TaskCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentsCreateNestedManyWithoutUserInput
-  imageAndVideos?: Prisma.ImageAndVideoCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutProjectMembersInput = {
@@ -1073,6 +1299,9 @@ export type UserUncheckedCreateWithoutProjectMembersInput = {
   avatar?: string | null
   createdAt?: Date | string
   roleUsers?: Prisma.RoleUserSysUncheckedCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberUncheckedCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityUncheckedCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutUserInput
   createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
   assignedTasks?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -1082,10 +1311,10 @@ export type UserUncheckedCreateWithoutProjectMembersInput = {
   session?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   task?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutUserInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutProjectMembersInput = {
@@ -1112,6 +1341,9 @@ export type UserUpdateWithoutProjectMembersInput = {
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roleUsers?: Prisma.RoleUserSysUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUpdateManyWithoutUserNestedInput
   createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
   assignedTasks?: Prisma.AssigneedsUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -1121,10 +1353,10 @@ export type UserUpdateWithoutProjectMembersInput = {
   session?: Prisma.SessionUpdateManyWithoutUserNestedInput
   task?: Prisma.TaskUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentsUpdateManyWithoutUserNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProjectMembersInput = {
@@ -1135,6 +1367,9 @@ export type UserUncheckedUpdateWithoutProjectMembersInput = {
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roleUsers?: Prisma.RoleUserSysUncheckedUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUncheckedUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUncheckedUpdateManyWithoutUserNestedInput
   createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
   assignedTasks?: Prisma.AssigneedsUncheckedUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -1144,10 +1379,250 @@ export type UserUncheckedUpdateWithoutProjectMembersInput = {
   session?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   task?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutUserNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUncheckedUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserCreateWithoutBoardActivitiesInput = {
+  id?: bigint | number
+  uuid?: string
+  name: string
+  email: string
+  avatar?: string | null
+  createdAt?: Date | string
+  roleUsers?: Prisma.RoleUserSysCreateNestedManyWithoutUserInput
+  projectMembers?: Prisma.projectMemberCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberCreateNestedManyWithoutUserInput
+  taskMemberships?: Prisma.TaskMemberCreateNestedManyWithoutUserInput
+  createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.AssigneedsCreateNestedManyWithoutUserInput
+  messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  chatRoomParticipants?: Prisma.ChatRoomParticipantCreateNestedManyWithoutUserInput
+  files?: Prisma.FilesCreateNestedManyWithoutUserInput
+  accounts?: Prisma.OAuthAccountCreateNestedManyWithoutUserInput
+  session?: Prisma.SessionCreateNestedManyWithoutUserInput
+  task?: Prisma.TaskCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentsCreateNestedManyWithoutUserInput
+  notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectCreateNestedManyWithoutOwnerInput
+}
+
+export type UserUncheckedCreateWithoutBoardActivitiesInput = {
+  id?: bigint | number
+  uuid?: string
+  name: string
+  email: string
+  avatar?: string | null
+  createdAt?: Date | string
+  roleUsers?: Prisma.RoleUserSysUncheckedCreateNestedManyWithoutUserInput
+  projectMembers?: Prisma.projectMemberUncheckedCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberUncheckedCreateNestedManyWithoutUserInput
+  taskMemberships?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutUserInput
+  createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutUserInput
+  messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  chatRoomParticipants?: Prisma.ChatRoomParticipantUncheckedCreateNestedManyWithoutUserInput
+  files?: Prisma.FilesUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.OAuthAccountUncheckedCreateNestedManyWithoutUserInput
+  session?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  task?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutUserInput
+  notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectUncheckedCreateNestedManyWithoutOwnerInput
+}
+
+export type UserCreateOrConnectWithoutBoardActivitiesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutBoardActivitiesInput, Prisma.UserUncheckedCreateWithoutBoardActivitiesInput>
+}
+
+export type UserUpsertWithoutBoardActivitiesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutBoardActivitiesInput, Prisma.UserUncheckedUpdateWithoutBoardActivitiesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutBoardActivitiesInput, Prisma.UserUncheckedCreateWithoutBoardActivitiesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutBoardActivitiesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutBoardActivitiesInput, Prisma.UserUncheckedUpdateWithoutBoardActivitiesInput>
+}
+
+export type UserUpdateWithoutBoardActivitiesInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roleUsers?: Prisma.RoleUserSysUpdateManyWithoutUserNestedInput
+  projectMembers?: Prisma.projectMemberUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUpdateManyWithoutUserNestedInput
+  taskMemberships?: Prisma.TaskMemberUpdateManyWithoutUserNestedInput
+  createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.AssigneedsUpdateManyWithoutUserNestedInput
+  messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  chatRoomParticipants?: Prisma.ChatRoomParticipantUpdateManyWithoutUserNestedInput
+  files?: Prisma.FilesUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.OAuthAccountUpdateManyWithoutUserNestedInput
+  session?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  task?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentsUpdateManyWithoutUserNestedInput
+  notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutBoardActivitiesInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roleUsers?: Prisma.RoleUserSysUncheckedUpdateManyWithoutUserNestedInput
+  projectMembers?: Prisma.projectMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUncheckedUpdateManyWithoutUserNestedInput
+  taskMemberships?: Prisma.TaskMemberUncheckedUpdateManyWithoutUserNestedInput
+  createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.AssigneedsUncheckedUpdateManyWithoutUserNestedInput
+  messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  chatRoomParticipants?: Prisma.ChatRoomParticipantUncheckedUpdateManyWithoutUserNestedInput
+  files?: Prisma.FilesUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
+  session?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  task?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentsUncheckedUpdateManyWithoutUserNestedInput
+  notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUncheckedUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserCreateWithoutBoardMembershipsInput = {
+  id?: bigint | number
+  uuid?: string
+  name: string
+  email: string
+  avatar?: string | null
+  createdAt?: Date | string
+  roleUsers?: Prisma.RoleUserSysCreateNestedManyWithoutUserInput
+  projectMembers?: Prisma.projectMemberCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberCreateNestedManyWithoutUserInput
+  createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.AssigneedsCreateNestedManyWithoutUserInput
+  messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  chatRoomParticipants?: Prisma.ChatRoomParticipantCreateNestedManyWithoutUserInput
+  files?: Prisma.FilesCreateNestedManyWithoutUserInput
+  accounts?: Prisma.OAuthAccountCreateNestedManyWithoutUserInput
+  session?: Prisma.SessionCreateNestedManyWithoutUserInput
+  task?: Prisma.TaskCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentsCreateNestedManyWithoutUserInput
+  notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectCreateNestedManyWithoutOwnerInput
+}
+
+export type UserUncheckedCreateWithoutBoardMembershipsInput = {
+  id?: bigint | number
+  uuid?: string
+  name: string
+  email: string
+  avatar?: string | null
+  createdAt?: Date | string
+  roleUsers?: Prisma.RoleUserSysUncheckedCreateNestedManyWithoutUserInput
+  projectMembers?: Prisma.projectMemberUncheckedCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityUncheckedCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutUserInput
+  createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutUserInput
+  messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  chatRoomParticipants?: Prisma.ChatRoomParticipantUncheckedCreateNestedManyWithoutUserInput
+  files?: Prisma.FilesUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.OAuthAccountUncheckedCreateNestedManyWithoutUserInput
+  session?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  task?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutUserInput
+  notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectUncheckedCreateNestedManyWithoutOwnerInput
+}
+
+export type UserCreateOrConnectWithoutBoardMembershipsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutBoardMembershipsInput, Prisma.UserUncheckedCreateWithoutBoardMembershipsInput>
+}
+
+export type UserUpsertWithoutBoardMembershipsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutBoardMembershipsInput, Prisma.UserUncheckedUpdateWithoutBoardMembershipsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutBoardMembershipsInput, Prisma.UserUncheckedCreateWithoutBoardMembershipsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutBoardMembershipsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutBoardMembershipsInput, Prisma.UserUncheckedUpdateWithoutBoardMembershipsInput>
+}
+
+export type UserUpdateWithoutBoardMembershipsInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roleUsers?: Prisma.RoleUserSysUpdateManyWithoutUserNestedInput
+  projectMembers?: Prisma.projectMemberUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUpdateManyWithoutUserNestedInput
+  createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.AssigneedsUpdateManyWithoutUserNestedInput
+  messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  chatRoomParticipants?: Prisma.ChatRoomParticipantUpdateManyWithoutUserNestedInput
+  files?: Prisma.FilesUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.OAuthAccountUpdateManyWithoutUserNestedInput
+  session?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  task?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentsUpdateManyWithoutUserNestedInput
+  notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutBoardMembershipsInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roleUsers?: Prisma.RoleUserSysUncheckedUpdateManyWithoutUserNestedInput
+  projectMembers?: Prisma.projectMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUncheckedUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUncheckedUpdateManyWithoutUserNestedInput
+  createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.AssigneedsUncheckedUpdateManyWithoutUserNestedInput
+  messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  chatRoomParticipants?: Prisma.ChatRoomParticipantUncheckedUpdateManyWithoutUserNestedInput
+  files?: Prisma.FilesUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
+  session?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  task?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentsUncheckedUpdateManyWithoutUserNestedInput
+  notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutCreatedTasksInput = {
@@ -1159,6 +1634,9 @@ export type UserCreateWithoutCreatedTasksInput = {
   createdAt?: Date | string
   roleUsers?: Prisma.RoleUserSysCreateNestedManyWithoutUserInput
   projectMembers?: Prisma.projectMemberCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberCreateNestedManyWithoutUserInput
   assignedTasks?: Prisma.AssigneedsCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
   chatRoomParticipants?: Prisma.ChatRoomParticipantCreateNestedManyWithoutUserInput
@@ -1167,10 +1645,10 @@ export type UserCreateWithoutCreatedTasksInput = {
   session?: Prisma.SessionCreateNestedManyWithoutUserInput
   task?: Prisma.TaskCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentsCreateNestedManyWithoutUserInput
-  imageAndVideos?: Prisma.ImageAndVideoCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutCreatedTasksInput = {
@@ -1182,6 +1660,9 @@ export type UserUncheckedCreateWithoutCreatedTasksInput = {
   createdAt?: Date | string
   roleUsers?: Prisma.RoleUserSysUncheckedCreateNestedManyWithoutUserInput
   projectMembers?: Prisma.projectMemberUncheckedCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberUncheckedCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityUncheckedCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutUserInput
   assignedTasks?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
   chatRoomParticipants?: Prisma.ChatRoomParticipantUncheckedCreateNestedManyWithoutUserInput
@@ -1190,10 +1671,10 @@ export type UserUncheckedCreateWithoutCreatedTasksInput = {
   session?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   task?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutUserInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutCreatedTasksInput = {
@@ -1210,6 +1691,9 @@ export type UserCreateWithoutTaskInput = {
   createdAt?: Date | string
   roleUsers?: Prisma.RoleUserSysCreateNestedManyWithoutUserInput
   projectMembers?: Prisma.projectMemberCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberCreateNestedManyWithoutUserInput
   createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
   assignedTasks?: Prisma.AssigneedsCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -1218,10 +1702,10 @@ export type UserCreateWithoutTaskInput = {
   accounts?: Prisma.OAuthAccountCreateNestedManyWithoutUserInput
   session?: Prisma.SessionCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentsCreateNestedManyWithoutUserInput
-  imageAndVideos?: Prisma.ImageAndVideoCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutTaskInput = {
@@ -1233,6 +1717,9 @@ export type UserUncheckedCreateWithoutTaskInput = {
   createdAt?: Date | string
   roleUsers?: Prisma.RoleUserSysUncheckedCreateNestedManyWithoutUserInput
   projectMembers?: Prisma.projectMemberUncheckedCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberUncheckedCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityUncheckedCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutUserInput
   createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
   assignedTasks?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -1241,10 +1728,10 @@ export type UserUncheckedCreateWithoutTaskInput = {
   accounts?: Prisma.OAuthAccountUncheckedCreateNestedManyWithoutUserInput
   session?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutUserInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutTaskInput = {
@@ -1272,6 +1759,9 @@ export type UserUpdateWithoutCreatedTasksInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roleUsers?: Prisma.RoleUserSysUpdateManyWithoutUserNestedInput
   projectMembers?: Prisma.projectMemberUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUpdateManyWithoutUserNestedInput
   assignedTasks?: Prisma.AssigneedsUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
   chatRoomParticipants?: Prisma.ChatRoomParticipantUpdateManyWithoutUserNestedInput
@@ -1280,10 +1770,10 @@ export type UserUpdateWithoutCreatedTasksInput = {
   session?: Prisma.SessionUpdateManyWithoutUserNestedInput
   task?: Prisma.TaskUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentsUpdateManyWithoutUserNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedTasksInput = {
@@ -1295,6 +1785,9 @@ export type UserUncheckedUpdateWithoutCreatedTasksInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roleUsers?: Prisma.RoleUserSysUncheckedUpdateManyWithoutUserNestedInput
   projectMembers?: Prisma.projectMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUncheckedUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUncheckedUpdateManyWithoutUserNestedInput
   assignedTasks?: Prisma.AssigneedsUncheckedUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
   chatRoomParticipants?: Prisma.ChatRoomParticipantUncheckedUpdateManyWithoutUserNestedInput
@@ -1303,10 +1796,10 @@ export type UserUncheckedUpdateWithoutCreatedTasksInput = {
   session?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   task?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutUserNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUpsertWithoutTaskInput = {
@@ -1329,6 +1822,9 @@ export type UserUpdateWithoutTaskInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roleUsers?: Prisma.RoleUserSysUpdateManyWithoutUserNestedInput
   projectMembers?: Prisma.projectMemberUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUpdateManyWithoutUserNestedInput
   createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
   assignedTasks?: Prisma.AssigneedsUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -1337,10 +1833,10 @@ export type UserUpdateWithoutTaskInput = {
   accounts?: Prisma.OAuthAccountUpdateManyWithoutUserNestedInput
   session?: Prisma.SessionUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentsUpdateManyWithoutUserNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTaskInput = {
@@ -1352,6 +1848,9 @@ export type UserUncheckedUpdateWithoutTaskInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roleUsers?: Prisma.RoleUserSysUncheckedUpdateManyWithoutUserNestedInput
   projectMembers?: Prisma.projectMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUncheckedUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUncheckedUpdateManyWithoutUserNestedInput
   createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
   assignedTasks?: Prisma.AssigneedsUncheckedUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -1360,10 +1859,130 @@ export type UserUncheckedUpdateWithoutTaskInput = {
   accounts?: Prisma.OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
   session?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutUserNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUncheckedUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserCreateWithoutTaskMembershipsInput = {
+  id?: bigint | number
+  uuid?: string
+  name: string
+  email: string
+  avatar?: string | null
+  createdAt?: Date | string
+  roleUsers?: Prisma.RoleUserSysCreateNestedManyWithoutUserInput
+  projectMembers?: Prisma.projectMemberCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityCreateNestedManyWithoutActorInput
+  createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.AssigneedsCreateNestedManyWithoutUserInput
+  messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
+  chatRoomParticipants?: Prisma.ChatRoomParticipantCreateNestedManyWithoutUserInput
+  files?: Prisma.FilesCreateNestedManyWithoutUserInput
+  accounts?: Prisma.OAuthAccountCreateNestedManyWithoutUserInput
+  session?: Prisma.SessionCreateNestedManyWithoutUserInput
+  task?: Prisma.TaskCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentsCreateNestedManyWithoutUserInput
+  notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectCreateNestedManyWithoutOwnerInput
+}
+
+export type UserUncheckedCreateWithoutTaskMembershipsInput = {
+  id?: bigint | number
+  uuid?: string
+  name: string
+  email: string
+  avatar?: string | null
+  createdAt?: Date | string
+  roleUsers?: Prisma.RoleUserSysUncheckedCreateNestedManyWithoutUserInput
+  projectMembers?: Prisma.projectMemberUncheckedCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberUncheckedCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityUncheckedCreateNestedManyWithoutActorInput
+  createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutUserInput
+  messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
+  chatRoomParticipants?: Prisma.ChatRoomParticipantUncheckedCreateNestedManyWithoutUserInput
+  files?: Prisma.FilesUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.OAuthAccountUncheckedCreateNestedManyWithoutUserInput
+  session?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  task?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutUserInput
+  notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectUncheckedCreateNestedManyWithoutOwnerInput
+}
+
+export type UserCreateOrConnectWithoutTaskMembershipsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTaskMembershipsInput, Prisma.UserUncheckedCreateWithoutTaskMembershipsInput>
+}
+
+export type UserUpsertWithoutTaskMembershipsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTaskMembershipsInput, Prisma.UserUncheckedUpdateWithoutTaskMembershipsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTaskMembershipsInput, Prisma.UserUncheckedCreateWithoutTaskMembershipsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTaskMembershipsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTaskMembershipsInput, Prisma.UserUncheckedUpdateWithoutTaskMembershipsInput>
+}
+
+export type UserUpdateWithoutTaskMembershipsInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roleUsers?: Prisma.RoleUserSysUpdateManyWithoutUserNestedInput
+  projectMembers?: Prisma.projectMemberUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUpdateManyWithoutActorNestedInput
+  createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.AssigneedsUpdateManyWithoutUserNestedInput
+  messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
+  chatRoomParticipants?: Prisma.ChatRoomParticipantUpdateManyWithoutUserNestedInput
+  files?: Prisma.FilesUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.OAuthAccountUpdateManyWithoutUserNestedInput
+  session?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  task?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentsUpdateManyWithoutUserNestedInput
+  notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTaskMembershipsInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roleUsers?: Prisma.RoleUserSysUncheckedUpdateManyWithoutUserNestedInput
+  projectMembers?: Prisma.projectMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUncheckedUpdateManyWithoutActorNestedInput
+  createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.AssigneedsUncheckedUpdateManyWithoutUserNestedInput
+  messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
+  chatRoomParticipants?: Prisma.ChatRoomParticipantUncheckedUpdateManyWithoutUserNestedInput
+  files?: Prisma.FilesUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
+  session?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  task?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  comments?: Prisma.CommentsUncheckedUpdateManyWithoutUserNestedInput
+  notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutCommentsInput = {
@@ -1375,6 +1994,9 @@ export type UserCreateWithoutCommentsInput = {
   createdAt?: Date | string
   roleUsers?: Prisma.RoleUserSysCreateNestedManyWithoutUserInput
   projectMembers?: Prisma.projectMemberCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberCreateNestedManyWithoutUserInput
   createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
   assignedTasks?: Prisma.AssigneedsCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -1383,10 +2005,10 @@ export type UserCreateWithoutCommentsInput = {
   accounts?: Prisma.OAuthAccountCreateNestedManyWithoutUserInput
   session?: Prisma.SessionCreateNestedManyWithoutUserInput
   task?: Prisma.TaskCreateNestedManyWithoutUserInput
-  imageAndVideos?: Prisma.ImageAndVideoCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutCommentsInput = {
@@ -1398,6 +2020,9 @@ export type UserUncheckedCreateWithoutCommentsInput = {
   createdAt?: Date | string
   roleUsers?: Prisma.RoleUserSysUncheckedCreateNestedManyWithoutUserInput
   projectMembers?: Prisma.projectMemberUncheckedCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberUncheckedCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityUncheckedCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutUserInput
   createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
   assignedTasks?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -1406,10 +2031,10 @@ export type UserUncheckedCreateWithoutCommentsInput = {
   accounts?: Prisma.OAuthAccountUncheckedCreateNestedManyWithoutUserInput
   session?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   task?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutCommentsInput = {
@@ -1437,6 +2062,9 @@ export type UserUpdateWithoutCommentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roleUsers?: Prisma.RoleUserSysUpdateManyWithoutUserNestedInput
   projectMembers?: Prisma.projectMemberUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUpdateManyWithoutUserNestedInput
   createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
   assignedTasks?: Prisma.AssigneedsUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -1445,10 +2073,10 @@ export type UserUpdateWithoutCommentsInput = {
   accounts?: Prisma.OAuthAccountUpdateManyWithoutUserNestedInput
   session?: Prisma.SessionUpdateManyWithoutUserNestedInput
   task?: Prisma.TaskUpdateManyWithoutUserNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCommentsInput = {
@@ -1460,6 +2088,9 @@ export type UserUncheckedUpdateWithoutCommentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roleUsers?: Prisma.RoleUserSysUncheckedUpdateManyWithoutUserNestedInput
   projectMembers?: Prisma.projectMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUncheckedUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUncheckedUpdateManyWithoutUserNestedInput
   createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
   assignedTasks?: Prisma.AssigneedsUncheckedUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -1468,10 +2099,10 @@ export type UserUncheckedUpdateWithoutCommentsInput = {
   accounts?: Prisma.OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
   session?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   task?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutFilesInput = {
@@ -1483,6 +2114,9 @@ export type UserCreateWithoutFilesInput = {
   createdAt?: Date | string
   roleUsers?: Prisma.RoleUserSysCreateNestedManyWithoutUserInput
   projectMembers?: Prisma.projectMemberCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberCreateNestedManyWithoutUserInput
   createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
   assignedTasks?: Prisma.AssigneedsCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -1491,10 +2125,10 @@ export type UserCreateWithoutFilesInput = {
   session?: Prisma.SessionCreateNestedManyWithoutUserInput
   task?: Prisma.TaskCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentsCreateNestedManyWithoutUserInput
-  imageAndVideos?: Prisma.ImageAndVideoCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutFilesInput = {
@@ -1506,6 +2140,9 @@ export type UserUncheckedCreateWithoutFilesInput = {
   createdAt?: Date | string
   roleUsers?: Prisma.RoleUserSysUncheckedCreateNestedManyWithoutUserInput
   projectMembers?: Prisma.projectMemberUncheckedCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberUncheckedCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityUncheckedCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutUserInput
   createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
   assignedTasks?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -1514,10 +2151,10 @@ export type UserUncheckedCreateWithoutFilesInput = {
   session?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   task?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutUserInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutFilesInput = {
@@ -1545,6 +2182,9 @@ export type UserUpdateWithoutFilesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roleUsers?: Prisma.RoleUserSysUpdateManyWithoutUserNestedInput
   projectMembers?: Prisma.projectMemberUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUpdateManyWithoutUserNestedInput
   createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
   assignedTasks?: Prisma.AssigneedsUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -1553,10 +2193,10 @@ export type UserUpdateWithoutFilesInput = {
   session?: Prisma.SessionUpdateManyWithoutUserNestedInput
   task?: Prisma.TaskUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentsUpdateManyWithoutUserNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFilesInput = {
@@ -1568,6 +2208,9 @@ export type UserUncheckedUpdateWithoutFilesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roleUsers?: Prisma.RoleUserSysUncheckedUpdateManyWithoutUserNestedInput
   projectMembers?: Prisma.projectMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUncheckedUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUncheckedUpdateManyWithoutUserNestedInput
   createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
   assignedTasks?: Prisma.AssigneedsUncheckedUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -1576,118 +2219,10 @@ export type UserUncheckedUpdateWithoutFilesInput = {
   session?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   task?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutUserNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
-}
-
-export type UserCreateWithoutImageAndVideosInput = {
-  id?: bigint | number
-  uuid?: string
-  name: string
-  email: string
-  avatar?: string | null
-  createdAt?: Date | string
-  roleUsers?: Prisma.RoleUserSysCreateNestedManyWithoutUserInput
-  projectMembers?: Prisma.projectMemberCreateNestedManyWithoutUserInput
-  createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
-  assignedTasks?: Prisma.AssigneedsCreateNestedManyWithoutUserInput
-  messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
-  chatRoomParticipants?: Prisma.ChatRoomParticipantCreateNestedManyWithoutUserInput
-  files?: Prisma.FilesCreateNestedManyWithoutUserInput
-  accounts?: Prisma.OAuthAccountCreateNestedManyWithoutUserInput
-  session?: Prisma.SessionCreateNestedManyWithoutUserInput
-  task?: Prisma.TaskCreateNestedManyWithoutUserInput
-  comments?: Prisma.CommentsCreateNestedManyWithoutUserInput
-  notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
-  notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
-}
-
-export type UserUncheckedCreateWithoutImageAndVideosInput = {
-  id?: bigint | number
-  uuid?: string
-  name: string
-  email: string
-  avatar?: string | null
-  createdAt?: Date | string
-  roleUsers?: Prisma.RoleUserSysUncheckedCreateNestedManyWithoutUserInput
-  projectMembers?: Prisma.projectMemberUncheckedCreateNestedManyWithoutUserInput
-  createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
-  assignedTasks?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutUserInput
-  messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
-  chatRoomParticipants?: Prisma.ChatRoomParticipantUncheckedCreateNestedManyWithoutUserInput
-  files?: Prisma.FilesUncheckedCreateNestedManyWithoutUserInput
-  accounts?: Prisma.OAuthAccountUncheckedCreateNestedManyWithoutUserInput
-  session?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
-  task?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
-  comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutUserInput
-  notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
-  notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
-}
-
-export type UserCreateOrConnectWithoutImageAndVideosInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutImageAndVideosInput, Prisma.UserUncheckedCreateWithoutImageAndVideosInput>
-}
-
-export type UserUpsertWithoutImageAndVideosInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutImageAndVideosInput, Prisma.UserUncheckedUpdateWithoutImageAndVideosInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutImageAndVideosInput, Prisma.UserUncheckedCreateWithoutImageAndVideosInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutImageAndVideosInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutImageAndVideosInput, Prisma.UserUncheckedUpdateWithoutImageAndVideosInput>
-}
-
-export type UserUpdateWithoutImageAndVideosInput = {
-  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  uuid?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  roleUsers?: Prisma.RoleUserSysUpdateManyWithoutUserNestedInput
-  projectMembers?: Prisma.projectMemberUpdateManyWithoutUserNestedInput
-  createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
-  assignedTasks?: Prisma.AssigneedsUpdateManyWithoutUserNestedInput
-  messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
-  chatRoomParticipants?: Prisma.ChatRoomParticipantUpdateManyWithoutUserNestedInput
-  files?: Prisma.FilesUpdateManyWithoutUserNestedInput
-  accounts?: Prisma.OAuthAccountUpdateManyWithoutUserNestedInput
-  session?: Prisma.SessionUpdateManyWithoutUserNestedInput
-  task?: Prisma.TaskUpdateManyWithoutUserNestedInput
-  comments?: Prisma.CommentsUpdateManyWithoutUserNestedInput
-  notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
-  notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
-}
-
-export type UserUncheckedUpdateWithoutImageAndVideosInput = {
-  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  uuid?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  roleUsers?: Prisma.RoleUserSysUncheckedUpdateManyWithoutUserNestedInput
-  projectMembers?: Prisma.projectMemberUncheckedUpdateManyWithoutUserNestedInput
-  createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
-  assignedTasks?: Prisma.AssigneedsUncheckedUpdateManyWithoutUserNestedInput
-  messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
-  chatRoomParticipants?: Prisma.ChatRoomParticipantUncheckedUpdateManyWithoutUserNestedInput
-  files?: Prisma.FilesUncheckedUpdateManyWithoutUserNestedInput
-  accounts?: Prisma.OAuthAccountUncheckedUpdateManyWithoutUserNestedInput
-  session?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
-  task?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
-  comments?: Prisma.CommentsUncheckedUpdateManyWithoutUserNestedInput
-  notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
-  notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutAssignedTasksInput = {
@@ -1699,6 +2234,9 @@ export type UserCreateWithoutAssignedTasksInput = {
   createdAt?: Date | string
   roleUsers?: Prisma.RoleUserSysCreateNestedManyWithoutUserInput
   projectMembers?: Prisma.projectMemberCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberCreateNestedManyWithoutUserInput
   createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
   chatRoomParticipants?: Prisma.ChatRoomParticipantCreateNestedManyWithoutUserInput
@@ -1707,10 +2245,10 @@ export type UserCreateWithoutAssignedTasksInput = {
   session?: Prisma.SessionCreateNestedManyWithoutUserInput
   task?: Prisma.TaskCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentsCreateNestedManyWithoutUserInput
-  imageAndVideos?: Prisma.ImageAndVideoCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutAssignedTasksInput = {
@@ -1722,6 +2260,9 @@ export type UserUncheckedCreateWithoutAssignedTasksInput = {
   createdAt?: Date | string
   roleUsers?: Prisma.RoleUserSysUncheckedCreateNestedManyWithoutUserInput
   projectMembers?: Prisma.projectMemberUncheckedCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberUncheckedCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityUncheckedCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutUserInput
   createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
   chatRoomParticipants?: Prisma.ChatRoomParticipantUncheckedCreateNestedManyWithoutUserInput
@@ -1730,10 +2271,10 @@ export type UserUncheckedCreateWithoutAssignedTasksInput = {
   session?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   task?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutUserInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutAssignedTasksInput = {
@@ -1761,6 +2302,9 @@ export type UserUpdateWithoutAssignedTasksInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roleUsers?: Prisma.RoleUserSysUpdateManyWithoutUserNestedInput
   projectMembers?: Prisma.projectMemberUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUpdateManyWithoutUserNestedInput
   createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
   chatRoomParticipants?: Prisma.ChatRoomParticipantUpdateManyWithoutUserNestedInput
@@ -1769,10 +2313,10 @@ export type UserUpdateWithoutAssignedTasksInput = {
   session?: Prisma.SessionUpdateManyWithoutUserNestedInput
   task?: Prisma.TaskUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentsUpdateManyWithoutUserNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedTasksInput = {
@@ -1784,6 +2328,9 @@ export type UserUncheckedUpdateWithoutAssignedTasksInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roleUsers?: Prisma.RoleUserSysUncheckedUpdateManyWithoutUserNestedInput
   projectMembers?: Prisma.projectMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUncheckedUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUncheckedUpdateManyWithoutUserNestedInput
   createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
   chatRoomParticipants?: Prisma.ChatRoomParticipantUncheckedUpdateManyWithoutUserNestedInput
@@ -1792,10 +2339,10 @@ export type UserUncheckedUpdateWithoutAssignedTasksInput = {
   session?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   task?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutUserNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutMessagesInput = {
@@ -1807,6 +2354,9 @@ export type UserCreateWithoutMessagesInput = {
   createdAt?: Date | string
   roleUsers?: Prisma.RoleUserSysCreateNestedManyWithoutUserInput
   projectMembers?: Prisma.projectMemberCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberCreateNestedManyWithoutUserInput
   createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
   assignedTasks?: Prisma.AssigneedsCreateNestedManyWithoutUserInput
   chatRoomParticipants?: Prisma.ChatRoomParticipantCreateNestedManyWithoutUserInput
@@ -1815,10 +2365,10 @@ export type UserCreateWithoutMessagesInput = {
   session?: Prisma.SessionCreateNestedManyWithoutUserInput
   task?: Prisma.TaskCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentsCreateNestedManyWithoutUserInput
-  imageAndVideos?: Prisma.ImageAndVideoCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutMessagesInput = {
@@ -1830,6 +2380,9 @@ export type UserUncheckedCreateWithoutMessagesInput = {
   createdAt?: Date | string
   roleUsers?: Prisma.RoleUserSysUncheckedCreateNestedManyWithoutUserInput
   projectMembers?: Prisma.projectMemberUncheckedCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberUncheckedCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityUncheckedCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutUserInput
   createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
   assignedTasks?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutUserInput
   chatRoomParticipants?: Prisma.ChatRoomParticipantUncheckedCreateNestedManyWithoutUserInput
@@ -1838,10 +2391,10 @@ export type UserUncheckedCreateWithoutMessagesInput = {
   session?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   task?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutUserInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutMessagesInput = {
@@ -1869,6 +2422,9 @@ export type UserUpdateWithoutMessagesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roleUsers?: Prisma.RoleUserSysUpdateManyWithoutUserNestedInput
   projectMembers?: Prisma.projectMemberUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUpdateManyWithoutUserNestedInput
   createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
   assignedTasks?: Prisma.AssigneedsUpdateManyWithoutUserNestedInput
   chatRoomParticipants?: Prisma.ChatRoomParticipantUpdateManyWithoutUserNestedInput
@@ -1877,10 +2433,10 @@ export type UserUpdateWithoutMessagesInput = {
   session?: Prisma.SessionUpdateManyWithoutUserNestedInput
   task?: Prisma.TaskUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentsUpdateManyWithoutUserNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMessagesInput = {
@@ -1892,6 +2448,9 @@ export type UserUncheckedUpdateWithoutMessagesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roleUsers?: Prisma.RoleUserSysUncheckedUpdateManyWithoutUserNestedInput
   projectMembers?: Prisma.projectMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUncheckedUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUncheckedUpdateManyWithoutUserNestedInput
   createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
   assignedTasks?: Prisma.AssigneedsUncheckedUpdateManyWithoutUserNestedInput
   chatRoomParticipants?: Prisma.ChatRoomParticipantUncheckedUpdateManyWithoutUserNestedInput
@@ -1900,10 +2459,10 @@ export type UserUncheckedUpdateWithoutMessagesInput = {
   session?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   task?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutUserNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutChatRoomParticipantsInput = {
@@ -1915,6 +2474,9 @@ export type UserCreateWithoutChatRoomParticipantsInput = {
   createdAt?: Date | string
   roleUsers?: Prisma.RoleUserSysCreateNestedManyWithoutUserInput
   projectMembers?: Prisma.projectMemberCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberCreateNestedManyWithoutUserInput
   createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
   assignedTasks?: Prisma.AssigneedsCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -1923,10 +2485,10 @@ export type UserCreateWithoutChatRoomParticipantsInput = {
   session?: Prisma.SessionCreateNestedManyWithoutUserInput
   task?: Prisma.TaskCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentsCreateNestedManyWithoutUserInput
-  imageAndVideos?: Prisma.ImageAndVideoCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutChatRoomParticipantsInput = {
@@ -1938,6 +2500,9 @@ export type UserUncheckedCreateWithoutChatRoomParticipantsInput = {
   createdAt?: Date | string
   roleUsers?: Prisma.RoleUserSysUncheckedCreateNestedManyWithoutUserInput
   projectMembers?: Prisma.projectMemberUncheckedCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberUncheckedCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityUncheckedCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutUserInput
   createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
   assignedTasks?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -1946,10 +2511,10 @@ export type UserUncheckedCreateWithoutChatRoomParticipantsInput = {
   session?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   task?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutUserInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutChatRoomParticipantsInput = {
@@ -1977,6 +2542,9 @@ export type UserUpdateWithoutChatRoomParticipantsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roleUsers?: Prisma.RoleUserSysUpdateManyWithoutUserNestedInput
   projectMembers?: Prisma.projectMemberUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUpdateManyWithoutUserNestedInput
   createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
   assignedTasks?: Prisma.AssigneedsUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -1985,10 +2553,10 @@ export type UserUpdateWithoutChatRoomParticipantsInput = {
   session?: Prisma.SessionUpdateManyWithoutUserNestedInput
   task?: Prisma.TaskUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentsUpdateManyWithoutUserNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutChatRoomParticipantsInput = {
@@ -2000,6 +2568,9 @@ export type UserUncheckedUpdateWithoutChatRoomParticipantsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roleUsers?: Prisma.RoleUserSysUncheckedUpdateManyWithoutUserNestedInput
   projectMembers?: Prisma.projectMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUncheckedUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUncheckedUpdateManyWithoutUserNestedInput
   createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
   assignedTasks?: Prisma.AssigneedsUncheckedUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -2008,10 +2579,10 @@ export type UserUncheckedUpdateWithoutChatRoomParticipantsInput = {
   session?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   task?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutUserNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutNotificationInput = {
@@ -2023,6 +2594,9 @@ export type UserCreateWithoutNotificationInput = {
   createdAt?: Date | string
   roleUsers?: Prisma.RoleUserSysCreateNestedManyWithoutUserInput
   projectMembers?: Prisma.projectMemberCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberCreateNestedManyWithoutUserInput
   createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
   assignedTasks?: Prisma.AssigneedsCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -2032,9 +2606,9 @@ export type UserCreateWithoutNotificationInput = {
   session?: Prisma.SessionCreateNestedManyWithoutUserInput
   task?: Prisma.TaskCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentsCreateNestedManyWithoutUserInput
-  imageAndVideos?: Prisma.ImageAndVideoCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutNotificationInput = {
@@ -2046,6 +2620,9 @@ export type UserUncheckedCreateWithoutNotificationInput = {
   createdAt?: Date | string
   roleUsers?: Prisma.RoleUserSysUncheckedCreateNestedManyWithoutUserInput
   projectMembers?: Prisma.projectMemberUncheckedCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberUncheckedCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityUncheckedCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutUserInput
   createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
   assignedTasks?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -2055,9 +2632,9 @@ export type UserUncheckedCreateWithoutNotificationInput = {
   session?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   task?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutUserInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutNotificationInput = {
@@ -2085,6 +2662,9 @@ export type UserUpdateWithoutNotificationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roleUsers?: Prisma.RoleUserSysUpdateManyWithoutUserNestedInput
   projectMembers?: Prisma.projectMemberUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUpdateManyWithoutUserNestedInput
   createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
   assignedTasks?: Prisma.AssigneedsUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -2094,9 +2674,9 @@ export type UserUpdateWithoutNotificationInput = {
   session?: Prisma.SessionUpdateManyWithoutUserNestedInput
   task?: Prisma.TaskUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentsUpdateManyWithoutUserNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationInput = {
@@ -2108,6 +2688,9 @@ export type UserUncheckedUpdateWithoutNotificationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roleUsers?: Prisma.RoleUserSysUncheckedUpdateManyWithoutUserNestedInput
   projectMembers?: Prisma.projectMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUncheckedUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUncheckedUpdateManyWithoutUserNestedInput
   createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
   assignedTasks?: Prisma.AssigneedsUncheckedUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -2117,9 +2700,9 @@ export type UserUncheckedUpdateWithoutNotificationInput = {
   session?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   task?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutUserNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutNotificationReceiptsInput = {
@@ -2131,6 +2714,9 @@ export type UserCreateWithoutNotificationReceiptsInput = {
   createdAt?: Date | string
   roleUsers?: Prisma.RoleUserSysCreateNestedManyWithoutUserInput
   projectMembers?: Prisma.projectMemberCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberCreateNestedManyWithoutUserInput
   createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
   assignedTasks?: Prisma.AssigneedsCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -2140,9 +2726,9 @@ export type UserCreateWithoutNotificationReceiptsInput = {
   session?: Prisma.SessionCreateNestedManyWithoutUserInput
   task?: Prisma.TaskCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentsCreateNestedManyWithoutUserInput
-  imageAndVideos?: Prisma.ImageAndVideoCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestCreateNestedManyWithoutUserInput
+  ownedProjects?: Prisma.projectCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutNotificationReceiptsInput = {
@@ -2154,6 +2740,9 @@ export type UserUncheckedCreateWithoutNotificationReceiptsInput = {
   createdAt?: Date | string
   roleUsers?: Prisma.RoleUserSysUncheckedCreateNestedManyWithoutUserInput
   projectMembers?: Prisma.projectMemberUncheckedCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberUncheckedCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityUncheckedCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutUserInput
   createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
   assignedTasks?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -2163,9 +2752,9 @@ export type UserUncheckedCreateWithoutNotificationReceiptsInput = {
   session?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   task?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutUserInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   actionrequest?: Prisma.ActionRequestUncheckedCreateNestedManyWithoutUserInput
+  ownedProjects?: Prisma.projectUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutNotificationReceiptsInput = {
@@ -2193,6 +2782,9 @@ export type UserUpdateWithoutNotificationReceiptsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roleUsers?: Prisma.RoleUserSysUpdateManyWithoutUserNestedInput
   projectMembers?: Prisma.projectMemberUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUpdateManyWithoutUserNestedInput
   createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
   assignedTasks?: Prisma.AssigneedsUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -2202,9 +2794,9 @@ export type UserUpdateWithoutNotificationReceiptsInput = {
   session?: Prisma.SessionUpdateManyWithoutUserNestedInput
   task?: Prisma.TaskUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentsUpdateManyWithoutUserNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUpdateManyWithoutUserNestedInput
+  ownedProjects?: Prisma.projectUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationReceiptsInput = {
@@ -2216,6 +2808,9 @@ export type UserUncheckedUpdateWithoutNotificationReceiptsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roleUsers?: Prisma.RoleUserSysUncheckedUpdateManyWithoutUserNestedInput
   projectMembers?: Prisma.projectMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUncheckedUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUncheckedUpdateManyWithoutUserNestedInput
   createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
   assignedTasks?: Prisma.AssigneedsUncheckedUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -2225,9 +2820,9 @@ export type UserUncheckedUpdateWithoutNotificationReceiptsInput = {
   session?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   task?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutUserNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   actionrequest?: Prisma.ActionRequestUncheckedUpdateManyWithoutUserNestedInput
+  ownedProjects?: Prisma.projectUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserCreateWithoutActionrequestInput = {
@@ -2239,6 +2834,9 @@ export type UserCreateWithoutActionrequestInput = {
   createdAt?: Date | string
   roleUsers?: Prisma.RoleUserSysCreateNestedManyWithoutUserInput
   projectMembers?: Prisma.projectMemberCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberCreateNestedManyWithoutUserInput
   createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
   assignedTasks?: Prisma.AssigneedsCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageCreateNestedManyWithoutSenderInput
@@ -2248,9 +2846,9 @@ export type UserCreateWithoutActionrequestInput = {
   session?: Prisma.SessionCreateNestedManyWithoutUserInput
   task?: Prisma.TaskCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentsCreateNestedManyWithoutUserInput
-  imageAndVideos?: Prisma.ImageAndVideoCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectCreateNestedManyWithoutOwnerInput
 }
 
 export type UserUncheckedCreateWithoutActionrequestInput = {
@@ -2262,6 +2860,9 @@ export type UserUncheckedCreateWithoutActionrequestInput = {
   createdAt?: Date | string
   roleUsers?: Prisma.RoleUserSysUncheckedCreateNestedManyWithoutUserInput
   projectMembers?: Prisma.projectMemberUncheckedCreateNestedManyWithoutUserInput
+  boardMemberships?: Prisma.BoardMemberUncheckedCreateNestedManyWithoutUserInput
+  boardActivities?: Prisma.BoardActivityUncheckedCreateNestedManyWithoutActorInput
+  taskMemberships?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutUserInput
   createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
   assignedTasks?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutUserInput
   messages?: Prisma.MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -2271,9 +2872,9 @@ export type UserUncheckedCreateWithoutActionrequestInput = {
   session?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   task?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutUserInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedCreateNestedManyWithoutUserInput
   notification?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutRecipientInput
+  ownedProjects?: Prisma.projectUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type UserCreateOrConnectWithoutActionrequestInput = {
@@ -2301,6 +2902,9 @@ export type UserUpdateWithoutActionrequestInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roleUsers?: Prisma.RoleUserSysUpdateManyWithoutUserNestedInput
   projectMembers?: Prisma.projectMemberUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUpdateManyWithoutUserNestedInput
   createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
   assignedTasks?: Prisma.AssigneedsUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUpdateManyWithoutSenderNestedInput
@@ -2310,9 +2914,9 @@ export type UserUpdateWithoutActionrequestInput = {
   session?: Prisma.SessionUpdateManyWithoutUserNestedInput
   task?: Prisma.TaskUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentsUpdateManyWithoutUserNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUpdateManyWithoutOwnerNestedInput
 }
 
 export type UserUncheckedUpdateWithoutActionrequestInput = {
@@ -2324,6 +2928,9 @@ export type UserUncheckedUpdateWithoutActionrequestInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roleUsers?: Prisma.RoleUserSysUncheckedUpdateManyWithoutUserNestedInput
   projectMembers?: Prisma.projectMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardMemberships?: Prisma.BoardMemberUncheckedUpdateManyWithoutUserNestedInput
+  boardActivities?: Prisma.BoardActivityUncheckedUpdateManyWithoutActorNestedInput
+  taskMemberships?: Prisma.TaskMemberUncheckedUpdateManyWithoutUserNestedInput
   createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
   assignedTasks?: Prisma.AssigneedsUncheckedUpdateManyWithoutUserNestedInput
   messages?: Prisma.MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -2333,9 +2940,9 @@ export type UserUncheckedUpdateWithoutActionrequestInput = {
   session?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   task?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutUserNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedUpdateManyWithoutUserNestedInput
   notification?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutRecipientNestedInput
+  ownedProjects?: Prisma.projectUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 
@@ -2346,6 +2953,9 @@ export type UserUncheckedUpdateWithoutActionrequestInput = {
 export type UserCountOutputType = {
   roleUsers: number
   projectMembers: number
+  boardMemberships: number
+  boardActivities: number
+  taskMemberships: number
   createdTasks: number
   assignedTasks: number
   messages: number
@@ -2355,15 +2965,18 @@ export type UserCountOutputType = {
   session: number
   task: number
   comments: number
-  imageAndVideos: number
   notification: number
   actionrequest: number
   notificationReceipts: number
+  ownedProjects: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   roleUsers?: boolean | UserCountOutputTypeCountRoleUsersArgs
   projectMembers?: boolean | UserCountOutputTypeCountProjectMembersArgs
+  boardMemberships?: boolean | UserCountOutputTypeCountBoardMembershipsArgs
+  boardActivities?: boolean | UserCountOutputTypeCountBoardActivitiesArgs
+  taskMemberships?: boolean | UserCountOutputTypeCountTaskMembershipsArgs
   createdTasks?: boolean | UserCountOutputTypeCountCreatedTasksArgs
   assignedTasks?: boolean | UserCountOutputTypeCountAssignedTasksArgs
   messages?: boolean | UserCountOutputTypeCountMessagesArgs
@@ -2373,10 +2986,10 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   session?: boolean | UserCountOutputTypeCountSessionArgs
   task?: boolean | UserCountOutputTypeCountTaskArgs
   comments?: boolean | UserCountOutputTypeCountCommentsArgs
-  imageAndVideos?: boolean | UserCountOutputTypeCountImageAndVideosArgs
   notification?: boolean | UserCountOutputTypeCountNotificationArgs
   actionrequest?: boolean | UserCountOutputTypeCountActionrequestArgs
   notificationReceipts?: boolean | UserCountOutputTypeCountNotificationReceiptsArgs
+  ownedProjects?: boolean | UserCountOutputTypeCountOwnedProjectsArgs
 }
 
 /**
@@ -2401,6 +3014,27 @@ export type UserCountOutputTypeCountRoleUsersArgs<ExtArgs extends runtime.Types.
  */
 export type UserCountOutputTypeCountProjectMembersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.projectMemberWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountBoardMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BoardMemberWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountBoardActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BoardActivityWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTaskMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TaskMemberWhereInput
 }
 
 /**
@@ -2469,13 +3103,6 @@ export type UserCountOutputTypeCountCommentsArgs<ExtArgs extends runtime.Types.E
 /**
  * UserCountOutputType without action
  */
-export type UserCountOutputTypeCountImageAndVideosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ImageAndVideoWhereInput
-}
-
-/**
- * UserCountOutputType without action
- */
 export type UserCountOutputTypeCountNotificationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.NotificationWhereInput
 }
@@ -2494,6 +3121,13 @@ export type UserCountOutputTypeCountNotificationReceiptsArgs<ExtArgs extends run
   where?: Prisma.NotificationReceiptWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountOwnedProjectsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.projectWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2504,6 +3138,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdAt?: boolean
   roleUsers?: boolean | Prisma.User$roleUsersArgs<ExtArgs>
   projectMembers?: boolean | Prisma.User$projectMembersArgs<ExtArgs>
+  boardMemberships?: boolean | Prisma.User$boardMembershipsArgs<ExtArgs>
+  boardActivities?: boolean | Prisma.User$boardActivitiesArgs<ExtArgs>
+  taskMemberships?: boolean | Prisma.User$taskMembershipsArgs<ExtArgs>
   createdTasks?: boolean | Prisma.User$createdTasksArgs<ExtArgs>
   assignedTasks?: boolean | Prisma.User$assignedTasksArgs<ExtArgs>
   messages?: boolean | Prisma.User$messagesArgs<ExtArgs>
@@ -2513,10 +3150,10 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   session?: boolean | Prisma.User$sessionArgs<ExtArgs>
   task?: boolean | Prisma.User$taskArgs<ExtArgs>
   comments?: boolean | Prisma.User$commentsArgs<ExtArgs>
-  imageAndVideos?: boolean | Prisma.User$imageAndVideosArgs<ExtArgs>
   notification?: boolean | Prisma.User$notificationArgs<ExtArgs>
   actionrequest?: boolean | Prisma.User$actionrequestArgs<ExtArgs>
   notificationReceipts?: boolean | Prisma.User$notificationReceiptsArgs<ExtArgs>
+  ownedProjects?: boolean | Prisma.User$ownedProjectsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -2551,6 +3188,9 @@ export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = run
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   roleUsers?: boolean | Prisma.User$roleUsersArgs<ExtArgs>
   projectMembers?: boolean | Prisma.User$projectMembersArgs<ExtArgs>
+  boardMemberships?: boolean | Prisma.User$boardMembershipsArgs<ExtArgs>
+  boardActivities?: boolean | Prisma.User$boardActivitiesArgs<ExtArgs>
+  taskMemberships?: boolean | Prisma.User$taskMembershipsArgs<ExtArgs>
   createdTasks?: boolean | Prisma.User$createdTasksArgs<ExtArgs>
   assignedTasks?: boolean | Prisma.User$assignedTasksArgs<ExtArgs>
   messages?: boolean | Prisma.User$messagesArgs<ExtArgs>
@@ -2560,10 +3200,10 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   session?: boolean | Prisma.User$sessionArgs<ExtArgs>
   task?: boolean | Prisma.User$taskArgs<ExtArgs>
   comments?: boolean | Prisma.User$commentsArgs<ExtArgs>
-  imageAndVideos?: boolean | Prisma.User$imageAndVideosArgs<ExtArgs>
   notification?: boolean | Prisma.User$notificationArgs<ExtArgs>
   actionrequest?: boolean | Prisma.User$actionrequestArgs<ExtArgs>
   notificationReceipts?: boolean | Prisma.User$notificationReceiptsArgs<ExtArgs>
+  ownedProjects?: boolean | Prisma.User$ownedProjectsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -2574,6 +3214,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     roleUsers: Prisma.$RoleUserSysPayload<ExtArgs>[]
     projectMembers: Prisma.$projectMemberPayload<ExtArgs>[]
+    boardMemberships: Prisma.$BoardMemberPayload<ExtArgs>[]
+    boardActivities: Prisma.$BoardActivityPayload<ExtArgs>[]
+    taskMemberships: Prisma.$TaskMemberPayload<ExtArgs>[]
     createdTasks: Prisma.$TaskPayload<ExtArgs>[]
     assignedTasks: Prisma.$AssigneedsPayload<ExtArgs>[]
     messages: Prisma.$MessagePayload<ExtArgs>[]
@@ -2583,10 +3226,10 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     session: Prisma.$SessionPayload<ExtArgs>[]
     task: Prisma.$TaskPayload<ExtArgs>[]
     comments: Prisma.$CommentsPayload<ExtArgs>[]
-    imageAndVideos: Prisma.$ImageAndVideoPayload<ExtArgs>[]
     notification: Prisma.$NotificationPayload<ExtArgs>[]
     actionrequest: Prisma.$ActionRequestPayload<ExtArgs>[]
     notificationReceipts: Prisma.$NotificationReceiptPayload<ExtArgs>[]
+    ownedProjects: Prisma.$projectPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: bigint
@@ -2991,6 +3634,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   roleUsers<T extends Prisma.User$roleUsersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$roleUsersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RoleUserSysPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   projectMembers<T extends Prisma.User$projectMembersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$projectMembersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$projectMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  boardMemberships<T extends Prisma.User$boardMembershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$boardMembershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BoardMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  boardActivities<T extends Prisma.User$boardActivitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$boardActivitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BoardActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  taskMemberships<T extends Prisma.User$taskMembershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$taskMembershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdTasks<T extends Prisma.User$createdTasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdTasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   assignedTasks<T extends Prisma.User$assignedTasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assignedTasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssigneedsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   messages<T extends Prisma.User$messagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3000,10 +3646,10 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   session<T extends Prisma.User$sessionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sessionArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   task<T extends Prisma.User$taskArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$taskArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   comments<T extends Prisma.User$commentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  imageAndVideos<T extends Prisma.User$imageAndVideosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$imageAndVideosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ImageAndVideoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notification<T extends Prisma.User$notificationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   actionrequest<T extends Prisma.User$actionrequestArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$actionrequestArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActionRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notificationReceipts<T extends Prisma.User$notificationReceiptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationReceiptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationReceiptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ownedProjects<T extends Prisma.User$ownedProjectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ownedProjectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$projectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3480,6 +4126,78 @@ export type User$projectMembersArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
+ * User.boardMemberships
+ */
+export type User$boardMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BoardMember
+   */
+  select?: Prisma.BoardMemberSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BoardMember
+   */
+  omit?: Prisma.BoardMemberOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BoardMemberInclude<ExtArgs> | null
+  where?: Prisma.BoardMemberWhereInput
+  orderBy?: Prisma.BoardMemberOrderByWithRelationInput | Prisma.BoardMemberOrderByWithRelationInput[]
+  cursor?: Prisma.BoardMemberWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BoardMemberScalarFieldEnum | Prisma.BoardMemberScalarFieldEnum[]
+}
+
+/**
+ * User.boardActivities
+ */
+export type User$boardActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BoardActivity
+   */
+  select?: Prisma.BoardActivitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BoardActivity
+   */
+  omit?: Prisma.BoardActivityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BoardActivityInclude<ExtArgs> | null
+  where?: Prisma.BoardActivityWhereInput
+  orderBy?: Prisma.BoardActivityOrderByWithRelationInput | Prisma.BoardActivityOrderByWithRelationInput[]
+  cursor?: Prisma.BoardActivityWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BoardActivityScalarFieldEnum | Prisma.BoardActivityScalarFieldEnum[]
+}
+
+/**
+ * User.taskMemberships
+ */
+export type User$taskMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TaskMember
+   */
+  select?: Prisma.TaskMemberSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TaskMember
+   */
+  omit?: Prisma.TaskMemberOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TaskMemberInclude<ExtArgs> | null
+  where?: Prisma.TaskMemberWhereInput
+  orderBy?: Prisma.TaskMemberOrderByWithRelationInput | Prisma.TaskMemberOrderByWithRelationInput[]
+  cursor?: Prisma.TaskMemberWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TaskMemberScalarFieldEnum | Prisma.TaskMemberScalarFieldEnum[]
+}
+
+/**
  * User.createdTasks
  */
 export type User$createdTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3696,30 +4414,6 @@ export type User$commentsArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 }
 
 /**
- * User.imageAndVideos
- */
-export type User$imageAndVideosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the ImageAndVideo
-   */
-  select?: Prisma.ImageAndVideoSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the ImageAndVideo
-   */
-  omit?: Prisma.ImageAndVideoOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ImageAndVideoInclude<ExtArgs> | null
-  where?: Prisma.ImageAndVideoWhereInput
-  orderBy?: Prisma.ImageAndVideoOrderByWithRelationInput | Prisma.ImageAndVideoOrderByWithRelationInput[]
-  cursor?: Prisma.ImageAndVideoWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.ImageAndVideoScalarFieldEnum | Prisma.ImageAndVideoScalarFieldEnum[]
-}
-
-/**
  * User.notification
  */
 export type User$notificationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3789,6 +4483,30 @@ export type User$notificationReceiptsArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.NotificationReceiptScalarFieldEnum | Prisma.NotificationReceiptScalarFieldEnum[]
+}
+
+/**
+ * User.ownedProjects
+ */
+export type User$ownedProjectsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the project
+   */
+  select?: Prisma.projectSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the project
+   */
+  omit?: Prisma.projectOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.projectInclude<ExtArgs> | null
+  where?: Prisma.projectWhereInput
+  orderBy?: Prisma.projectOrderByWithRelationInput | Prisma.projectOrderByWithRelationInput[]
+  cursor?: Prisma.projectWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProjectScalarFieldEnum | Prisma.ProjectScalarFieldEnum[]
 }
 
 /**

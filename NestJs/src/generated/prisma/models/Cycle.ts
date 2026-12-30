@@ -43,6 +43,8 @@ export type CycleMinAggregateOutputType = {
   title: string | null
   position: number | null
   status: boolean | null
+  startDate: Date | null
+  endDate: Date | null
   boardId: bigint | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -53,6 +55,8 @@ export type CycleMaxAggregateOutputType = {
   title: string | null
   position: number | null
   status: boolean | null
+  startDate: Date | null
+  endDate: Date | null
   boardId: bigint | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -63,7 +67,8 @@ export type CycleCountAggregateOutputType = {
   title: number
   position: number
   status: number
-  columns: number
+  startDate: number
+  endDate: number
   boardId: number
   createdAt: number
   updatedAt: number
@@ -88,6 +93,8 @@ export type CycleMinAggregateInputType = {
   title?: true
   position?: true
   status?: true
+  startDate?: true
+  endDate?: true
   boardId?: true
   createdAt?: true
   updatedAt?: true
@@ -98,6 +105,8 @@ export type CycleMaxAggregateInputType = {
   title?: true
   position?: true
   status?: true
+  startDate?: true
+  endDate?: true
   boardId?: true
   createdAt?: true
   updatedAt?: true
@@ -108,7 +117,8 @@ export type CycleCountAggregateInputType = {
   title?: true
   position?: true
   status?: true
-  columns?: true
+  startDate?: true
+  endDate?: true
   boardId?: true
   createdAt?: true
   updatedAt?: true
@@ -206,10 +216,11 @@ export type CycleGroupByOutputType = {
   title: string
   position: number
   status: boolean
-  columns: runtime.JsonValue[]
+  startDate: Date | null
+  endDate: Date | null
   boardId: bigint
   createdAt: Date
-  updatedAt: Date | null
+  updatedAt: Date
   _count: CycleCountAggregateOutputType | null
   _avg: CycleAvgAggregateOutputType | null
   _sum: CycleSumAggregateOutputType | null
@@ -240,10 +251,11 @@ export type CycleWhereInput = {
   title?: Prisma.StringFilter<"Cycle"> | string
   position?: Prisma.IntFilter<"Cycle"> | number
   status?: Prisma.BoolFilter<"Cycle"> | boolean
-  columns?: Prisma.JsonNullableListFilter<"Cycle">
+  startDate?: Prisma.DateTimeNullableFilter<"Cycle"> | Date | string | null
+  endDate?: Prisma.DateTimeNullableFilter<"Cycle"> | Date | string | null
   boardId?: Prisma.BigIntFilter<"Cycle"> | bigint | number
   createdAt?: Prisma.DateTimeFilter<"Cycle"> | Date | string
-  updatedAt?: Prisma.DateTimeNullableFilter<"Cycle"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"Cycle"> | Date | string
   board?: Prisma.XOR<Prisma.BoardScalarRelationFilter, Prisma.BoardWhereInput>
   tasks?: Prisma.TaskListRelationFilter
 }
@@ -253,10 +265,11 @@ export type CycleOrderByWithRelationInput = {
   title?: Prisma.SortOrder
   position?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  columns?: Prisma.SortOrder
+  startDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  endDate?: Prisma.SortOrderInput | Prisma.SortOrder
   boardId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   board?: Prisma.BoardOrderByWithRelationInput
   tasks?: Prisma.TaskOrderByRelationAggregateInput
 }
@@ -269,10 +282,11 @@ export type CycleWhereUniqueInput = Prisma.AtLeast<{
   title?: Prisma.StringFilter<"Cycle"> | string
   position?: Prisma.IntFilter<"Cycle"> | number
   status?: Prisma.BoolFilter<"Cycle"> | boolean
-  columns?: Prisma.JsonNullableListFilter<"Cycle">
+  startDate?: Prisma.DateTimeNullableFilter<"Cycle"> | Date | string | null
+  endDate?: Prisma.DateTimeNullableFilter<"Cycle"> | Date | string | null
   boardId?: Prisma.BigIntFilter<"Cycle"> | bigint | number
   createdAt?: Prisma.DateTimeFilter<"Cycle"> | Date | string
-  updatedAt?: Prisma.DateTimeNullableFilter<"Cycle"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"Cycle"> | Date | string
   board?: Prisma.XOR<Prisma.BoardScalarRelationFilter, Prisma.BoardWhereInput>
   tasks?: Prisma.TaskListRelationFilter
 }, "id">
@@ -282,10 +296,11 @@ export type CycleOrderByWithAggregationInput = {
   title?: Prisma.SortOrder
   position?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  columns?: Prisma.SortOrder
+  startDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  endDate?: Prisma.SortOrderInput | Prisma.SortOrder
   boardId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.CycleCountOrderByAggregateInput
   _avg?: Prisma.CycleAvgOrderByAggregateInput
   _max?: Prisma.CycleMaxOrderByAggregateInput
@@ -301,10 +316,11 @@ export type CycleScalarWhereWithAggregatesInput = {
   title?: Prisma.StringWithAggregatesFilter<"Cycle"> | string
   position?: Prisma.IntWithAggregatesFilter<"Cycle"> | number
   status?: Prisma.BoolWithAggregatesFilter<"Cycle"> | boolean
-  columns?: Prisma.JsonNullableListFilter<"Cycle">
+  startDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Cycle"> | Date | string | null
+  endDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Cycle"> | Date | string | null
   boardId?: Prisma.BigIntWithAggregatesFilter<"Cycle"> | bigint | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Cycle"> | Date | string
-  updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Cycle"> | Date | string | null
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Cycle"> | Date | string
 }
 
 export type CycleCreateInput = {
@@ -312,9 +328,10 @@ export type CycleCreateInput = {
   title: string
   position?: number
   status?: boolean
-  columns?: Prisma.CycleCreatecolumnsInput | runtime.InputJsonValue[]
+  startDate?: Date | string | null
+  endDate?: Date | string | null
   createdAt?: Date | string
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   board: Prisma.BoardCreateNestedOneWithoutCyclesInput
   tasks?: Prisma.TaskCreateNestedManyWithoutCycleInput
 }
@@ -324,10 +341,11 @@ export type CycleUncheckedCreateInput = {
   title: string
   position?: number
   status?: boolean
-  columns?: Prisma.CycleCreatecolumnsInput | runtime.InputJsonValue[]
+  startDate?: Date | string | null
+  endDate?: Date | string | null
   boardId: bigint | number
   createdAt?: Date | string
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCycleInput
 }
 
@@ -336,9 +354,10 @@ export type CycleUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  columns?: Prisma.CycleUpdatecolumnsInput | runtime.InputJsonValue[]
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   board?: Prisma.BoardUpdateOneRequiredWithoutCyclesNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutCycleNestedInput
 }
@@ -348,10 +367,11 @@ export type CycleUncheckedUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  columns?: Prisma.CycleUpdatecolumnsInput | runtime.InputJsonValue[]
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutCycleNestedInput
 }
 
@@ -360,10 +380,11 @@ export type CycleCreateManyInput = {
   title: string
   position?: number
   status?: boolean
-  columns?: Prisma.CycleCreatecolumnsInput | runtime.InputJsonValue[]
+  startDate?: Date | string | null
+  endDate?: Date | string | null
   boardId: bigint | number
   createdAt?: Date | string
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type CycleUpdateManyMutationInput = {
@@ -371,9 +392,10 @@ export type CycleUpdateManyMutationInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  columns?: Prisma.CycleUpdatecolumnsInput | runtime.InputJsonValue[]
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type CycleUncheckedUpdateManyInput = {
@@ -381,10 +403,11 @@ export type CycleUncheckedUpdateManyInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  columns?: Prisma.CycleUpdatecolumnsInput | runtime.InputJsonValue[]
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type CycleListRelationFilter = {
@@ -397,27 +420,13 @@ export type CycleOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type JsonNullableListFilter<$PrismaModel = never> =
-| Prisma.PatchUndefined<
-    Prisma.Either<Required<JsonNullableListFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableListFilterBase<$PrismaModel>>, 'path'>>,
-    Required<JsonNullableListFilterBase<$PrismaModel>>
-  >
-| Prisma.OptionalFlat<Omit<Required<JsonNullableListFilterBase<$PrismaModel>>, 'path'>>
-
-export type JsonNullableListFilterBase<$PrismaModel = never> = {
-  equals?: runtime.InputJsonValue[] | Prisma.ListJsonFieldRefInput<$PrismaModel> | null
-  has?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | null
-  hasEvery?: runtime.InputJsonValue[] | Prisma.ListJsonFieldRefInput<$PrismaModel>
-  hasSome?: runtime.InputJsonValue[] | Prisma.ListJsonFieldRefInput<$PrismaModel>
-  isEmpty?: boolean
-}
-
 export type CycleCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
   position?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  columns?: Prisma.SortOrder
+  startDate?: Prisma.SortOrder
+  endDate?: Prisma.SortOrder
   boardId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -434,6 +443,8 @@ export type CycleMaxOrderByAggregateInput = {
   title?: Prisma.SortOrder
   position?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  startDate?: Prisma.SortOrder
+  endDate?: Prisma.SortOrder
   boardId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -444,6 +455,8 @@ export type CycleMinOrderByAggregateInput = {
   title?: Prisma.SortOrder
   position?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  startDate?: Prisma.SortOrder
+  endDate?: Prisma.SortOrder
   boardId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -502,19 +515,6 @@ export type CycleUncheckedUpdateManyWithoutBoardNestedInput = {
   deleteMany?: Prisma.CycleScalarWhereInput | Prisma.CycleScalarWhereInput[]
 }
 
-export type CycleCreatecolumnsInput = {
-  set: runtime.InputJsonValue[]
-}
-
-export type CycleUpdatecolumnsInput = {
-  set?: runtime.InputJsonValue[]
-  push?: runtime.InputJsonValue | runtime.InputJsonValue[]
-}
-
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type CycleCreateNestedOneWithoutTasksInput = {
   create?: Prisma.XOR<Prisma.CycleCreateWithoutTasksInput, Prisma.CycleUncheckedCreateWithoutTasksInput>
   connectOrCreate?: Prisma.CycleCreateOrConnectWithoutTasksInput
@@ -536,9 +536,10 @@ export type CycleCreateWithoutBoardInput = {
   title: string
   position?: number
   status?: boolean
-  columns?: Prisma.CycleCreatecolumnsInput | runtime.InputJsonValue[]
+  startDate?: Date | string | null
+  endDate?: Date | string | null
   createdAt?: Date | string
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   tasks?: Prisma.TaskCreateNestedManyWithoutCycleInput
 }
 
@@ -547,9 +548,10 @@ export type CycleUncheckedCreateWithoutBoardInput = {
   title: string
   position?: number
   status?: boolean
-  columns?: Prisma.CycleCreatecolumnsInput | runtime.InputJsonValue[]
+  startDate?: Date | string | null
+  endDate?: Date | string | null
   createdAt?: Date | string
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCycleInput
 }
 
@@ -587,10 +589,11 @@ export type CycleScalarWhereInput = {
   title?: Prisma.StringFilter<"Cycle"> | string
   position?: Prisma.IntFilter<"Cycle"> | number
   status?: Prisma.BoolFilter<"Cycle"> | boolean
-  columns?: Prisma.JsonNullableListFilter<"Cycle">
+  startDate?: Prisma.DateTimeNullableFilter<"Cycle"> | Date | string | null
+  endDate?: Prisma.DateTimeNullableFilter<"Cycle"> | Date | string | null
   boardId?: Prisma.BigIntFilter<"Cycle"> | bigint | number
   createdAt?: Prisma.DateTimeFilter<"Cycle"> | Date | string
-  updatedAt?: Prisma.DateTimeNullableFilter<"Cycle"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"Cycle"> | Date | string
 }
 
 export type CycleCreateWithoutTasksInput = {
@@ -598,9 +601,10 @@ export type CycleCreateWithoutTasksInput = {
   title: string
   position?: number
   status?: boolean
-  columns?: Prisma.CycleCreatecolumnsInput | runtime.InputJsonValue[]
+  startDate?: Date | string | null
+  endDate?: Date | string | null
   createdAt?: Date | string
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   board: Prisma.BoardCreateNestedOneWithoutCyclesInput
 }
 
@@ -609,10 +613,11 @@ export type CycleUncheckedCreateWithoutTasksInput = {
   title: string
   position?: number
   status?: boolean
-  columns?: Prisma.CycleCreatecolumnsInput | runtime.InputJsonValue[]
+  startDate?: Date | string | null
+  endDate?: Date | string | null
   boardId: bigint | number
   createdAt?: Date | string
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type CycleCreateOrConnectWithoutTasksInput = {
@@ -636,9 +641,10 @@ export type CycleUpdateWithoutTasksInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  columns?: Prisma.CycleUpdatecolumnsInput | runtime.InputJsonValue[]
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   board?: Prisma.BoardUpdateOneRequiredWithoutCyclesNestedInput
 }
 
@@ -647,10 +653,11 @@ export type CycleUncheckedUpdateWithoutTasksInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  columns?: Prisma.CycleUpdatecolumnsInput | runtime.InputJsonValue[]
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type CycleCreateManyBoardInput = {
@@ -658,9 +665,10 @@ export type CycleCreateManyBoardInput = {
   title: string
   position?: number
   status?: boolean
-  columns?: Prisma.CycleCreatecolumnsInput | runtime.InputJsonValue[]
+  startDate?: Date | string | null
+  endDate?: Date | string | null
   createdAt?: Date | string
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
 }
 
 export type CycleUpdateWithoutBoardInput = {
@@ -668,9 +676,10 @@ export type CycleUpdateWithoutBoardInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  columns?: Prisma.CycleUpdatecolumnsInput | runtime.InputJsonValue[]
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tasks?: Prisma.TaskUpdateManyWithoutCycleNestedInput
 }
 
@@ -679,9 +688,10 @@ export type CycleUncheckedUpdateWithoutBoardInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  columns?: Prisma.CycleUpdatecolumnsInput | runtime.InputJsonValue[]
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutCycleNestedInput
 }
 
@@ -690,9 +700,10 @@ export type CycleUncheckedUpdateManyWithoutBoardInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  columns?: Prisma.CycleUpdatecolumnsInput | runtime.InputJsonValue[]
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -731,7 +742,8 @@ export type CycleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   title?: boolean
   position?: boolean
   status?: boolean
-  columns?: boolean
+  startDate?: boolean
+  endDate?: boolean
   boardId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -745,7 +757,8 @@ export type CycleSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   title?: boolean
   position?: boolean
   status?: boolean
-  columns?: boolean
+  startDate?: boolean
+  endDate?: boolean
   boardId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -757,7 +770,8 @@ export type CycleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   title?: boolean
   position?: boolean
   status?: boolean
-  columns?: boolean
+  startDate?: boolean
+  endDate?: boolean
   boardId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -769,13 +783,14 @@ export type CycleSelectScalar = {
   title?: boolean
   position?: boolean
   status?: boolean
-  columns?: boolean
+  startDate?: boolean
+  endDate?: boolean
   boardId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type CycleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "position" | "status" | "columns" | "boardId" | "createdAt" | "updatedAt", ExtArgs["result"]["cycle"]>
+export type CycleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "position" | "status" | "startDate" | "endDate" | "boardId" | "createdAt" | "updatedAt", ExtArgs["result"]["cycle"]>
 export type CycleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   board?: boolean | Prisma.BoardDefaultArgs<ExtArgs>
   tasks?: boolean | Prisma.Cycle$tasksArgs<ExtArgs>
@@ -799,10 +814,11 @@ export type $CyclePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     title: string
     position: number
     status: boolean
-    columns: runtime.JsonValue[]
+    startDate: Date | null
+    endDate: Date | null
     boardId: bigint
     createdAt: Date
-    updatedAt: Date | null
+    updatedAt: Date
   }, ExtArgs["result"]["cycle"]>
   composites: {}
 }
@@ -1232,7 +1248,8 @@ export interface CycleFieldRefs {
   readonly title: Prisma.FieldRef<"Cycle", 'String'>
   readonly position: Prisma.FieldRef<"Cycle", 'Int'>
   readonly status: Prisma.FieldRef<"Cycle", 'Boolean'>
-  readonly columns: Prisma.FieldRef<"Cycle", 'Json[]'>
+  readonly startDate: Prisma.FieldRef<"Cycle", 'DateTime'>
+  readonly endDate: Prisma.FieldRef<"Cycle", 'DateTime'>
   readonly boardId: Prisma.FieldRef<"Cycle", 'BigInt'>
   readonly createdAt: Prisma.FieldRef<"Cycle", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Cycle", 'DateTime'>

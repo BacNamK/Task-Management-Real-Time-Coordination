@@ -27,6 +27,76 @@ export const EnumStatus = {
 export type EnumStatus = (typeof EnumStatus)[keyof typeof EnumStatus]
 
 
+export const ProjectStatus = {
+  PLANNING: 'PLANNING',
+  ACTIVE: 'ACTIVE',
+  ON_HOLD: 'ON_HOLD',
+  COMPLETED: 'COMPLETED',
+  ARCHIVED: 'ARCHIVED'
+} as const
+
+export type ProjectStatus = (typeof ProjectStatus)[keyof typeof ProjectStatus]
+
+
+export const MethodologyType = {
+  AGILE: 'AGILE',
+  SCRUM: 'SCRUM',
+  KANBAN: 'KANBAN',
+  WATERFALL: 'WATERFALL',
+  LEAN: 'LEAN',
+  XP: 'XP',
+  SCRUMBAN: 'SCRUMBAN',
+  CUSTOM: 'CUSTOM'
+} as const
+
+export type MethodologyType = (typeof MethodologyType)[keyof typeof MethodologyType]
+
+
+export const WorkflowMode = {
+  CONTINUOUS_FLOW: 'CONTINUOUS_FLOW',
+  ITERATION: 'ITERATION',
+  PHASED: 'PHASED',
+  HYBRID: 'HYBRID'
+} as const
+
+export type WorkflowMode = (typeof WorkflowMode)[keyof typeof WorkflowMode]
+
+
+export const BoardMemberRole = {
+  OWNER: 'OWNER',
+  MODERATOR: 'MODERATOR',
+  MEMBER: 'MEMBER'
+} as const
+
+export type BoardMemberRole = (typeof BoardMemberRole)[keyof typeof BoardMemberRole]
+
+
+export const TaskMemberRole = {
+  MEMBER: 'MEMBER',
+  REVIEWER: 'REVIEWER',
+  FOLLOWER: 'FOLLOWER'
+} as const
+
+export type TaskMemberRole = (typeof TaskMemberRole)[keyof typeof TaskMemberRole]
+
+
+export const TaskContentType = {
+  TEXT: 'TEXT',
+  LINK: 'LINK',
+  DRAWING: 'DRAWING'
+} as const
+
+export type TaskContentType = (typeof TaskContentType)[keyof typeof TaskContentType]
+
+
+export const PermissionScope = {
+  systems: 'systems',
+  projects: 'projects'
+} as const
+
+export type PermissionScope = (typeof PermissionScope)[keyof typeof PermissionScope]
+
+
 export const NotificationType = {
   TASK_ASSIGNED: 'TASK_ASSIGNED',
   TASK_COMMENTED: 'TASK_COMMENTED',

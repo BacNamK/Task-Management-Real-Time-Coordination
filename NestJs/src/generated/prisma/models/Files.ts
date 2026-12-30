@@ -30,14 +30,12 @@ export type FilesAvgAggregateOutputType = {
   size: number | null
   sendById: number | null
   projectId: number | null
-  taskId: number | null
 }
 
 export type FilesSumAggregateOutputType = {
   size: number | null
   sendById: bigint | null
   projectId: bigint | null
-  taskId: bigint | null
 }
 
 export type FilesMinAggregateOutputType = {
@@ -50,8 +48,9 @@ export type FilesMinAggregateOutputType = {
   provider: string | null
   createdAt: Date | null
   sendById: bigint | null
+  from: string | null
+  fromId: string | null
   projectId: bigint | null
-  taskId: bigint | null
 }
 
 export type FilesMaxAggregateOutputType = {
@@ -64,8 +63,9 @@ export type FilesMaxAggregateOutputType = {
   provider: string | null
   createdAt: Date | null
   sendById: bigint | null
+  from: string | null
+  fromId: string | null
   projectId: bigint | null
-  taskId: bigint | null
 }
 
 export type FilesCountAggregateOutputType = {
@@ -78,8 +78,9 @@ export type FilesCountAggregateOutputType = {
   provider: number
   createdAt: number
   sendById: number
+  from: number
+  fromId: number
   projectId: number
-  taskId: number
   _all: number
 }
 
@@ -88,14 +89,12 @@ export type FilesAvgAggregateInputType = {
   size?: true
   sendById?: true
   projectId?: true
-  taskId?: true
 }
 
 export type FilesSumAggregateInputType = {
   size?: true
   sendById?: true
   projectId?: true
-  taskId?: true
 }
 
 export type FilesMinAggregateInputType = {
@@ -108,8 +107,9 @@ export type FilesMinAggregateInputType = {
   provider?: true
   createdAt?: true
   sendById?: true
+  from?: true
+  fromId?: true
   projectId?: true
-  taskId?: true
 }
 
 export type FilesMaxAggregateInputType = {
@@ -122,8 +122,9 @@ export type FilesMaxAggregateInputType = {
   provider?: true
   createdAt?: true
   sendById?: true
+  from?: true
+  fromId?: true
   projectId?: true
-  taskId?: true
 }
 
 export type FilesCountAggregateInputType = {
@@ -136,8 +137,9 @@ export type FilesCountAggregateInputType = {
   provider?: true
   createdAt?: true
   sendById?: true
+  from?: true
+  fromId?: true
   projectId?: true
-  taskId?: true
   _all?: true
 }
 
@@ -237,8 +239,9 @@ export type FilesGroupByOutputType = {
   provider: string | null
   createdAt: Date
   sendById: bigint
+  from: string
+  fromId: string
   projectId: bigint
-  taskId: bigint
   _count: FilesCountAggregateOutputType | null
   _avg: FilesAvgAggregateOutputType | null
   _sum: FilesSumAggregateOutputType | null
@@ -274,11 +277,11 @@ export type FilesWhereInput = {
   provider?: Prisma.StringNullableFilter<"Files"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Files"> | Date | string
   sendById?: Prisma.BigIntFilter<"Files"> | bigint | number
+  from?: Prisma.StringFilter<"Files"> | string
+  fromId?: Prisma.StringFilter<"Files"> | string
   projectId?: Prisma.BigIntFilter<"Files"> | bigint | number
-  taskId?: Prisma.BigIntFilter<"Files"> | bigint | number
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.projectWhereInput>
-  task?: Prisma.XOR<Prisma.TaskScalarRelationFilter, Prisma.TaskWhereInput>
 }
 
 export type FilesOrderByWithRelationInput = {
@@ -291,11 +294,11 @@ export type FilesOrderByWithRelationInput = {
   provider?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   sendById?: Prisma.SortOrder
+  from?: Prisma.SortOrder
+  fromId?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
-  taskId?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   project?: Prisma.projectOrderByWithRelationInput
-  task?: Prisma.TaskOrderByWithRelationInput
 }
 
 export type FilesWhereUniqueInput = Prisma.AtLeast<{
@@ -311,11 +314,11 @@ export type FilesWhereUniqueInput = Prisma.AtLeast<{
   provider?: Prisma.StringNullableFilter<"Files"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Files"> | Date | string
   sendById?: Prisma.BigIntFilter<"Files"> | bigint | number
+  from?: Prisma.StringFilter<"Files"> | string
+  fromId?: Prisma.StringFilter<"Files"> | string
   projectId?: Prisma.BigIntFilter<"Files"> | bigint | number
-  taskId?: Prisma.BigIntFilter<"Files"> | bigint | number
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.projectWhereInput>
-  task?: Prisma.XOR<Prisma.TaskScalarRelationFilter, Prisma.TaskWhereInput>
 }, "id" | "storageKey">
 
 export type FilesOrderByWithAggregationInput = {
@@ -328,8 +331,9 @@ export type FilesOrderByWithAggregationInput = {
   provider?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   sendById?: Prisma.SortOrder
+  from?: Prisma.SortOrder
+  fromId?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
-  taskId?: Prisma.SortOrder
   _count?: Prisma.FilesCountOrderByAggregateInput
   _avg?: Prisma.FilesAvgOrderByAggregateInput
   _max?: Prisma.FilesMaxOrderByAggregateInput
@@ -350,8 +354,9 @@ export type FilesScalarWhereWithAggregatesInput = {
   provider?: Prisma.StringNullableWithAggregatesFilter<"Files"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Files"> | Date | string
   sendById?: Prisma.BigIntWithAggregatesFilter<"Files"> | bigint | number
+  from?: Prisma.StringWithAggregatesFilter<"Files"> | string
+  fromId?: Prisma.StringWithAggregatesFilter<"Files"> | string
   projectId?: Prisma.BigIntWithAggregatesFilter<"Files"> | bigint | number
-  taskId?: Prisma.BigIntWithAggregatesFilter<"Files"> | bigint | number
 }
 
 export type FilesCreateInput = {
@@ -363,9 +368,10 @@ export type FilesCreateInput = {
   bucket: string
   provider?: string | null
   createdAt?: Date | string
+  from: string
+  fromId: string
   user: Prisma.UserCreateNestedOneWithoutFilesInput
   project: Prisma.projectCreateNestedOneWithoutFilesInput
-  task: Prisma.TaskCreateNestedOneWithoutFilesInput
 }
 
 export type FilesUncheckedCreateInput = {
@@ -378,8 +384,9 @@ export type FilesUncheckedCreateInput = {
   provider?: string | null
   createdAt?: Date | string
   sendById: bigint | number
+  from: string
+  fromId: string
   projectId: bigint | number
-  taskId: bigint | number
 }
 
 export type FilesUpdateInput = {
@@ -391,9 +398,10 @@ export type FilesUpdateInput = {
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  from?: Prisma.StringFieldUpdateOperationsInput | string
+  fromId?: Prisma.StringFieldUpdateOperationsInput | string
   user?: Prisma.UserUpdateOneRequiredWithoutFilesNestedInput
   project?: Prisma.projectUpdateOneRequiredWithoutFilesNestedInput
-  task?: Prisma.TaskUpdateOneRequiredWithoutFilesNestedInput
 }
 
 export type FilesUncheckedUpdateInput = {
@@ -406,8 +414,9 @@ export type FilesUncheckedUpdateInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sendById?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  from?: Prisma.StringFieldUpdateOperationsInput | string
+  fromId?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  taskId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
 }
 
 export type FilesCreateManyInput = {
@@ -420,8 +429,9 @@ export type FilesCreateManyInput = {
   provider?: string | null
   createdAt?: Date | string
   sendById: bigint | number
+  from: string
+  fromId: string
   projectId: bigint | number
-  taskId: bigint | number
 }
 
 export type FilesUpdateManyMutationInput = {
@@ -433,6 +443,8 @@ export type FilesUpdateManyMutationInput = {
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  from?: Prisma.StringFieldUpdateOperationsInput | string
+  fromId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type FilesUncheckedUpdateManyInput = {
@@ -445,8 +457,9 @@ export type FilesUncheckedUpdateManyInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sendById?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  from?: Prisma.StringFieldUpdateOperationsInput | string
+  fromId?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  taskId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
 }
 
 export type FilesListRelationFilter = {
@@ -469,15 +482,15 @@ export type FilesCountOrderByAggregateInput = {
   provider?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   sendById?: Prisma.SortOrder
+  from?: Prisma.SortOrder
+  fromId?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
-  taskId?: Prisma.SortOrder
 }
 
 export type FilesAvgOrderByAggregateInput = {
   size?: Prisma.SortOrder
   sendById?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
-  taskId?: Prisma.SortOrder
 }
 
 export type FilesMaxOrderByAggregateInput = {
@@ -490,8 +503,9 @@ export type FilesMaxOrderByAggregateInput = {
   provider?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   sendById?: Prisma.SortOrder
+  from?: Prisma.SortOrder
+  fromId?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
-  taskId?: Prisma.SortOrder
 }
 
 export type FilesMinOrderByAggregateInput = {
@@ -504,15 +518,15 @@ export type FilesMinOrderByAggregateInput = {
   provider?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   sendById?: Prisma.SortOrder
+  from?: Prisma.SortOrder
+  fromId?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
-  taskId?: Prisma.SortOrder
 }
 
 export type FilesSumOrderByAggregateInput = {
   size?: Prisma.SortOrder
   sendById?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
-  taskId?: Prisma.SortOrder
 }
 
 export type FilesCreateNestedManyWithoutUserInput = {
@@ -599,48 +613,6 @@ export type FilesUncheckedUpdateManyWithoutProjectNestedInput = {
   deleteMany?: Prisma.FilesScalarWhereInput | Prisma.FilesScalarWhereInput[]
 }
 
-export type FilesCreateNestedManyWithoutTaskInput = {
-  create?: Prisma.XOR<Prisma.FilesCreateWithoutTaskInput, Prisma.FilesUncheckedCreateWithoutTaskInput> | Prisma.FilesCreateWithoutTaskInput[] | Prisma.FilesUncheckedCreateWithoutTaskInput[]
-  connectOrCreate?: Prisma.FilesCreateOrConnectWithoutTaskInput | Prisma.FilesCreateOrConnectWithoutTaskInput[]
-  createMany?: Prisma.FilesCreateManyTaskInputEnvelope
-  connect?: Prisma.FilesWhereUniqueInput | Prisma.FilesWhereUniqueInput[]
-}
-
-export type FilesUncheckedCreateNestedManyWithoutTaskInput = {
-  create?: Prisma.XOR<Prisma.FilesCreateWithoutTaskInput, Prisma.FilesUncheckedCreateWithoutTaskInput> | Prisma.FilesCreateWithoutTaskInput[] | Prisma.FilesUncheckedCreateWithoutTaskInput[]
-  connectOrCreate?: Prisma.FilesCreateOrConnectWithoutTaskInput | Prisma.FilesCreateOrConnectWithoutTaskInput[]
-  createMany?: Prisma.FilesCreateManyTaskInputEnvelope
-  connect?: Prisma.FilesWhereUniqueInput | Prisma.FilesWhereUniqueInput[]
-}
-
-export type FilesUpdateManyWithoutTaskNestedInput = {
-  create?: Prisma.XOR<Prisma.FilesCreateWithoutTaskInput, Prisma.FilesUncheckedCreateWithoutTaskInput> | Prisma.FilesCreateWithoutTaskInput[] | Prisma.FilesUncheckedCreateWithoutTaskInput[]
-  connectOrCreate?: Prisma.FilesCreateOrConnectWithoutTaskInput | Prisma.FilesCreateOrConnectWithoutTaskInput[]
-  upsert?: Prisma.FilesUpsertWithWhereUniqueWithoutTaskInput | Prisma.FilesUpsertWithWhereUniqueWithoutTaskInput[]
-  createMany?: Prisma.FilesCreateManyTaskInputEnvelope
-  set?: Prisma.FilesWhereUniqueInput | Prisma.FilesWhereUniqueInput[]
-  disconnect?: Prisma.FilesWhereUniqueInput | Prisma.FilesWhereUniqueInput[]
-  delete?: Prisma.FilesWhereUniqueInput | Prisma.FilesWhereUniqueInput[]
-  connect?: Prisma.FilesWhereUniqueInput | Prisma.FilesWhereUniqueInput[]
-  update?: Prisma.FilesUpdateWithWhereUniqueWithoutTaskInput | Prisma.FilesUpdateWithWhereUniqueWithoutTaskInput[]
-  updateMany?: Prisma.FilesUpdateManyWithWhereWithoutTaskInput | Prisma.FilesUpdateManyWithWhereWithoutTaskInput[]
-  deleteMany?: Prisma.FilesScalarWhereInput | Prisma.FilesScalarWhereInput[]
-}
-
-export type FilesUncheckedUpdateManyWithoutTaskNestedInput = {
-  create?: Prisma.XOR<Prisma.FilesCreateWithoutTaskInput, Prisma.FilesUncheckedCreateWithoutTaskInput> | Prisma.FilesCreateWithoutTaskInput[] | Prisma.FilesUncheckedCreateWithoutTaskInput[]
-  connectOrCreate?: Prisma.FilesCreateOrConnectWithoutTaskInput | Prisma.FilesCreateOrConnectWithoutTaskInput[]
-  upsert?: Prisma.FilesUpsertWithWhereUniqueWithoutTaskInput | Prisma.FilesUpsertWithWhereUniqueWithoutTaskInput[]
-  createMany?: Prisma.FilesCreateManyTaskInputEnvelope
-  set?: Prisma.FilesWhereUniqueInput | Prisma.FilesWhereUniqueInput[]
-  disconnect?: Prisma.FilesWhereUniqueInput | Prisma.FilesWhereUniqueInput[]
-  delete?: Prisma.FilesWhereUniqueInput | Prisma.FilesWhereUniqueInput[]
-  connect?: Prisma.FilesWhereUniqueInput | Prisma.FilesWhereUniqueInput[]
-  update?: Prisma.FilesUpdateWithWhereUniqueWithoutTaskInput | Prisma.FilesUpdateWithWhereUniqueWithoutTaskInput[]
-  updateMany?: Prisma.FilesUpdateManyWithWhereWithoutTaskInput | Prisma.FilesUpdateManyWithWhereWithoutTaskInput[]
-  deleteMany?: Prisma.FilesScalarWhereInput | Prisma.FilesScalarWhereInput[]
-}
-
 export type FloatFieldUpdateOperationsInput = {
   set?: number
   increment?: number
@@ -658,8 +630,9 @@ export type FilesCreateWithoutUserInput = {
   bucket: string
   provider?: string | null
   createdAt?: Date | string
+  from: string
+  fromId: string
   project: Prisma.projectCreateNestedOneWithoutFilesInput
-  task: Prisma.TaskCreateNestedOneWithoutFilesInput
 }
 
 export type FilesUncheckedCreateWithoutUserInput = {
@@ -671,8 +644,9 @@ export type FilesUncheckedCreateWithoutUserInput = {
   bucket: string
   provider?: string | null
   createdAt?: Date | string
+  from: string
+  fromId: string
   projectId: bigint | number
-  taskId: bigint | number
 }
 
 export type FilesCreateOrConnectWithoutUserInput = {
@@ -714,8 +688,9 @@ export type FilesScalarWhereInput = {
   provider?: Prisma.StringNullableFilter<"Files"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Files"> | Date | string
   sendById?: Prisma.BigIntFilter<"Files"> | bigint | number
+  from?: Prisma.StringFilter<"Files"> | string
+  fromId?: Prisma.StringFilter<"Files"> | string
   projectId?: Prisma.BigIntFilter<"Files"> | bigint | number
-  taskId?: Prisma.BigIntFilter<"Files"> | bigint | number
 }
 
 export type FilesCreateWithoutProjectInput = {
@@ -727,8 +702,9 @@ export type FilesCreateWithoutProjectInput = {
   bucket: string
   provider?: string | null
   createdAt?: Date | string
+  from: string
+  fromId: string
   user: Prisma.UserCreateNestedOneWithoutFilesInput
-  task: Prisma.TaskCreateNestedOneWithoutFilesInput
 }
 
 export type FilesUncheckedCreateWithoutProjectInput = {
@@ -741,7 +717,8 @@ export type FilesUncheckedCreateWithoutProjectInput = {
   provider?: string | null
   createdAt?: Date | string
   sendById: bigint | number
-  taskId: bigint | number
+  from: string
+  fromId: string
 }
 
 export type FilesCreateOrConnectWithoutProjectInput = {
@@ -770,58 +747,6 @@ export type FilesUpdateManyWithWhereWithoutProjectInput = {
   data: Prisma.XOR<Prisma.FilesUpdateManyMutationInput, Prisma.FilesUncheckedUpdateManyWithoutProjectInput>
 }
 
-export type FilesCreateWithoutTaskInput = {
-  id?: string
-  title: string
-  mimeType: string
-  size: number
-  storageKey: string
-  bucket: string
-  provider?: string | null
-  createdAt?: Date | string
-  user: Prisma.UserCreateNestedOneWithoutFilesInput
-  project: Prisma.projectCreateNestedOneWithoutFilesInput
-}
-
-export type FilesUncheckedCreateWithoutTaskInput = {
-  id?: string
-  title: string
-  mimeType: string
-  size: number
-  storageKey: string
-  bucket: string
-  provider?: string | null
-  createdAt?: Date | string
-  sendById: bigint | number
-  projectId: bigint | number
-}
-
-export type FilesCreateOrConnectWithoutTaskInput = {
-  where: Prisma.FilesWhereUniqueInput
-  create: Prisma.XOR<Prisma.FilesCreateWithoutTaskInput, Prisma.FilesUncheckedCreateWithoutTaskInput>
-}
-
-export type FilesCreateManyTaskInputEnvelope = {
-  data: Prisma.FilesCreateManyTaskInput | Prisma.FilesCreateManyTaskInput[]
-  skipDuplicates?: boolean
-}
-
-export type FilesUpsertWithWhereUniqueWithoutTaskInput = {
-  where: Prisma.FilesWhereUniqueInput
-  update: Prisma.XOR<Prisma.FilesUpdateWithoutTaskInput, Prisma.FilesUncheckedUpdateWithoutTaskInput>
-  create: Prisma.XOR<Prisma.FilesCreateWithoutTaskInput, Prisma.FilesUncheckedCreateWithoutTaskInput>
-}
-
-export type FilesUpdateWithWhereUniqueWithoutTaskInput = {
-  where: Prisma.FilesWhereUniqueInput
-  data: Prisma.XOR<Prisma.FilesUpdateWithoutTaskInput, Prisma.FilesUncheckedUpdateWithoutTaskInput>
-}
-
-export type FilesUpdateManyWithWhereWithoutTaskInput = {
-  where: Prisma.FilesScalarWhereInput
-  data: Prisma.XOR<Prisma.FilesUpdateManyMutationInput, Prisma.FilesUncheckedUpdateManyWithoutTaskInput>
-}
-
 export type FilesCreateManyUserInput = {
   id?: string
   title: string
@@ -831,8 +756,9 @@ export type FilesCreateManyUserInput = {
   bucket: string
   provider?: string | null
   createdAt?: Date | string
+  from: string
+  fromId: string
   projectId: bigint | number
-  taskId: bigint | number
 }
 
 export type FilesUpdateWithoutUserInput = {
@@ -844,8 +770,9 @@ export type FilesUpdateWithoutUserInput = {
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  from?: Prisma.StringFieldUpdateOperationsInput | string
+  fromId?: Prisma.StringFieldUpdateOperationsInput | string
   project?: Prisma.projectUpdateOneRequiredWithoutFilesNestedInput
-  task?: Prisma.TaskUpdateOneRequiredWithoutFilesNestedInput
 }
 
 export type FilesUncheckedUpdateWithoutUserInput = {
@@ -857,8 +784,9 @@ export type FilesUncheckedUpdateWithoutUserInput = {
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  from?: Prisma.StringFieldUpdateOperationsInput | string
+  fromId?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  taskId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
 }
 
 export type FilesUncheckedUpdateManyWithoutUserInput = {
@@ -870,8 +798,9 @@ export type FilesUncheckedUpdateManyWithoutUserInput = {
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  from?: Prisma.StringFieldUpdateOperationsInput | string
+  fromId?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  taskId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
 }
 
 export type FilesCreateManyProjectInput = {
@@ -884,7 +813,8 @@ export type FilesCreateManyProjectInput = {
   provider?: string | null
   createdAt?: Date | string
   sendById: bigint | number
-  taskId: bigint | number
+  from: string
+  fromId: string
 }
 
 export type FilesUpdateWithoutProjectInput = {
@@ -896,8 +826,9 @@ export type FilesUpdateWithoutProjectInput = {
   bucket?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  from?: Prisma.StringFieldUpdateOperationsInput | string
+  fromId?: Prisma.StringFieldUpdateOperationsInput | string
   user?: Prisma.UserUpdateOneRequiredWithoutFilesNestedInput
-  task?: Prisma.TaskUpdateOneRequiredWithoutFilesNestedInput
 }
 
 export type FilesUncheckedUpdateWithoutProjectInput = {
@@ -910,7 +841,8 @@ export type FilesUncheckedUpdateWithoutProjectInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sendById?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  taskId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  from?: Prisma.StringFieldUpdateOperationsInput | string
+  fromId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type FilesUncheckedUpdateManyWithoutProjectInput = {
@@ -923,59 +855,8 @@ export type FilesUncheckedUpdateManyWithoutProjectInput = {
   provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sendById?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  taskId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-}
-
-export type FilesCreateManyTaskInput = {
-  id?: string
-  title: string
-  mimeType: string
-  size: number
-  storageKey: string
-  bucket: string
-  provider?: string | null
-  createdAt?: Date | string
-  sendById: bigint | number
-  projectId: bigint | number
-}
-
-export type FilesUpdateWithoutTaskInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
-  size?: Prisma.FloatFieldUpdateOperationsInput | number
-  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
-  bucket?: Prisma.StringFieldUpdateOperationsInput | string
-  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneRequiredWithoutFilesNestedInput
-  project?: Prisma.projectUpdateOneRequiredWithoutFilesNestedInput
-}
-
-export type FilesUncheckedUpdateWithoutTaskInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
-  size?: Prisma.FloatFieldUpdateOperationsInput | number
-  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
-  bucket?: Prisma.StringFieldUpdateOperationsInput | string
-  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  sendById?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  projectId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-}
-
-export type FilesUncheckedUpdateManyWithoutTaskInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
-  size?: Prisma.FloatFieldUpdateOperationsInput | number
-  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
-  bucket?: Prisma.StringFieldUpdateOperationsInput | string
-  provider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  sendById?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  projectId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  from?: Prisma.StringFieldUpdateOperationsInput | string
+  fromId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 
@@ -990,11 +871,11 @@ export type FilesSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   provider?: boolean
   createdAt?: boolean
   sendById?: boolean
+  from?: boolean
+  fromId?: boolean
   projectId?: boolean
-  taskId?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   project?: boolean | Prisma.projectDefaultArgs<ExtArgs>
-  task?: boolean | Prisma.TaskDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["files"]>
 
 export type FilesSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1007,11 +888,11 @@ export type FilesSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   provider?: boolean
   createdAt?: boolean
   sendById?: boolean
+  from?: boolean
+  fromId?: boolean
   projectId?: boolean
-  taskId?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   project?: boolean | Prisma.projectDefaultArgs<ExtArgs>
-  task?: boolean | Prisma.TaskDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["files"]>
 
 export type FilesSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1024,11 +905,11 @@ export type FilesSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   provider?: boolean
   createdAt?: boolean
   sendById?: boolean
+  from?: boolean
+  fromId?: boolean
   projectId?: boolean
-  taskId?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   project?: boolean | Prisma.projectDefaultArgs<ExtArgs>
-  task?: boolean | Prisma.TaskDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["files"]>
 
 export type FilesSelectScalar = {
@@ -1041,25 +922,23 @@ export type FilesSelectScalar = {
   provider?: boolean
   createdAt?: boolean
   sendById?: boolean
+  from?: boolean
+  fromId?: boolean
   projectId?: boolean
-  taskId?: boolean
 }
 
-export type FilesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "mimeType" | "size" | "storageKey" | "bucket" | "provider" | "createdAt" | "sendById" | "projectId" | "taskId", ExtArgs["result"]["files"]>
+export type FilesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "mimeType" | "size" | "storageKey" | "bucket" | "provider" | "createdAt" | "sendById" | "from" | "fromId" | "projectId", ExtArgs["result"]["files"]>
 export type FilesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   project?: boolean | Prisma.projectDefaultArgs<ExtArgs>
-  task?: boolean | Prisma.TaskDefaultArgs<ExtArgs>
 }
 export type FilesIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   project?: boolean | Prisma.projectDefaultArgs<ExtArgs>
-  task?: boolean | Prisma.TaskDefaultArgs<ExtArgs>
 }
 export type FilesIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   project?: boolean | Prisma.projectDefaultArgs<ExtArgs>
-  task?: boolean | Prisma.TaskDefaultArgs<ExtArgs>
 }
 
 export type $FilesPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1067,7 +946,6 @@ export type $FilesPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
     project: Prisma.$projectPayload<ExtArgs>
-    task: Prisma.$TaskPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1079,8 +957,9 @@ export type $FilesPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     provider: string | null
     createdAt: Date
     sendById: bigint
+    from: string
+    fromId: string
     projectId: bigint
-    taskId: bigint
   }, ExtArgs["result"]["files"]>
   composites: {}
 }
@@ -1477,7 +1356,6 @@ export interface Prisma__FilesClient<T, Null = never, ExtArgs extends runtime.Ty
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   project<T extends Prisma.projectDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.projectDefaultArgs<ExtArgs>>): Prisma.Prisma__projectClient<runtime.Types.Result.GetResult<Prisma.$projectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  task<T extends Prisma.TaskDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TaskDefaultArgs<ExtArgs>>): Prisma.Prisma__TaskClient<runtime.Types.Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1516,8 +1394,9 @@ export interface FilesFieldRefs {
   readonly provider: Prisma.FieldRef<"Files", 'String'>
   readonly createdAt: Prisma.FieldRef<"Files", 'DateTime'>
   readonly sendById: Prisma.FieldRef<"Files", 'BigInt'>
+  readonly from: Prisma.FieldRef<"Files", 'String'>
+  readonly fromId: Prisma.FieldRef<"Files", 'String'>
   readonly projectId: Prisma.FieldRef<"Files", 'BigInt'>
-  readonly taskId: Prisma.FieldRef<"Files", 'BigInt'>
 }
     
 

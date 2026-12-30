@@ -28,10 +28,12 @@ export type AggregateProject = {
 
 export type ProjectAvgAggregateOutputType = {
   id: number | null
+  ownerId: number | null
 }
 
 export type ProjectSumAggregateOutputType = {
   id: bigint | null
+  ownerId: bigint | null
 }
 
 export type ProjectMinAggregateOutputType = {
@@ -40,7 +42,17 @@ export type ProjectMinAggregateOutputType = {
   name: string | null
   description: string | null
   isDelete: boolean | null
+  isSpecial: boolean | null
   createdAt: Date | null
+  status: $Enums.ProjectStatus | null
+  startDate: Date | null
+  targetDate: Date | null
+  ownerId: bigint | null
+  goal: string | null
+  scope: string | null
+  successCriteria: string | null
+  updatedAt: Date | null
+  globalMethodology: boolean | null
 }
 
 export type ProjectMaxAggregateOutputType = {
@@ -49,7 +61,17 @@ export type ProjectMaxAggregateOutputType = {
   name: string | null
   description: string | null
   isDelete: boolean | null
+  isSpecial: boolean | null
   createdAt: Date | null
+  status: $Enums.ProjectStatus | null
+  startDate: Date | null
+  targetDate: Date | null
+  ownerId: bigint | null
+  goal: string | null
+  scope: string | null
+  successCriteria: string | null
+  updatedAt: Date | null
+  globalMethodology: boolean | null
 }
 
 export type ProjectCountAggregateOutputType = {
@@ -58,17 +80,29 @@ export type ProjectCountAggregateOutputType = {
   name: number
   description: number
   isDelete: number
+  isSpecial: number
   createdAt: number
+  status: number
+  startDate: number
+  targetDate: number
+  ownerId: number
+  goal: number
+  scope: number
+  successCriteria: number
+  updatedAt: number
+  globalMethodology: number
   _all: number
 }
 
 
 export type ProjectAvgAggregateInputType = {
   id?: true
+  ownerId?: true
 }
 
 export type ProjectSumAggregateInputType = {
   id?: true
+  ownerId?: true
 }
 
 export type ProjectMinAggregateInputType = {
@@ -77,7 +111,17 @@ export type ProjectMinAggregateInputType = {
   name?: true
   description?: true
   isDelete?: true
+  isSpecial?: true
   createdAt?: true
+  status?: true
+  startDate?: true
+  targetDate?: true
+  ownerId?: true
+  goal?: true
+  scope?: true
+  successCriteria?: true
+  updatedAt?: true
+  globalMethodology?: true
 }
 
 export type ProjectMaxAggregateInputType = {
@@ -86,7 +130,17 @@ export type ProjectMaxAggregateInputType = {
   name?: true
   description?: true
   isDelete?: true
+  isSpecial?: true
   createdAt?: true
+  status?: true
+  startDate?: true
+  targetDate?: true
+  ownerId?: true
+  goal?: true
+  scope?: true
+  successCriteria?: true
+  updatedAt?: true
+  globalMethodology?: true
 }
 
 export type ProjectCountAggregateInputType = {
@@ -95,7 +149,17 @@ export type ProjectCountAggregateInputType = {
   name?: true
   description?: true
   isDelete?: true
+  isSpecial?: true
   createdAt?: true
+  status?: true
+  startDate?: true
+  targetDate?: true
+  ownerId?: true
+  goal?: true
+  scope?: true
+  successCriteria?: true
+  updatedAt?: true
+  globalMethodology?: true
   _all?: true
 }
 
@@ -191,7 +255,17 @@ export type ProjectGroupByOutputType = {
   name: string
   description: string | null
   isDelete: boolean
+  isSpecial: boolean
   createdAt: Date
+  status: $Enums.ProjectStatus
+  startDate: Date | null
+  targetDate: Date | null
+  ownerId: bigint | null
+  goal: string | null
+  scope: string | null
+  successCriteria: string | null
+  updatedAt: Date
+  globalMethodology: boolean
   _count: ProjectCountAggregateOutputType | null
   _avg: ProjectAvgAggregateOutputType | null
   _sum: ProjectSumAggregateOutputType | null
@@ -223,12 +297,23 @@ export type projectWhereInput = {
   name?: Prisma.StringFilter<"project"> | string
   description?: Prisma.StringNullableFilter<"project"> | string | null
   isDelete?: Prisma.BoolFilter<"project"> | boolean
+  isSpecial?: Prisma.BoolFilter<"project"> | boolean
   createdAt?: Prisma.DateTimeFilter<"project"> | Date | string
+  status?: Prisma.EnumProjectStatusFilter<"project"> | $Enums.ProjectStatus
+  startDate?: Prisma.DateTimeNullableFilter<"project"> | Date | string | null
+  targetDate?: Prisma.DateTimeNullableFilter<"project"> | Date | string | null
+  ownerId?: Prisma.BigIntNullableFilter<"project"> | bigint | number | null
+  goal?: Prisma.StringNullableFilter<"project"> | string | null
+  scope?: Prisma.StringNullableFilter<"project"> | string | null
+  successCriteria?: Prisma.StringNullableFilter<"project"> | string | null
+  updatedAt?: Prisma.DateTimeFilter<"project"> | Date | string
+  globalMethodology?: Prisma.BoolFilter<"project"> | boolean
+  owner?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  methodology?: Prisma.MethodologyListRelationFilter
   members?: Prisma.ProjectMemberListRelationFilter
   boards?: Prisma.BoardListRelationFilter
   chatRooms?: Prisma.ChatRoomListRelationFilter
   files?: Prisma.FilesListRelationFilter
-  imageAndVideos?: Prisma.ImageAndVideoListRelationFilter
 }
 
 export type projectOrderByWithRelationInput = {
@@ -237,12 +322,23 @@ export type projectOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   isDelete?: Prisma.SortOrder
+  isSpecial?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  startDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  targetDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  ownerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  goal?: Prisma.SortOrderInput | Prisma.SortOrder
+  scope?: Prisma.SortOrderInput | Prisma.SortOrder
+  successCriteria?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  globalMethodology?: Prisma.SortOrder
+  owner?: Prisma.UserOrderByWithRelationInput
+  methodology?: Prisma.MethodologyOrderByRelationAggregateInput
   members?: Prisma.projectMemberOrderByRelationAggregateInput
   boards?: Prisma.BoardOrderByRelationAggregateInput
   chatRooms?: Prisma.ChatRoomOrderByRelationAggregateInput
   files?: Prisma.FilesOrderByRelationAggregateInput
-  imageAndVideos?: Prisma.ImageAndVideoOrderByRelationAggregateInput
 }
 
 export type projectWhereUniqueInput = Prisma.AtLeast<{
@@ -254,12 +350,23 @@ export type projectWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"project"> | string
   description?: Prisma.StringNullableFilter<"project"> | string | null
   isDelete?: Prisma.BoolFilter<"project"> | boolean
+  isSpecial?: Prisma.BoolFilter<"project"> | boolean
   createdAt?: Prisma.DateTimeFilter<"project"> | Date | string
+  status?: Prisma.EnumProjectStatusFilter<"project"> | $Enums.ProjectStatus
+  startDate?: Prisma.DateTimeNullableFilter<"project"> | Date | string | null
+  targetDate?: Prisma.DateTimeNullableFilter<"project"> | Date | string | null
+  ownerId?: Prisma.BigIntNullableFilter<"project"> | bigint | number | null
+  goal?: Prisma.StringNullableFilter<"project"> | string | null
+  scope?: Prisma.StringNullableFilter<"project"> | string | null
+  successCriteria?: Prisma.StringNullableFilter<"project"> | string | null
+  updatedAt?: Prisma.DateTimeFilter<"project"> | Date | string
+  globalMethodology?: Prisma.BoolFilter<"project"> | boolean
+  owner?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  methodology?: Prisma.MethodologyListRelationFilter
   members?: Prisma.ProjectMemberListRelationFilter
   boards?: Prisma.BoardListRelationFilter
   chatRooms?: Prisma.ChatRoomListRelationFilter
   files?: Prisma.FilesListRelationFilter
-  imageAndVideos?: Prisma.ImageAndVideoListRelationFilter
 }, "id" | "uuid">
 
 export type projectOrderByWithAggregationInput = {
@@ -268,7 +375,17 @@ export type projectOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   isDelete?: Prisma.SortOrder
+  isSpecial?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  startDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  targetDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  ownerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  goal?: Prisma.SortOrderInput | Prisma.SortOrder
+  scope?: Prisma.SortOrderInput | Prisma.SortOrder
+  successCriteria?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  globalMethodology?: Prisma.SortOrder
   _count?: Prisma.projectCountOrderByAggregateInput
   _avg?: Prisma.projectAvgOrderByAggregateInput
   _max?: Prisma.projectMaxOrderByAggregateInput
@@ -285,7 +402,17 @@ export type projectScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"project"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"project"> | string | null
   isDelete?: Prisma.BoolWithAggregatesFilter<"project"> | boolean
+  isSpecial?: Prisma.BoolWithAggregatesFilter<"project"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"project"> | Date | string
+  status?: Prisma.EnumProjectStatusWithAggregatesFilter<"project"> | $Enums.ProjectStatus
+  startDate?: Prisma.DateTimeNullableWithAggregatesFilter<"project"> | Date | string | null
+  targetDate?: Prisma.DateTimeNullableWithAggregatesFilter<"project"> | Date | string | null
+  ownerId?: Prisma.BigIntNullableWithAggregatesFilter<"project"> | bigint | number | null
+  goal?: Prisma.StringNullableWithAggregatesFilter<"project"> | string | null
+  scope?: Prisma.StringNullableWithAggregatesFilter<"project"> | string | null
+  successCriteria?: Prisma.StringNullableWithAggregatesFilter<"project"> | string | null
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"project"> | Date | string
+  globalMethodology?: Prisma.BoolWithAggregatesFilter<"project"> | boolean
 }
 
 export type projectCreateInput = {
@@ -294,12 +421,22 @@ export type projectCreateInput = {
   name: string
   description?: string | null
   isDelete?: boolean
+  isSpecial?: boolean
   createdAt?: Date | string
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  targetDate?: Date | string | null
+  goal?: string | null
+  scope?: string | null
+  successCriteria?: string | null
+  updatedAt?: Date | string
+  globalMethodology?: boolean
+  owner?: Prisma.UserCreateNestedOneWithoutOwnedProjectsInput
+  methodology?: Prisma.MethodologyCreateNestedManyWithoutProjectInput
   members?: Prisma.projectMemberCreateNestedManyWithoutProjectInput
   boards?: Prisma.BoardCreateNestedManyWithoutProjectInput
   chatRooms?: Prisma.ChatRoomCreateNestedManyWithoutProjectInput
   files?: Prisma.FilesCreateNestedManyWithoutProjectInput
-  imageAndVideos?: Prisma.ImageAndVideoCreateNestedManyWithoutProjectInput
 }
 
 export type projectUncheckedCreateInput = {
@@ -308,12 +445,22 @@ export type projectUncheckedCreateInput = {
   name: string
   description?: string | null
   isDelete?: boolean
+  isSpecial?: boolean
   createdAt?: Date | string
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  targetDate?: Date | string | null
+  ownerId?: bigint | number | null
+  goal?: string | null
+  scope?: string | null
+  successCriteria?: string | null
+  updatedAt?: Date | string
+  globalMethodology?: boolean
+  methodology?: Prisma.MethodologyUncheckedCreateNestedManyWithoutProjectInput
   members?: Prisma.projectMemberUncheckedCreateNestedManyWithoutProjectInput
   boards?: Prisma.BoardUncheckedCreateNestedManyWithoutProjectInput
   chatRooms?: Prisma.ChatRoomUncheckedCreateNestedManyWithoutProjectInput
   files?: Prisma.FilesUncheckedCreateNestedManyWithoutProjectInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type projectUpdateInput = {
@@ -322,12 +469,22 @@ export type projectUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSpecial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  targetDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  goal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  successCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  globalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  owner?: Prisma.UserUpdateOneWithoutOwnedProjectsNestedInput
+  methodology?: Prisma.MethodologyUpdateManyWithoutProjectNestedInput
   members?: Prisma.projectMemberUpdateManyWithoutProjectNestedInput
   boards?: Prisma.BoardUpdateManyWithoutProjectNestedInput
   chatRooms?: Prisma.ChatRoomUpdateManyWithoutProjectNestedInput
   files?: Prisma.FilesUpdateManyWithoutProjectNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUpdateManyWithoutProjectNestedInput
 }
 
 export type projectUncheckedUpdateInput = {
@@ -336,12 +493,22 @@ export type projectUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSpecial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  targetDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ownerId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  goal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  successCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  globalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  methodology?: Prisma.MethodologyUncheckedUpdateManyWithoutProjectNestedInput
   members?: Prisma.projectMemberUncheckedUpdateManyWithoutProjectNestedInput
   boards?: Prisma.BoardUncheckedUpdateManyWithoutProjectNestedInput
   chatRooms?: Prisma.ChatRoomUncheckedUpdateManyWithoutProjectNestedInput
   files?: Prisma.FilesUncheckedUpdateManyWithoutProjectNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type projectCreateManyInput = {
@@ -350,7 +517,17 @@ export type projectCreateManyInput = {
   name: string
   description?: string | null
   isDelete?: boolean
+  isSpecial?: boolean
   createdAt?: Date | string
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  targetDate?: Date | string | null
+  ownerId?: bigint | number | null
+  goal?: string | null
+  scope?: string | null
+  successCriteria?: string | null
+  updatedAt?: Date | string
+  globalMethodology?: boolean
 }
 
 export type projectUpdateManyMutationInput = {
@@ -359,7 +536,16 @@ export type projectUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSpecial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  targetDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  goal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  successCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  globalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type projectUncheckedUpdateManyInput = {
@@ -368,7 +554,27 @@ export type projectUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSpecial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  targetDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ownerId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  goal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  successCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  globalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+}
+
+export type ProjectListRelationFilter = {
+  every?: Prisma.projectWhereInput
+  some?: Prisma.projectWhereInput
+  none?: Prisma.projectWhereInput
+}
+
+export type projectOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type projectCountOrderByAggregateInput = {
@@ -377,11 +583,22 @@ export type projectCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isDelete?: Prisma.SortOrder
+  isSpecial?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  startDate?: Prisma.SortOrder
+  targetDate?: Prisma.SortOrder
+  ownerId?: Prisma.SortOrder
+  goal?: Prisma.SortOrder
+  scope?: Prisma.SortOrder
+  successCriteria?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  globalMethodology?: Prisma.SortOrder
 }
 
 export type projectAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  ownerId?: Prisma.SortOrder
 }
 
 export type projectMaxOrderByAggregateInput = {
@@ -390,7 +607,17 @@ export type projectMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isDelete?: Prisma.SortOrder
+  isSpecial?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  startDate?: Prisma.SortOrder
+  targetDate?: Prisma.SortOrder
+  ownerId?: Prisma.SortOrder
+  goal?: Prisma.SortOrder
+  scope?: Prisma.SortOrder
+  successCriteria?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  globalMethodology?: Prisma.SortOrder
 }
 
 export type projectMinOrderByAggregateInput = {
@@ -399,16 +626,99 @@ export type projectMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
   isDelete?: Prisma.SortOrder
+  isSpecial?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  startDate?: Prisma.SortOrder
+  targetDate?: Prisma.SortOrder
+  ownerId?: Prisma.SortOrder
+  goal?: Prisma.SortOrder
+  scope?: Prisma.SortOrder
+  successCriteria?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  globalMethodology?: Prisma.SortOrder
 }
 
 export type projectSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  ownerId?: Prisma.SortOrder
 }
 
 export type ProjectScalarRelationFilter = {
   is?: Prisma.projectWhereInput
   isNot?: Prisma.projectWhereInput
+}
+
+export type projectCreateNestedManyWithoutOwnerInput = {
+  create?: Prisma.XOR<Prisma.projectCreateWithoutOwnerInput, Prisma.projectUncheckedCreateWithoutOwnerInput> | Prisma.projectCreateWithoutOwnerInput[] | Prisma.projectUncheckedCreateWithoutOwnerInput[]
+  connectOrCreate?: Prisma.projectCreateOrConnectWithoutOwnerInput | Prisma.projectCreateOrConnectWithoutOwnerInput[]
+  createMany?: Prisma.projectCreateManyOwnerInputEnvelope
+  connect?: Prisma.projectWhereUniqueInput | Prisma.projectWhereUniqueInput[]
+}
+
+export type projectUncheckedCreateNestedManyWithoutOwnerInput = {
+  create?: Prisma.XOR<Prisma.projectCreateWithoutOwnerInput, Prisma.projectUncheckedCreateWithoutOwnerInput> | Prisma.projectCreateWithoutOwnerInput[] | Prisma.projectUncheckedCreateWithoutOwnerInput[]
+  connectOrCreate?: Prisma.projectCreateOrConnectWithoutOwnerInput | Prisma.projectCreateOrConnectWithoutOwnerInput[]
+  createMany?: Prisma.projectCreateManyOwnerInputEnvelope
+  connect?: Prisma.projectWhereUniqueInput | Prisma.projectWhereUniqueInput[]
+}
+
+export type projectUpdateManyWithoutOwnerNestedInput = {
+  create?: Prisma.XOR<Prisma.projectCreateWithoutOwnerInput, Prisma.projectUncheckedCreateWithoutOwnerInput> | Prisma.projectCreateWithoutOwnerInput[] | Prisma.projectUncheckedCreateWithoutOwnerInput[]
+  connectOrCreate?: Prisma.projectCreateOrConnectWithoutOwnerInput | Prisma.projectCreateOrConnectWithoutOwnerInput[]
+  upsert?: Prisma.projectUpsertWithWhereUniqueWithoutOwnerInput | Prisma.projectUpsertWithWhereUniqueWithoutOwnerInput[]
+  createMany?: Prisma.projectCreateManyOwnerInputEnvelope
+  set?: Prisma.projectWhereUniqueInput | Prisma.projectWhereUniqueInput[]
+  disconnect?: Prisma.projectWhereUniqueInput | Prisma.projectWhereUniqueInput[]
+  delete?: Prisma.projectWhereUniqueInput | Prisma.projectWhereUniqueInput[]
+  connect?: Prisma.projectWhereUniqueInput | Prisma.projectWhereUniqueInput[]
+  update?: Prisma.projectUpdateWithWhereUniqueWithoutOwnerInput | Prisma.projectUpdateWithWhereUniqueWithoutOwnerInput[]
+  updateMany?: Prisma.projectUpdateManyWithWhereWithoutOwnerInput | Prisma.projectUpdateManyWithWhereWithoutOwnerInput[]
+  deleteMany?: Prisma.projectScalarWhereInput | Prisma.projectScalarWhereInput[]
+}
+
+export type projectUncheckedUpdateManyWithoutOwnerNestedInput = {
+  create?: Prisma.XOR<Prisma.projectCreateWithoutOwnerInput, Prisma.projectUncheckedCreateWithoutOwnerInput> | Prisma.projectCreateWithoutOwnerInput[] | Prisma.projectUncheckedCreateWithoutOwnerInput[]
+  connectOrCreate?: Prisma.projectCreateOrConnectWithoutOwnerInput | Prisma.projectCreateOrConnectWithoutOwnerInput[]
+  upsert?: Prisma.projectUpsertWithWhereUniqueWithoutOwnerInput | Prisma.projectUpsertWithWhereUniqueWithoutOwnerInput[]
+  createMany?: Prisma.projectCreateManyOwnerInputEnvelope
+  set?: Prisma.projectWhereUniqueInput | Prisma.projectWhereUniqueInput[]
+  disconnect?: Prisma.projectWhereUniqueInput | Prisma.projectWhereUniqueInput[]
+  delete?: Prisma.projectWhereUniqueInput | Prisma.projectWhereUniqueInput[]
+  connect?: Prisma.projectWhereUniqueInput | Prisma.projectWhereUniqueInput[]
+  update?: Prisma.projectUpdateWithWhereUniqueWithoutOwnerInput | Prisma.projectUpdateWithWhereUniqueWithoutOwnerInput[]
+  updateMany?: Prisma.projectUpdateManyWithWhereWithoutOwnerInput | Prisma.projectUpdateManyWithWhereWithoutOwnerInput[]
+  deleteMany?: Prisma.projectScalarWhereInput | Prisma.projectScalarWhereInput[]
+}
+
+export type EnumProjectStatusFieldUpdateOperationsInput = {
+  set?: $Enums.ProjectStatus
+}
+
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
+export type NullableBigIntFieldUpdateOperationsInput = {
+  set?: bigint | number | null
+  increment?: bigint | number
+  decrement?: bigint | number
+  multiply?: bigint | number
+  divide?: bigint | number
+}
+
+export type projectCreateNestedOneWithoutMethodologyInput = {
+  create?: Prisma.XOR<Prisma.projectCreateWithoutMethodologyInput, Prisma.projectUncheckedCreateWithoutMethodologyInput>
+  connectOrCreate?: Prisma.projectCreateOrConnectWithoutMethodologyInput
+  connect?: Prisma.projectWhereUniqueInput
+}
+
+export type projectUpdateOneRequiredWithoutMethodologyNestedInput = {
+  create?: Prisma.XOR<Prisma.projectCreateWithoutMethodologyInput, Prisma.projectUncheckedCreateWithoutMethodologyInput>
+  connectOrCreate?: Prisma.projectCreateOrConnectWithoutMethodologyInput
+  upsert?: Prisma.projectUpsertWithoutMethodologyInput
+  connect?: Prisma.projectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.projectUpdateToOneWithWhereWithoutMethodologyInput, Prisma.projectUpdateWithoutMethodologyInput>, Prisma.projectUncheckedUpdateWithoutMethodologyInput>
 }
 
 export type projectCreateNestedOneWithoutMembersInput = {
@@ -453,20 +763,6 @@ export type projectUpdateOneRequiredWithoutFilesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.projectUpdateToOneWithWhereWithoutFilesInput, Prisma.projectUpdateWithoutFilesInput>, Prisma.projectUncheckedUpdateWithoutFilesInput>
 }
 
-export type projectCreateNestedOneWithoutImageAndVideosInput = {
-  create?: Prisma.XOR<Prisma.projectCreateWithoutImageAndVideosInput, Prisma.projectUncheckedCreateWithoutImageAndVideosInput>
-  connectOrCreate?: Prisma.projectCreateOrConnectWithoutImageAndVideosInput
-  connect?: Prisma.projectWhereUniqueInput
-}
-
-export type projectUpdateOneRequiredWithoutImageAndVideosNestedInput = {
-  create?: Prisma.XOR<Prisma.projectCreateWithoutImageAndVideosInput, Prisma.projectUncheckedCreateWithoutImageAndVideosInput>
-  connectOrCreate?: Prisma.projectCreateOrConnectWithoutImageAndVideosInput
-  upsert?: Prisma.projectUpsertWithoutImageAndVideosInput
-  connect?: Prisma.projectWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.projectUpdateToOneWithWhereWithoutImageAndVideosInput, Prisma.projectUpdateWithoutImageAndVideosInput>, Prisma.projectUncheckedUpdateWithoutImageAndVideosInput>
-}
-
 export type projectCreateNestedOneWithoutChatRoomsInput = {
   create?: Prisma.XOR<Prisma.projectCreateWithoutChatRoomsInput, Prisma.projectUncheckedCreateWithoutChatRoomsInput>
   connectOrCreate?: Prisma.projectCreateOrConnectWithoutChatRoomsInput
@@ -481,17 +777,229 @@ export type projectUpdateOneRequiredWithoutChatRoomsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.projectUpdateToOneWithWhereWithoutChatRoomsInput, Prisma.projectUpdateWithoutChatRoomsInput>, Prisma.projectUncheckedUpdateWithoutChatRoomsInput>
 }
 
+export type projectCreateWithoutOwnerInput = {
+  id?: bigint | number
+  uuid?: string
+  name: string
+  description?: string | null
+  isDelete?: boolean
+  isSpecial?: boolean
+  createdAt?: Date | string
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  targetDate?: Date | string | null
+  goal?: string | null
+  scope?: string | null
+  successCriteria?: string | null
+  updatedAt?: Date | string
+  globalMethodology?: boolean
+  methodology?: Prisma.MethodologyCreateNestedManyWithoutProjectInput
+  members?: Prisma.projectMemberCreateNestedManyWithoutProjectInput
+  boards?: Prisma.BoardCreateNestedManyWithoutProjectInput
+  chatRooms?: Prisma.ChatRoomCreateNestedManyWithoutProjectInput
+  files?: Prisma.FilesCreateNestedManyWithoutProjectInput
+}
+
+export type projectUncheckedCreateWithoutOwnerInput = {
+  id?: bigint | number
+  uuid?: string
+  name: string
+  description?: string | null
+  isDelete?: boolean
+  isSpecial?: boolean
+  createdAt?: Date | string
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  targetDate?: Date | string | null
+  goal?: string | null
+  scope?: string | null
+  successCriteria?: string | null
+  updatedAt?: Date | string
+  globalMethodology?: boolean
+  methodology?: Prisma.MethodologyUncheckedCreateNestedManyWithoutProjectInput
+  members?: Prisma.projectMemberUncheckedCreateNestedManyWithoutProjectInput
+  boards?: Prisma.BoardUncheckedCreateNestedManyWithoutProjectInput
+  chatRooms?: Prisma.ChatRoomUncheckedCreateNestedManyWithoutProjectInput
+  files?: Prisma.FilesUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type projectCreateOrConnectWithoutOwnerInput = {
+  where: Prisma.projectWhereUniqueInput
+  create: Prisma.XOR<Prisma.projectCreateWithoutOwnerInput, Prisma.projectUncheckedCreateWithoutOwnerInput>
+}
+
+export type projectCreateManyOwnerInputEnvelope = {
+  data: Prisma.projectCreateManyOwnerInput | Prisma.projectCreateManyOwnerInput[]
+  skipDuplicates?: boolean
+}
+
+export type projectUpsertWithWhereUniqueWithoutOwnerInput = {
+  where: Prisma.projectWhereUniqueInput
+  update: Prisma.XOR<Prisma.projectUpdateWithoutOwnerInput, Prisma.projectUncheckedUpdateWithoutOwnerInput>
+  create: Prisma.XOR<Prisma.projectCreateWithoutOwnerInput, Prisma.projectUncheckedCreateWithoutOwnerInput>
+}
+
+export type projectUpdateWithWhereUniqueWithoutOwnerInput = {
+  where: Prisma.projectWhereUniqueInput
+  data: Prisma.XOR<Prisma.projectUpdateWithoutOwnerInput, Prisma.projectUncheckedUpdateWithoutOwnerInput>
+}
+
+export type projectUpdateManyWithWhereWithoutOwnerInput = {
+  where: Prisma.projectScalarWhereInput
+  data: Prisma.XOR<Prisma.projectUpdateManyMutationInput, Prisma.projectUncheckedUpdateManyWithoutOwnerInput>
+}
+
+export type projectScalarWhereInput = {
+  AND?: Prisma.projectScalarWhereInput | Prisma.projectScalarWhereInput[]
+  OR?: Prisma.projectScalarWhereInput[]
+  NOT?: Prisma.projectScalarWhereInput | Prisma.projectScalarWhereInput[]
+  id?: Prisma.BigIntFilter<"project"> | bigint | number
+  uuid?: Prisma.StringFilter<"project"> | string
+  name?: Prisma.StringFilter<"project"> | string
+  description?: Prisma.StringNullableFilter<"project"> | string | null
+  isDelete?: Prisma.BoolFilter<"project"> | boolean
+  isSpecial?: Prisma.BoolFilter<"project"> | boolean
+  createdAt?: Prisma.DateTimeFilter<"project"> | Date | string
+  status?: Prisma.EnumProjectStatusFilter<"project"> | $Enums.ProjectStatus
+  startDate?: Prisma.DateTimeNullableFilter<"project"> | Date | string | null
+  targetDate?: Prisma.DateTimeNullableFilter<"project"> | Date | string | null
+  ownerId?: Prisma.BigIntNullableFilter<"project"> | bigint | number | null
+  goal?: Prisma.StringNullableFilter<"project"> | string | null
+  scope?: Prisma.StringNullableFilter<"project"> | string | null
+  successCriteria?: Prisma.StringNullableFilter<"project"> | string | null
+  updatedAt?: Prisma.DateTimeFilter<"project"> | Date | string
+  globalMethodology?: Prisma.BoolFilter<"project"> | boolean
+}
+
+export type projectCreateWithoutMethodologyInput = {
+  id?: bigint | number
+  uuid?: string
+  name: string
+  description?: string | null
+  isDelete?: boolean
+  isSpecial?: boolean
+  createdAt?: Date | string
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  targetDate?: Date | string | null
+  goal?: string | null
+  scope?: string | null
+  successCriteria?: string | null
+  updatedAt?: Date | string
+  globalMethodology?: boolean
+  owner?: Prisma.UserCreateNestedOneWithoutOwnedProjectsInput
+  members?: Prisma.projectMemberCreateNestedManyWithoutProjectInput
+  boards?: Prisma.BoardCreateNestedManyWithoutProjectInput
+  chatRooms?: Prisma.ChatRoomCreateNestedManyWithoutProjectInput
+  files?: Prisma.FilesCreateNestedManyWithoutProjectInput
+}
+
+export type projectUncheckedCreateWithoutMethodologyInput = {
+  id?: bigint | number
+  uuid?: string
+  name: string
+  description?: string | null
+  isDelete?: boolean
+  isSpecial?: boolean
+  createdAt?: Date | string
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  targetDate?: Date | string | null
+  ownerId?: bigint | number | null
+  goal?: string | null
+  scope?: string | null
+  successCriteria?: string | null
+  updatedAt?: Date | string
+  globalMethodology?: boolean
+  members?: Prisma.projectMemberUncheckedCreateNestedManyWithoutProjectInput
+  boards?: Prisma.BoardUncheckedCreateNestedManyWithoutProjectInput
+  chatRooms?: Prisma.ChatRoomUncheckedCreateNestedManyWithoutProjectInput
+  files?: Prisma.FilesUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type projectCreateOrConnectWithoutMethodologyInput = {
+  where: Prisma.projectWhereUniqueInput
+  create: Prisma.XOR<Prisma.projectCreateWithoutMethodologyInput, Prisma.projectUncheckedCreateWithoutMethodologyInput>
+}
+
+export type projectUpsertWithoutMethodologyInput = {
+  update: Prisma.XOR<Prisma.projectUpdateWithoutMethodologyInput, Prisma.projectUncheckedUpdateWithoutMethodologyInput>
+  create: Prisma.XOR<Prisma.projectCreateWithoutMethodologyInput, Prisma.projectUncheckedCreateWithoutMethodologyInput>
+  where?: Prisma.projectWhereInput
+}
+
+export type projectUpdateToOneWithWhereWithoutMethodologyInput = {
+  where?: Prisma.projectWhereInput
+  data: Prisma.XOR<Prisma.projectUpdateWithoutMethodologyInput, Prisma.projectUncheckedUpdateWithoutMethodologyInput>
+}
+
+export type projectUpdateWithoutMethodologyInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSpecial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  targetDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  goal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  successCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  globalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  owner?: Prisma.UserUpdateOneWithoutOwnedProjectsNestedInput
+  members?: Prisma.projectMemberUpdateManyWithoutProjectNestedInput
+  boards?: Prisma.BoardUpdateManyWithoutProjectNestedInput
+  chatRooms?: Prisma.ChatRoomUpdateManyWithoutProjectNestedInput
+  files?: Prisma.FilesUpdateManyWithoutProjectNestedInput
+}
+
+export type projectUncheckedUpdateWithoutMethodologyInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSpecial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  targetDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ownerId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  goal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  successCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  globalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  members?: Prisma.projectMemberUncheckedUpdateManyWithoutProjectNestedInput
+  boards?: Prisma.BoardUncheckedUpdateManyWithoutProjectNestedInput
+  chatRooms?: Prisma.ChatRoomUncheckedUpdateManyWithoutProjectNestedInput
+  files?: Prisma.FilesUncheckedUpdateManyWithoutProjectNestedInput
+}
+
 export type projectCreateWithoutMembersInput = {
   id?: bigint | number
   uuid?: string
   name: string
   description?: string | null
   isDelete?: boolean
+  isSpecial?: boolean
   createdAt?: Date | string
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  targetDate?: Date | string | null
+  goal?: string | null
+  scope?: string | null
+  successCriteria?: string | null
+  updatedAt?: Date | string
+  globalMethodology?: boolean
+  owner?: Prisma.UserCreateNestedOneWithoutOwnedProjectsInput
+  methodology?: Prisma.MethodologyCreateNestedManyWithoutProjectInput
   boards?: Prisma.BoardCreateNestedManyWithoutProjectInput
   chatRooms?: Prisma.ChatRoomCreateNestedManyWithoutProjectInput
   files?: Prisma.FilesCreateNestedManyWithoutProjectInput
-  imageAndVideos?: Prisma.ImageAndVideoCreateNestedManyWithoutProjectInput
 }
 
 export type projectUncheckedCreateWithoutMembersInput = {
@@ -500,11 +1008,21 @@ export type projectUncheckedCreateWithoutMembersInput = {
   name: string
   description?: string | null
   isDelete?: boolean
+  isSpecial?: boolean
   createdAt?: Date | string
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  targetDate?: Date | string | null
+  ownerId?: bigint | number | null
+  goal?: string | null
+  scope?: string | null
+  successCriteria?: string | null
+  updatedAt?: Date | string
+  globalMethodology?: boolean
+  methodology?: Prisma.MethodologyUncheckedCreateNestedManyWithoutProjectInput
   boards?: Prisma.BoardUncheckedCreateNestedManyWithoutProjectInput
   chatRooms?: Prisma.ChatRoomUncheckedCreateNestedManyWithoutProjectInput
   files?: Prisma.FilesUncheckedCreateNestedManyWithoutProjectInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type projectCreateOrConnectWithoutMembersInput = {
@@ -529,11 +1047,21 @@ export type projectUpdateWithoutMembersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSpecial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  targetDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  goal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  successCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  globalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  owner?: Prisma.UserUpdateOneWithoutOwnedProjectsNestedInput
+  methodology?: Prisma.MethodologyUpdateManyWithoutProjectNestedInput
   boards?: Prisma.BoardUpdateManyWithoutProjectNestedInput
   chatRooms?: Prisma.ChatRoomUpdateManyWithoutProjectNestedInput
   files?: Prisma.FilesUpdateManyWithoutProjectNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUpdateManyWithoutProjectNestedInput
 }
 
 export type projectUncheckedUpdateWithoutMembersInput = {
@@ -542,11 +1070,21 @@ export type projectUncheckedUpdateWithoutMembersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSpecial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  targetDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ownerId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  goal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  successCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  globalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  methodology?: Prisma.MethodologyUncheckedUpdateManyWithoutProjectNestedInput
   boards?: Prisma.BoardUncheckedUpdateManyWithoutProjectNestedInput
   chatRooms?: Prisma.ChatRoomUncheckedUpdateManyWithoutProjectNestedInput
   files?: Prisma.FilesUncheckedUpdateManyWithoutProjectNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type projectCreateWithoutBoardsInput = {
@@ -555,11 +1093,21 @@ export type projectCreateWithoutBoardsInput = {
   name: string
   description?: string | null
   isDelete?: boolean
+  isSpecial?: boolean
   createdAt?: Date | string
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  targetDate?: Date | string | null
+  goal?: string | null
+  scope?: string | null
+  successCriteria?: string | null
+  updatedAt?: Date | string
+  globalMethodology?: boolean
+  owner?: Prisma.UserCreateNestedOneWithoutOwnedProjectsInput
+  methodology?: Prisma.MethodologyCreateNestedManyWithoutProjectInput
   members?: Prisma.projectMemberCreateNestedManyWithoutProjectInput
   chatRooms?: Prisma.ChatRoomCreateNestedManyWithoutProjectInput
   files?: Prisma.FilesCreateNestedManyWithoutProjectInput
-  imageAndVideos?: Prisma.ImageAndVideoCreateNestedManyWithoutProjectInput
 }
 
 export type projectUncheckedCreateWithoutBoardsInput = {
@@ -568,11 +1116,21 @@ export type projectUncheckedCreateWithoutBoardsInput = {
   name: string
   description?: string | null
   isDelete?: boolean
+  isSpecial?: boolean
   createdAt?: Date | string
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  targetDate?: Date | string | null
+  ownerId?: bigint | number | null
+  goal?: string | null
+  scope?: string | null
+  successCriteria?: string | null
+  updatedAt?: Date | string
+  globalMethodology?: boolean
+  methodology?: Prisma.MethodologyUncheckedCreateNestedManyWithoutProjectInput
   members?: Prisma.projectMemberUncheckedCreateNestedManyWithoutProjectInput
   chatRooms?: Prisma.ChatRoomUncheckedCreateNestedManyWithoutProjectInput
   files?: Prisma.FilesUncheckedCreateNestedManyWithoutProjectInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type projectCreateOrConnectWithoutBoardsInput = {
@@ -597,11 +1155,21 @@ export type projectUpdateWithoutBoardsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSpecial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  targetDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  goal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  successCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  globalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  owner?: Prisma.UserUpdateOneWithoutOwnedProjectsNestedInput
+  methodology?: Prisma.MethodologyUpdateManyWithoutProjectNestedInput
   members?: Prisma.projectMemberUpdateManyWithoutProjectNestedInput
   chatRooms?: Prisma.ChatRoomUpdateManyWithoutProjectNestedInput
   files?: Prisma.FilesUpdateManyWithoutProjectNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUpdateManyWithoutProjectNestedInput
 }
 
 export type projectUncheckedUpdateWithoutBoardsInput = {
@@ -610,11 +1178,21 @@ export type projectUncheckedUpdateWithoutBoardsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSpecial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  targetDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ownerId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  goal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  successCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  globalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  methodology?: Prisma.MethodologyUncheckedUpdateManyWithoutProjectNestedInput
   members?: Prisma.projectMemberUncheckedUpdateManyWithoutProjectNestedInput
   chatRooms?: Prisma.ChatRoomUncheckedUpdateManyWithoutProjectNestedInput
   files?: Prisma.FilesUncheckedUpdateManyWithoutProjectNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type projectCreateWithoutFilesInput = {
@@ -623,11 +1201,21 @@ export type projectCreateWithoutFilesInput = {
   name: string
   description?: string | null
   isDelete?: boolean
+  isSpecial?: boolean
   createdAt?: Date | string
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  targetDate?: Date | string | null
+  goal?: string | null
+  scope?: string | null
+  successCriteria?: string | null
+  updatedAt?: Date | string
+  globalMethodology?: boolean
+  owner?: Prisma.UserCreateNestedOneWithoutOwnedProjectsInput
+  methodology?: Prisma.MethodologyCreateNestedManyWithoutProjectInput
   members?: Prisma.projectMemberCreateNestedManyWithoutProjectInput
   boards?: Prisma.BoardCreateNestedManyWithoutProjectInput
   chatRooms?: Prisma.ChatRoomCreateNestedManyWithoutProjectInput
-  imageAndVideos?: Prisma.ImageAndVideoCreateNestedManyWithoutProjectInput
 }
 
 export type projectUncheckedCreateWithoutFilesInput = {
@@ -636,11 +1224,21 @@ export type projectUncheckedCreateWithoutFilesInput = {
   name: string
   description?: string | null
   isDelete?: boolean
+  isSpecial?: boolean
   createdAt?: Date | string
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  targetDate?: Date | string | null
+  ownerId?: bigint | number | null
+  goal?: string | null
+  scope?: string | null
+  successCriteria?: string | null
+  updatedAt?: Date | string
+  globalMethodology?: boolean
+  methodology?: Prisma.MethodologyUncheckedCreateNestedManyWithoutProjectInput
   members?: Prisma.projectMemberUncheckedCreateNestedManyWithoutProjectInput
   boards?: Prisma.BoardUncheckedCreateNestedManyWithoutProjectInput
   chatRooms?: Prisma.ChatRoomUncheckedCreateNestedManyWithoutProjectInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type projectCreateOrConnectWithoutFilesInput = {
@@ -665,11 +1263,21 @@ export type projectUpdateWithoutFilesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSpecial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  targetDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  goal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  successCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  globalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  owner?: Prisma.UserUpdateOneWithoutOwnedProjectsNestedInput
+  methodology?: Prisma.MethodologyUpdateManyWithoutProjectNestedInput
   members?: Prisma.projectMemberUpdateManyWithoutProjectNestedInput
   boards?: Prisma.BoardUpdateManyWithoutProjectNestedInput
   chatRooms?: Prisma.ChatRoomUpdateManyWithoutProjectNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUpdateManyWithoutProjectNestedInput
 }
 
 export type projectUncheckedUpdateWithoutFilesInput = {
@@ -678,79 +1286,21 @@ export type projectUncheckedUpdateWithoutFilesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSpecial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  targetDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ownerId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  goal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  successCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  globalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  methodology?: Prisma.MethodologyUncheckedUpdateManyWithoutProjectNestedInput
   members?: Prisma.projectMemberUncheckedUpdateManyWithoutProjectNestedInput
   boards?: Prisma.BoardUncheckedUpdateManyWithoutProjectNestedInput
   chatRooms?: Prisma.ChatRoomUncheckedUpdateManyWithoutProjectNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedUpdateManyWithoutProjectNestedInput
-}
-
-export type projectCreateWithoutImageAndVideosInput = {
-  id?: bigint | number
-  uuid?: string
-  name: string
-  description?: string | null
-  isDelete?: boolean
-  createdAt?: Date | string
-  members?: Prisma.projectMemberCreateNestedManyWithoutProjectInput
-  boards?: Prisma.BoardCreateNestedManyWithoutProjectInput
-  chatRooms?: Prisma.ChatRoomCreateNestedManyWithoutProjectInput
-  files?: Prisma.FilesCreateNestedManyWithoutProjectInput
-}
-
-export type projectUncheckedCreateWithoutImageAndVideosInput = {
-  id?: bigint | number
-  uuid?: string
-  name: string
-  description?: string | null
-  isDelete?: boolean
-  createdAt?: Date | string
-  members?: Prisma.projectMemberUncheckedCreateNestedManyWithoutProjectInput
-  boards?: Prisma.BoardUncheckedCreateNestedManyWithoutProjectInput
-  chatRooms?: Prisma.ChatRoomUncheckedCreateNestedManyWithoutProjectInput
-  files?: Prisma.FilesUncheckedCreateNestedManyWithoutProjectInput
-}
-
-export type projectCreateOrConnectWithoutImageAndVideosInput = {
-  where: Prisma.projectWhereUniqueInput
-  create: Prisma.XOR<Prisma.projectCreateWithoutImageAndVideosInput, Prisma.projectUncheckedCreateWithoutImageAndVideosInput>
-}
-
-export type projectUpsertWithoutImageAndVideosInput = {
-  update: Prisma.XOR<Prisma.projectUpdateWithoutImageAndVideosInput, Prisma.projectUncheckedUpdateWithoutImageAndVideosInput>
-  create: Prisma.XOR<Prisma.projectCreateWithoutImageAndVideosInput, Prisma.projectUncheckedCreateWithoutImageAndVideosInput>
-  where?: Prisma.projectWhereInput
-}
-
-export type projectUpdateToOneWithWhereWithoutImageAndVideosInput = {
-  where?: Prisma.projectWhereInput
-  data: Prisma.XOR<Prisma.projectUpdateWithoutImageAndVideosInput, Prisma.projectUncheckedUpdateWithoutImageAndVideosInput>
-}
-
-export type projectUpdateWithoutImageAndVideosInput = {
-  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  uuid?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  members?: Prisma.projectMemberUpdateManyWithoutProjectNestedInput
-  boards?: Prisma.BoardUpdateManyWithoutProjectNestedInput
-  chatRooms?: Prisma.ChatRoomUpdateManyWithoutProjectNestedInput
-  files?: Prisma.FilesUpdateManyWithoutProjectNestedInput
-}
-
-export type projectUncheckedUpdateWithoutImageAndVideosInput = {
-  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  uuid?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  members?: Prisma.projectMemberUncheckedUpdateManyWithoutProjectNestedInput
-  boards?: Prisma.BoardUncheckedUpdateManyWithoutProjectNestedInput
-  chatRooms?: Prisma.ChatRoomUncheckedUpdateManyWithoutProjectNestedInput
-  files?: Prisma.FilesUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type projectCreateWithoutChatRoomsInput = {
@@ -759,11 +1309,21 @@ export type projectCreateWithoutChatRoomsInput = {
   name: string
   description?: string | null
   isDelete?: boolean
+  isSpecial?: boolean
   createdAt?: Date | string
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  targetDate?: Date | string | null
+  goal?: string | null
+  scope?: string | null
+  successCriteria?: string | null
+  updatedAt?: Date | string
+  globalMethodology?: boolean
+  owner?: Prisma.UserCreateNestedOneWithoutOwnedProjectsInput
+  methodology?: Prisma.MethodologyCreateNestedManyWithoutProjectInput
   members?: Prisma.projectMemberCreateNestedManyWithoutProjectInput
   boards?: Prisma.BoardCreateNestedManyWithoutProjectInput
   files?: Prisma.FilesCreateNestedManyWithoutProjectInput
-  imageAndVideos?: Prisma.ImageAndVideoCreateNestedManyWithoutProjectInput
 }
 
 export type projectUncheckedCreateWithoutChatRoomsInput = {
@@ -772,11 +1332,21 @@ export type projectUncheckedCreateWithoutChatRoomsInput = {
   name: string
   description?: string | null
   isDelete?: boolean
+  isSpecial?: boolean
   createdAt?: Date | string
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  targetDate?: Date | string | null
+  ownerId?: bigint | number | null
+  goal?: string | null
+  scope?: string | null
+  successCriteria?: string | null
+  updatedAt?: Date | string
+  globalMethodology?: boolean
+  methodology?: Prisma.MethodologyUncheckedCreateNestedManyWithoutProjectInput
   members?: Prisma.projectMemberUncheckedCreateNestedManyWithoutProjectInput
   boards?: Prisma.BoardUncheckedCreateNestedManyWithoutProjectInput
   files?: Prisma.FilesUncheckedCreateNestedManyWithoutProjectInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type projectCreateOrConnectWithoutChatRoomsInput = {
@@ -801,11 +1371,21 @@ export type projectUpdateWithoutChatRoomsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSpecial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  targetDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  goal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  successCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  globalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  owner?: Prisma.UserUpdateOneWithoutOwnedProjectsNestedInput
+  methodology?: Prisma.MethodologyUpdateManyWithoutProjectNestedInput
   members?: Prisma.projectMemberUpdateManyWithoutProjectNestedInput
   boards?: Prisma.BoardUpdateManyWithoutProjectNestedInput
   files?: Prisma.FilesUpdateManyWithoutProjectNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUpdateManyWithoutProjectNestedInput
 }
 
 export type projectUncheckedUpdateWithoutChatRoomsInput = {
@@ -814,11 +1394,103 @@ export type projectUncheckedUpdateWithoutChatRoomsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSpecial?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  targetDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ownerId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  goal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  successCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  globalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  methodology?: Prisma.MethodologyUncheckedUpdateManyWithoutProjectNestedInput
   members?: Prisma.projectMemberUncheckedUpdateManyWithoutProjectNestedInput
   boards?: Prisma.BoardUncheckedUpdateManyWithoutProjectNestedInput
   files?: Prisma.FilesUncheckedUpdateManyWithoutProjectNestedInput
-  imageAndVideos?: Prisma.ImageAndVideoUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type projectCreateManyOwnerInput = {
+  id?: bigint | number
+  uuid?: string
+  name: string
+  description?: string | null
+  isDelete?: boolean
+  isSpecial?: boolean
+  createdAt?: Date | string
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  targetDate?: Date | string | null
+  goal?: string | null
+  scope?: string | null
+  successCriteria?: string | null
+  updatedAt?: Date | string
+  globalMethodology?: boolean
+}
+
+export type projectUpdateWithoutOwnerInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSpecial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  targetDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  goal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  successCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  globalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  methodology?: Prisma.MethodologyUpdateManyWithoutProjectNestedInput
+  members?: Prisma.projectMemberUpdateManyWithoutProjectNestedInput
+  boards?: Prisma.BoardUpdateManyWithoutProjectNestedInput
+  chatRooms?: Prisma.ChatRoomUpdateManyWithoutProjectNestedInput
+  files?: Prisma.FilesUpdateManyWithoutProjectNestedInput
+}
+
+export type projectUncheckedUpdateWithoutOwnerInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSpecial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  targetDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  goal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  successCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  globalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  methodology?: Prisma.MethodologyUncheckedUpdateManyWithoutProjectNestedInput
+  members?: Prisma.projectMemberUncheckedUpdateManyWithoutProjectNestedInput
+  boards?: Prisma.BoardUncheckedUpdateManyWithoutProjectNestedInput
+  chatRooms?: Prisma.ChatRoomUncheckedUpdateManyWithoutProjectNestedInput
+  files?: Prisma.FilesUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type projectUncheckedUpdateManyWithoutOwnerInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSpecial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  targetDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  goal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  successCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  globalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 
@@ -827,19 +1499,19 @@ export type projectUncheckedUpdateWithoutChatRoomsInput = {
  */
 
 export type ProjectCountOutputType = {
+  methodology: number
   members: number
   boards: number
   chatRooms: number
   files: number
-  imageAndVideos: number
 }
 
 export type ProjectCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  methodology?: boolean | ProjectCountOutputTypeCountMethodologyArgs
   members?: boolean | ProjectCountOutputTypeCountMembersArgs
   boards?: boolean | ProjectCountOutputTypeCountBoardsArgs
   chatRooms?: boolean | ProjectCountOutputTypeCountChatRoomsArgs
   files?: boolean | ProjectCountOutputTypeCountFilesArgs
-  imageAndVideos?: boolean | ProjectCountOutputTypeCountImageAndVideosArgs
 }
 
 /**
@@ -850,6 +1522,13 @@ export type ProjectCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exte
    * Select specific fields to fetch from the ProjectCountOutputType
    */
   select?: Prisma.ProjectCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeCountMethodologyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MethodologyWhereInput
 }
 
 /**
@@ -880,13 +1559,6 @@ export type ProjectCountOutputTypeCountFilesArgs<ExtArgs extends runtime.Types.E
   where?: Prisma.FilesWhereInput
 }
 
-/**
- * ProjectCountOutputType without action
- */
-export type ProjectCountOutputTypeCountImageAndVideosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ImageAndVideoWhereInput
-}
-
 
 export type projectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -894,12 +1566,23 @@ export type projectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   name?: boolean
   description?: boolean
   isDelete?: boolean
+  isSpecial?: boolean
   createdAt?: boolean
+  status?: boolean
+  startDate?: boolean
+  targetDate?: boolean
+  ownerId?: boolean
+  goal?: boolean
+  scope?: boolean
+  successCriteria?: boolean
+  updatedAt?: boolean
+  globalMethodology?: boolean
+  owner?: boolean | Prisma.project$ownerArgs<ExtArgs>
+  methodology?: boolean | Prisma.project$methodologyArgs<ExtArgs>
   members?: boolean | Prisma.project$membersArgs<ExtArgs>
   boards?: boolean | Prisma.project$boardsArgs<ExtArgs>
   chatRooms?: boolean | Prisma.project$chatRoomsArgs<ExtArgs>
   files?: boolean | Prisma.project$filesArgs<ExtArgs>
-  imageAndVideos?: boolean | Prisma.project$imageAndVideosArgs<ExtArgs>
   _count?: boolean | Prisma.ProjectCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["project"]>
 
@@ -909,7 +1592,18 @@ export type projectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   name?: boolean
   description?: boolean
   isDelete?: boolean
+  isSpecial?: boolean
   createdAt?: boolean
+  status?: boolean
+  startDate?: boolean
+  targetDate?: boolean
+  ownerId?: boolean
+  goal?: boolean
+  scope?: boolean
+  successCriteria?: boolean
+  updatedAt?: boolean
+  globalMethodology?: boolean
+  owner?: boolean | Prisma.project$ownerArgs<ExtArgs>
 }, ExtArgs["result"]["project"]>
 
 export type projectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -918,7 +1612,18 @@ export type projectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   name?: boolean
   description?: boolean
   isDelete?: boolean
+  isSpecial?: boolean
   createdAt?: boolean
+  status?: boolean
+  startDate?: boolean
+  targetDate?: boolean
+  ownerId?: boolean
+  goal?: boolean
+  scope?: boolean
+  successCriteria?: boolean
+  updatedAt?: boolean
+  globalMethodology?: boolean
+  owner?: boolean | Prisma.project$ownerArgs<ExtArgs>
 }, ExtArgs["result"]["project"]>
 
 export type projectSelectScalar = {
@@ -927,29 +1632,45 @@ export type projectSelectScalar = {
   name?: boolean
   description?: boolean
   isDelete?: boolean
+  isSpecial?: boolean
   createdAt?: boolean
+  status?: boolean
+  startDate?: boolean
+  targetDate?: boolean
+  ownerId?: boolean
+  goal?: boolean
+  scope?: boolean
+  successCriteria?: boolean
+  updatedAt?: boolean
+  globalMethodology?: boolean
 }
 
-export type projectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "uuid" | "name" | "description" | "isDelete" | "createdAt", ExtArgs["result"]["project"]>
+export type projectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "uuid" | "name" | "description" | "isDelete" | "isSpecial" | "createdAt" | "status" | "startDate" | "targetDate" | "ownerId" | "goal" | "scope" | "successCriteria" | "updatedAt" | "globalMethodology", ExtArgs["result"]["project"]>
 export type projectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  owner?: boolean | Prisma.project$ownerArgs<ExtArgs>
+  methodology?: boolean | Prisma.project$methodologyArgs<ExtArgs>
   members?: boolean | Prisma.project$membersArgs<ExtArgs>
   boards?: boolean | Prisma.project$boardsArgs<ExtArgs>
   chatRooms?: boolean | Prisma.project$chatRoomsArgs<ExtArgs>
   files?: boolean | Prisma.project$filesArgs<ExtArgs>
-  imageAndVideos?: boolean | Prisma.project$imageAndVideosArgs<ExtArgs>
   _count?: boolean | Prisma.ProjectCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type projectIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type projectIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type projectIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  owner?: boolean | Prisma.project$ownerArgs<ExtArgs>
+}
+export type projectIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  owner?: boolean | Prisma.project$ownerArgs<ExtArgs>
+}
 
 export type $projectPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "project"
   objects: {
+    owner: Prisma.$UserPayload<ExtArgs> | null
+    methodology: Prisma.$MethodologyPayload<ExtArgs>[]
     members: Prisma.$projectMemberPayload<ExtArgs>[]
     boards: Prisma.$BoardPayload<ExtArgs>[]
     chatRooms: Prisma.$ChatRoomPayload<ExtArgs>[]
     files: Prisma.$FilesPayload<ExtArgs>[]
-    imageAndVideos: Prisma.$ImageAndVideoPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: bigint
@@ -957,7 +1678,17 @@ export type $projectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     name: string
     description: string | null
     isDelete: boolean
+    isSpecial: boolean
     createdAt: Date
+    status: $Enums.ProjectStatus
+    startDate: Date | null
+    targetDate: Date | null
+    ownerId: bigint | null
+    goal: string | null
+    scope: string | null
+    successCriteria: string | null
+    updatedAt: Date
+    globalMethodology: boolean
   }, ExtArgs["result"]["project"]>
   composites: {}
 }
@@ -1352,11 +2083,12 @@ readonly fields: projectFieldRefs;
  */
 export interface Prisma__projectClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  owner<T extends Prisma.project$ownerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.project$ownerArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  methodology<T extends Prisma.project$methodologyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.project$methodologyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MethodologyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   members<T extends Prisma.project$membersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.project$membersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$projectMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   boards<T extends Prisma.project$boardsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.project$boardsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BoardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   chatRooms<T extends Prisma.project$chatRoomsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.project$chatRoomsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatRoomPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   files<T extends Prisma.project$filesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.project$filesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FilesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  imageAndVideos<T extends Prisma.project$imageAndVideosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.project$imageAndVideosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ImageAndVideoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1391,7 +2123,17 @@ export interface projectFieldRefs {
   readonly name: Prisma.FieldRef<"project", 'String'>
   readonly description: Prisma.FieldRef<"project", 'String'>
   readonly isDelete: Prisma.FieldRef<"project", 'Boolean'>
+  readonly isSpecial: Prisma.FieldRef<"project", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"project", 'DateTime'>
+  readonly status: Prisma.FieldRef<"project", 'ProjectStatus'>
+  readonly startDate: Prisma.FieldRef<"project", 'DateTime'>
+  readonly targetDate: Prisma.FieldRef<"project", 'DateTime'>
+  readonly ownerId: Prisma.FieldRef<"project", 'BigInt'>
+  readonly goal: Prisma.FieldRef<"project", 'String'>
+  readonly scope: Prisma.FieldRef<"project", 'String'>
+  readonly successCriteria: Prisma.FieldRef<"project", 'String'>
+  readonly updatedAt: Prisma.FieldRef<"project", 'DateTime'>
+  readonly globalMethodology: Prisma.FieldRef<"project", 'Boolean'>
 }
     
 
@@ -1646,6 +2388,10 @@ export type projectCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensi
    */
   data: Prisma.projectCreateManyInput | Prisma.projectCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.projectIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1716,6 +2462,10 @@ export type projectUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensi
    * Limit how many projects to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.projectIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1782,6 +2532,49 @@ export type projectDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many projects to delete.
    */
   limit?: number
+}
+
+/**
+ * project.owner
+ */
+export type project$ownerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
+ * project.methodology
+ */
+export type project$methodologyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Methodology
+   */
+  select?: Prisma.MethodologySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Methodology
+   */
+  omit?: Prisma.MethodologyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MethodologyInclude<ExtArgs> | null
+  where?: Prisma.MethodologyWhereInput
+  orderBy?: Prisma.MethodologyOrderByWithRelationInput | Prisma.MethodologyOrderByWithRelationInput[]
+  cursor?: Prisma.MethodologyWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MethodologyScalarFieldEnum | Prisma.MethodologyScalarFieldEnum[]
 }
 
 /**
@@ -1878,30 +2671,6 @@ export type project$filesArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.FilesScalarFieldEnum | Prisma.FilesScalarFieldEnum[]
-}
-
-/**
- * project.imageAndVideos
- */
-export type project$imageAndVideosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the ImageAndVideo
-   */
-  select?: Prisma.ImageAndVideoSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the ImageAndVideo
-   */
-  omit?: Prisma.ImageAndVideoOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ImageAndVideoInclude<ExtArgs> | null
-  where?: Prisma.ImageAndVideoWhereInput
-  orderBy?: Prisma.ImageAndVideoOrderByWithRelationInput | Prisma.ImageAndVideoOrderByWithRelationInput[]
-  cursor?: Prisma.ImageAndVideoWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.ImageAndVideoScalarFieldEnum | Prisma.ImageAndVideoScalarFieldEnum[]
 }
 
 /**

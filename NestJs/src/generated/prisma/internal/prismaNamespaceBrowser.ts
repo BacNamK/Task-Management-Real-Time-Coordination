@@ -54,21 +54,26 @@ export const ModelName = {
   User: 'User',
   RoleUserSys: 'RoleUserSys',
   Role: 'Role',
-  SystemPermission: 'SystemPermission',
+  Permission: 'Permission',
   RolePermission: 'RolePermission',
+  ProjectPermission: 'ProjectPermission',
   Session: 'Session',
   OAuthAccount: 'OAuthAccount',
   project: 'project',
+  Methodology: 'Methodology',
   projectMember: 'projectMember',
-  Permission: 'Permission',
   Board: 'Board',
+  BoardActivity: 'BoardActivity',
+  BoardMember: 'BoardMember',
   Cycle: 'Cycle',
+  WorkflowStage: 'WorkflowStage',
   Task: 'Task',
+  TaskContent: 'TaskContent',
+  TaskMember: 'TaskMember',
   Tags: 'Tags',
   TaskTag: 'TaskTag',
   Comments: 'Comments',
   Files: 'Files',
-  ImageAndVideo: 'ImageAndVideo',
   Assigneeds: 'Assigneeds',
   ChatRoom: 'ChatRoom',
   Message: 'Message',
@@ -126,13 +131,14 @@ export const RoleScalarFieldEnum = {
 export type RoleScalarFieldEnum = (typeof RoleScalarFieldEnum)[keyof typeof RoleScalarFieldEnum]
 
 
-export const SystemPermissionScalarFieldEnum = {
+export const PermissionScalarFieldEnum = {
   id: 'id',
   permissionKey: 'permissionKey',
-  description: 'description'
+  description: 'description',
+  scope: 'scope'
 } as const
 
-export type SystemPermissionScalarFieldEnum = (typeof SystemPermissionScalarFieldEnum)[keyof typeof SystemPermissionScalarFieldEnum]
+export type PermissionScalarFieldEnum = (typeof PermissionScalarFieldEnum)[keyof typeof PermissionScalarFieldEnum]
 
 
 export const RolePermissionScalarFieldEnum = {
@@ -141,6 +147,14 @@ export const RolePermissionScalarFieldEnum = {
 } as const
 
 export type RolePermissionScalarFieldEnum = (typeof RolePermissionScalarFieldEnum)[keyof typeof RolePermissionScalarFieldEnum]
+
+
+export const ProjectPermissionScalarFieldEnum = {
+  id: 'id',
+  permissionId: 'permissionId'
+} as const
+
+export type ProjectPermissionScalarFieldEnum = (typeof ProjectPermissionScalarFieldEnum)[keyof typeof ProjectPermissionScalarFieldEnum]
 
 
 export const SessionScalarFieldEnum = {
@@ -170,10 +184,48 @@ export const ProjectScalarFieldEnum = {
   name: 'name',
   description: 'description',
   isDelete: 'isDelete',
-  createdAt: 'createdAt'
+  isSpecial: 'isSpecial',
+  createdAt: 'createdAt',
+  status: 'status',
+  startDate: 'startDate',
+  targetDate: 'targetDate',
+  ownerId: 'ownerId',
+  goal: 'goal',
+  scope: 'scope',
+  successCriteria: 'successCriteria',
+  updatedAt: 'updatedAt',
+  globalMethodology: 'globalMethodology'
 } as const
 
 export type ProjectScalarFieldEnum = (typeof ProjectScalarFieldEnum)[keyof typeof ProjectScalarFieldEnum]
+
+
+export const MethodologyScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  name: 'name',
+  description: 'description',
+  type: 'type',
+  workflowMode: 'workflowMode',
+  maxActiveTasks: 'maxActiveTasks',
+  wipLimit: 'wipLimit',
+  iterationLengthDays: 'iterationLengthDays',
+  releaseCadenceDays: 'releaseCadenceDays',
+  estimationUnit: 'estimationUnit',
+  prioritizationMethod: 'prioritizationMethod',
+  planningCadence: 'planningCadence',
+  requireDueDate: 'requireDueDate',
+  requireDescription: 'requireDescription',
+  requireAcceptanceCriteria: 'requireAcceptanceCriteria',
+  requireEstimation: 'requireEstimation',
+  reviewRequired: 'reviewRequired',
+  approvalRequired: 'approvalRequired',
+  retrospectiveRequired: 'retrospectiveRequired',
+  allowIterationScopeChanges: 'allowIterationScopeChanges',
+  definitionOfDone: 'definitionOfDone'
+} as const
+
+export type MethodologyScalarFieldEnum = (typeof MethodologyScalarFieldEnum)[keyof typeof MethodologyScalarFieldEnum]
 
 
 export const ProjectMemberScalarFieldEnum = {
@@ -181,20 +233,11 @@ export const ProjectMemberScalarFieldEnum = {
   projectId: 'projectId',
   userId: 'userId',
   role: 'role',
-  permissionId: 'permissionId',
+  projectPermissionId: 'projectPermissionId',
   createdAt: 'createdAt'
 } as const
 
 export type ProjectMemberScalarFieldEnum = (typeof ProjectMemberScalarFieldEnum)[keyof typeof ProjectMemberScalarFieldEnum]
-
-
-export const PermissionScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  description: 'description'
-} as const
-
-export type PermissionScalarFieldEnum = (typeof PermissionScalarFieldEnum)[keyof typeof PermissionScalarFieldEnum]
 
 
 export const BoardScalarFieldEnum = {
@@ -203,10 +246,36 @@ export const BoardScalarFieldEnum = {
   projectId: 'projectId',
   description: 'description',
   isDelete: 'isDelete',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  useGlobalMethodology: 'useGlobalMethodology',
+  customMethodologyId: 'customMethodologyId'
 } as const
 
 export type BoardScalarFieldEnum = (typeof BoardScalarFieldEnum)[keyof typeof BoardScalarFieldEnum]
+
+
+export const BoardActivityScalarFieldEnum = {
+  id: 'id',
+  boardId: 'boardId',
+  actorId: 'actorId',
+  action: 'action',
+  details: 'details',
+  createdAt: 'createdAt'
+} as const
+
+export type BoardActivityScalarFieldEnum = (typeof BoardActivityScalarFieldEnum)[keyof typeof BoardActivityScalarFieldEnum]
+
+
+export const BoardMemberScalarFieldEnum = {
+  id: 'id',
+  boardId: 'boardId',
+  userId: 'userId',
+  role: 'role',
+  createdAt: 'createdAt'
+} as const
+
+export type BoardMemberScalarFieldEnum = (typeof BoardMemberScalarFieldEnum)[keyof typeof BoardMemberScalarFieldEnum]
 
 
 export const CycleScalarFieldEnum = {
@@ -214,7 +283,8 @@ export const CycleScalarFieldEnum = {
   title: 'title',
   position: 'position',
   status: 'status',
-  columns: 'columns',
+  startDate: 'startDate',
+  endDate: 'endDate',
   boardId: 'boardId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -223,12 +293,29 @@ export const CycleScalarFieldEnum = {
 export type CycleScalarFieldEnum = (typeof CycleScalarFieldEnum)[keyof typeof CycleScalarFieldEnum]
 
 
+export const WorkflowStageScalarFieldEnum = {
+  id: 'id',
+  boardId: 'boardId',
+  name: 'name',
+  position: 'position',
+  color: 'color',
+  isComplete: 'isComplete',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WorkflowStageScalarFieldEnum = (typeof WorkflowStageScalarFieldEnum)[keyof typeof WorkflowStageScalarFieldEnum]
+
+
 export const TaskScalarFieldEnum = {
   id: 'id',
   uuid: 'uuid',
   title: 'title',
   position: 'position',
   description: 'description',
+  estimate: 'estimate',
+  estimateUnit: 'estimateUnit',
+  acceptanceCriteria: 'acceptanceCriteria',
   isDelete: 'isDelete',
   priority: 'priority',
   censorId: 'censorId',
@@ -237,10 +324,37 @@ export const TaskScalarFieldEnum = {
   updatedAt: 'updatedAt',
   creatorId: 'creatorId',
   cycleId: 'cycleId',
+  workflowStageId: 'workflowStageId',
   boardId: 'boardId'
 } as const
 
 export type TaskScalarFieldEnum = (typeof TaskScalarFieldEnum)[keyof typeof TaskScalarFieldEnum]
+
+
+export const TaskContentScalarFieldEnum = {
+  id: 'id',
+  taskId: 'taskId',
+  type: 'type',
+  title: 'title',
+  content: 'content',
+  data: 'data',
+  position: 'position',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TaskContentScalarFieldEnum = (typeof TaskContentScalarFieldEnum)[keyof typeof TaskContentScalarFieldEnum]
+
+
+export const TaskMemberScalarFieldEnum = {
+  id: 'id',
+  taskId: 'taskId',
+  userId: 'userId',
+  role: 'role',
+  createdAt: 'createdAt'
+} as const
+
+export type TaskMemberScalarFieldEnum = (typeof TaskMemberScalarFieldEnum)[keyof typeof TaskMemberScalarFieldEnum]
 
 
 export const TagsScalarFieldEnum = {
@@ -280,26 +394,12 @@ export const FilesScalarFieldEnum = {
   provider: 'provider',
   createdAt: 'createdAt',
   sendById: 'sendById',
-  projectId: 'projectId',
-  taskId: 'taskId'
-} as const
-
-export type FilesScalarFieldEnum = (typeof FilesScalarFieldEnum)[keyof typeof FilesScalarFieldEnum]
-
-
-export const ImageAndVideoScalarFieldEnum = {
-  id: 'id',
-  mimeType: 'mimeType',
-  size: 'size',
-  storageKey: 'storageKey',
-  bucket: 'bucket',
-  provider: 'provider',
-  messageId: 'messageId',
-  sendById: 'sendById',
+  from: 'from',
+  fromId: 'fromId',
   projectId: 'projectId'
 } as const
 
-export type ImageAndVideoScalarFieldEnum = (typeof ImageAndVideoScalarFieldEnum)[keyof typeof ImageAndVideoScalarFieldEnum]
+export type FilesScalarFieldEnum = (typeof FilesScalarFieldEnum)[keyof typeof FilesScalarFieldEnum]
 
 
 export const AssigneedsScalarFieldEnum = {

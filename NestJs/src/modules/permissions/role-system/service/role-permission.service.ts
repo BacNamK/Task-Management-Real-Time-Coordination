@@ -48,7 +48,7 @@ export class RolePermissionService {
     await this.authorize(userId);
     const role = await prisma.role.findUnique({ where: { id: roleId } });
     if (!role) throw ExceptionHandler.notFound('ROLE_NOT_FOUND');
-    const permissions = await prisma.systemPermission.findMany({
+    const permissions = await prisma.permission.findMany({
       where: { id: { in: permissionIds } },
       select: { id: true },
     });
@@ -68,7 +68,7 @@ export class RolePermissionService {
     await this.authorize(userId);
     const [role, permission] = await Promise.all([
       prisma.role.findUnique({ where: { id: roleId }, select: { id: true } }),
-      prisma.systemPermission.findUnique({
+      prisma.permission.findUnique({
         where: { id: permissionId },
         select: { id: true },
       }),
@@ -95,3 +95,4 @@ export class RolePermissionService {
     return this.list(userId, roleId);
   }
 }
+

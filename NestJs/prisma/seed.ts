@@ -1,84 +1,95 @@
-// prisma/seed.ts
-import { prisma } from '../src/lib/prisma.Client.js';
+import { prisma } from '../src/infrastructure/database/prisma.client.js';
+
+const projectPermissions = [
+  { permissionKey: 'RESTRICTED', description: 'Quyền hạn chế' },
+  { permissionKey: 'READ', description: 'Quyền chỉ đọc' },
+  { permissionKey: 'EDIT', description: 'Quyền chỉnh sửa' },
+  { permissionKey: 'FULL_ACCESS', description: 'Toàn quyền' },
+];
+
+const systemPermissions = [
+  { permissionKey: 'user.read', description: 'Xem thông tin người dùng' },
+  { permissionKey: 'user.manage', description: 'Quản lý người dùng' },
+  { permissionKey: 'project.create', description: 'Tạo project' },
+  { permissionKey: 'project.update', description: 'Cập nhật project' },
+];
+
+const roles = [
+  { roleName: 'ADMIN', description: 'Quản trị viên' },
+  { roleName: 'MODER', description: 'Điều hành viên' },
+  { roleName: 'USER', description: 'Người dùng' },
+];
 
 async function main() {
   console.log('Đang khởi tạo dữ liệu mẫu...');
 
-  const permissions = [
-    { name: 'RESTRICTED', description: 'Quyền hạn chế' },
-    { name: 'READ', description: 'Quyền chỉ đọc' },
-    { name: 'EDIT', description: 'Quyền chỉnh sửa' },
-    { name: 'FULL_ACCESS', description: 'Toàn quyền' },
-  ];
+  for (const item of projectPermissions) {
+    const permission = await prisma.permission.upsert({
+      where: { permissionKey: item.permissionKey },
+      update: { description: item.description, scope: 'projects' },
+      create: { ...item, scope: 'projects' },
+    });
 
-  for (const permission of permissions) {
+    await prisma.projectPermission.upsert({
+      where: { permissionId: permission.id },
+      update: {},
+      create: { permissionId: permission.id },
+    });
+  }
+
+  for (const item of systemPermissions) {
     await prisma.permission.upsert({
-      where: { name: permission.name },
-      update: { description: permission.description },
-      create: permission,
+      where: { permissionKey: item.permissionKey },
+      update: { description: item.description, scope: 'systems' },
+      create: { ...item, scope: 'systems' },
     });
   }
 
-  const roles = [
-    { roleName: 'ADMIN', description: 'Quản trị viên' },
-    { roleName: 'MODER', description: 'Điều hành viên' },
-    { roleName: 'USER', description: 'Người dùng' },
-  ];
-
-  for (const role of roles) {
+  for (const item of roles) {
     await prisma.role.upsert({
-      where: { roleName: role.roleName },
-      update: { description: role.description, isSystem: true },
-      create: { ...role, isSystem: true },
+      where: { roleName: item.roleName },
+      update: { description: item.description, isSystem: true },
+      create: { ...item, isSystem: true },
     });
   }
 
-  const systemPermissions = [
-    { permissionKey: 'user.read', description: 'Xem thông tin người dùng' },
-    { permissionKey: 'user.manage', description: 'Quản lý người dùng' },
-    { permissionKey: 'project.create', description: 'Tạo project' },
-    { permissionKey: 'project.update', description: 'Cập nhật project' },
-  ];
-
-  for (const permission of systemPermissions) {
-    await prisma.systemPermission.upsert({
-      where: { permissionKey: permission.permissionKey },
-      update: { description: permission.description },
-      create: permission,
-    });
-  }
-
-  const rolePermissions: Record<string, string[]> = {
+  const grants: Record<string, string[]> = {
     ADMIN: systemPermissions.map(({ permissionKey }) => permissionKey),
     MODER: ['user.read', 'project.create', 'project.update'],
     USER: ['project.update'],
   };
 
-  for (const [roleName, permissionKeys] of Object.entries(rolePermissions)) {
+  for (const [roleName, permissionKeys] of Object.entries(grants)) {
     const role = await prisma.role.findUniqueOrThrow({ where: { roleName } });
-    for (const permissionKey of permissionKeys) {
-      const permission = await prisma.systemPermission.findUniqueOrThrow({
-        where: { permissionKey },
-      });
-      await prisma.rolePermission.upsert({
-        where: {
-          roleId_permissionId: { roleId: role.id, permissionId: permission.id },
-        },
-        update: {},
-        create: { roleId: role.id, permissionId: permission.id },
-      });
-    }
+    const permissions = await prisma.permission.findMany({
+      where: {
+        permissionKey: { in: permissionKeys },
+        scope: 'systems',
+      },
+      select: { id: true },
+    });
+
+    await prisma.$transaction([
+      ...permissions.map(({ id: permissionId }) =>
+        prisma.rolePermission.upsert({
+          where: {
+            roleId_permissionId: { roleId: role.id, permissionId },
+          },
+          update: {},
+          create: { roleId: role.id, permissionId },
+        }),
+      ),
+    ]);
   }
 
-  console.log('Quyền mẫu đã được tạo:', permissions.map(({ name }) => name));
-  console.log('Vai trò mẫu đã được tạo:', roles.map(({ roleName }) => roleName));
+  console.log('Đã seed permission, project_permission, role và role_permission.');
 }
+
 main()
-  .then(async () => {
-    await prisma.$disconnect();
+  .catch((error: unknown) => {
+    console.error(error);
+    process.exitCode = 1;
   })
-  .catch(async (e) => {
-    console.error(e);
+  .finally(async () => {
     await prisma.$disconnect();
-    process.exit(1);
   });

@@ -197,14 +197,14 @@ export type RolePermissionWhereInput = {
   roleId?: Prisma.IntFilter<"RolePermission"> | number
   permissionId?: Prisma.IntFilter<"RolePermission"> | number
   role?: Prisma.XOR<Prisma.RoleScalarRelationFilter, Prisma.RoleWhereInput>
-  permission?: Prisma.XOR<Prisma.SystemPermissionScalarRelationFilter, Prisma.SystemPermissionWhereInput>
+  permission?: Prisma.XOR<Prisma.PermissionScalarRelationFilter, Prisma.PermissionWhereInput>
 }
 
 export type RolePermissionOrderByWithRelationInput = {
   roleId?: Prisma.SortOrder
   permissionId?: Prisma.SortOrder
   role?: Prisma.RoleOrderByWithRelationInput
-  permission?: Prisma.SystemPermissionOrderByWithRelationInput
+  permission?: Prisma.PermissionOrderByWithRelationInput
 }
 
 export type RolePermissionWhereUniqueInput = Prisma.AtLeast<{
@@ -215,7 +215,7 @@ export type RolePermissionWhereUniqueInput = Prisma.AtLeast<{
   roleId?: Prisma.IntFilter<"RolePermission"> | number
   permissionId?: Prisma.IntFilter<"RolePermission"> | number
   role?: Prisma.XOR<Prisma.RoleScalarRelationFilter, Prisma.RoleWhereInput>
-  permission?: Prisma.XOR<Prisma.SystemPermissionScalarRelationFilter, Prisma.SystemPermissionWhereInput>
+  permission?: Prisma.XOR<Prisma.PermissionScalarRelationFilter, Prisma.PermissionWhereInput>
 }, "roleId_permissionId">
 
 export type RolePermissionOrderByWithAggregationInput = {
@@ -238,7 +238,7 @@ export type RolePermissionScalarWhereWithAggregatesInput = {
 
 export type RolePermissionCreateInput = {
   role: Prisma.RoleCreateNestedOneWithoutRolePermissionsInput
-  permission: Prisma.SystemPermissionCreateNestedOneWithoutRolePermissionsInput
+  permission: Prisma.PermissionCreateNestedOneWithoutRolePermissionsInput
 }
 
 export type RolePermissionUncheckedCreateInput = {
@@ -248,7 +248,7 @@ export type RolePermissionUncheckedCreateInput = {
 
 export type RolePermissionUpdateInput = {
   role?: Prisma.RoleUpdateOneRequiredWithoutRolePermissionsNestedInput
-  permission?: Prisma.SystemPermissionUpdateOneRequiredWithoutRolePermissionsNestedInput
+  permission?: Prisma.PermissionUpdateOneRequiredWithoutRolePermissionsNestedInput
 }
 
 export type RolePermissionUncheckedUpdateInput = {
@@ -395,7 +395,7 @@ export type RolePermissionUncheckedUpdateManyWithoutPermissionNestedInput = {
 }
 
 export type RolePermissionCreateWithoutRoleInput = {
-  permission: Prisma.SystemPermissionCreateNestedOneWithoutRolePermissionsInput
+  permission: Prisma.PermissionCreateNestedOneWithoutRolePermissionsInput
 }
 
 export type RolePermissionUncheckedCreateWithoutRoleInput = {
@@ -475,7 +475,7 @@ export type RolePermissionCreateManyRoleInput = {
 }
 
 export type RolePermissionUpdateWithoutRoleInput = {
-  permission?: Prisma.SystemPermissionUpdateOneRequiredWithoutRolePermissionsNestedInput
+  permission?: Prisma.PermissionUpdateOneRequiredWithoutRolePermissionsNestedInput
 }
 
 export type RolePermissionUncheckedUpdateWithoutRoleInput = {
@@ -508,21 +508,21 @@ export type RolePermissionSelect<ExtArgs extends runtime.Types.Extensions.Intern
   roleId?: boolean
   permissionId?: boolean
   role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
-  permission?: boolean | Prisma.SystemPermissionDefaultArgs<ExtArgs>
+  permission?: boolean | Prisma.PermissionDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["rolePermission"]>
 
 export type RolePermissionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   roleId?: boolean
   permissionId?: boolean
   role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
-  permission?: boolean | Prisma.SystemPermissionDefaultArgs<ExtArgs>
+  permission?: boolean | Prisma.PermissionDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["rolePermission"]>
 
 export type RolePermissionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   roleId?: boolean
   permissionId?: boolean
   role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
-  permission?: boolean | Prisma.SystemPermissionDefaultArgs<ExtArgs>
+  permission?: boolean | Prisma.PermissionDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["rolePermission"]>
 
 export type RolePermissionSelectScalar = {
@@ -533,22 +533,22 @@ export type RolePermissionSelectScalar = {
 export type RolePermissionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"roleId" | "permissionId", ExtArgs["result"]["rolePermission"]>
 export type RolePermissionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
-  permission?: boolean | Prisma.SystemPermissionDefaultArgs<ExtArgs>
+  permission?: boolean | Prisma.PermissionDefaultArgs<ExtArgs>
 }
 export type RolePermissionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
-  permission?: boolean | Prisma.SystemPermissionDefaultArgs<ExtArgs>
+  permission?: boolean | Prisma.PermissionDefaultArgs<ExtArgs>
 }
 export type RolePermissionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   role?: boolean | Prisma.RoleDefaultArgs<ExtArgs>
-  permission?: boolean | Prisma.SystemPermissionDefaultArgs<ExtArgs>
+  permission?: boolean | Prisma.PermissionDefaultArgs<ExtArgs>
 }
 
 export type $RolePermissionPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "RolePermission"
   objects: {
     role: Prisma.$RolePayload<ExtArgs>
-    permission: Prisma.$SystemPermissionPayload<ExtArgs>
+    permission: Prisma.$PermissionPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     roleId: number
@@ -948,7 +948,7 @@ readonly fields: RolePermissionFieldRefs;
 export interface Prisma__RolePermissionClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   role<T extends Prisma.RoleDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RoleDefaultArgs<ExtArgs>>): Prisma.Prisma__RoleClient<runtime.Types.Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  permission<T extends Prisma.SystemPermissionDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SystemPermissionDefaultArgs<ExtArgs>>): Prisma.Prisma__SystemPermissionClient<runtime.Types.Result.GetResult<Prisma.$SystemPermissionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  permission<T extends Prisma.PermissionDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PermissionDefaultArgs<ExtArgs>>): Prisma.Prisma__PermissionClient<runtime.Types.Result.GetResult<Prisma.$PermissionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

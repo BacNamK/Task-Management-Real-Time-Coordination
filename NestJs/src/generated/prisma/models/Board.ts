@@ -29,11 +29,13 @@ export type AggregateBoard = {
 export type BoardAvgAggregateOutputType = {
   id: number | null
   projectId: number | null
+  customMethodologyId: number | null
 }
 
 export type BoardSumAggregateOutputType = {
   id: bigint | null
   projectId: bigint | null
+  customMethodologyId: bigint | null
 }
 
 export type BoardMinAggregateOutputType = {
@@ -43,6 +45,9 @@ export type BoardMinAggregateOutputType = {
   description: string | null
   isDelete: boolean | null
   createdAt: Date | null
+  updatedAt: Date | null
+  useGlobalMethodology: boolean | null
+  customMethodologyId: bigint | null
 }
 
 export type BoardMaxAggregateOutputType = {
@@ -52,6 +57,9 @@ export type BoardMaxAggregateOutputType = {
   description: string | null
   isDelete: boolean | null
   createdAt: Date | null
+  updatedAt: Date | null
+  useGlobalMethodology: boolean | null
+  customMethodologyId: bigint | null
 }
 
 export type BoardCountAggregateOutputType = {
@@ -61,6 +69,9 @@ export type BoardCountAggregateOutputType = {
   description: number
   isDelete: number
   createdAt: number
+  updatedAt: number
+  useGlobalMethodology: number
+  customMethodologyId: number
   _all: number
 }
 
@@ -68,11 +79,13 @@ export type BoardCountAggregateOutputType = {
 export type BoardAvgAggregateInputType = {
   id?: true
   projectId?: true
+  customMethodologyId?: true
 }
 
 export type BoardSumAggregateInputType = {
   id?: true
   projectId?: true
+  customMethodologyId?: true
 }
 
 export type BoardMinAggregateInputType = {
@@ -82,6 +95,9 @@ export type BoardMinAggregateInputType = {
   description?: true
   isDelete?: true
   createdAt?: true
+  updatedAt?: true
+  useGlobalMethodology?: true
+  customMethodologyId?: true
 }
 
 export type BoardMaxAggregateInputType = {
@@ -91,6 +107,9 @@ export type BoardMaxAggregateInputType = {
   description?: true
   isDelete?: true
   createdAt?: true
+  updatedAt?: true
+  useGlobalMethodology?: true
+  customMethodologyId?: true
 }
 
 export type BoardCountAggregateInputType = {
@@ -100,6 +119,9 @@ export type BoardCountAggregateInputType = {
   description?: true
   isDelete?: true
   createdAt?: true
+  updatedAt?: true
+  useGlobalMethodology?: true
+  customMethodologyId?: true
   _all?: true
 }
 
@@ -196,6 +218,9 @@ export type BoardGroupByOutputType = {
   description: string | null
   isDelete: boolean
   createdAt: Date
+  updatedAt: Date
+  useGlobalMethodology: boolean
+  customMethodologyId: bigint | null
   _count: BoardCountAggregateOutputType | null
   _avg: BoardAvgAggregateOutputType | null
   _sum: BoardSumAggregateOutputType | null
@@ -228,9 +253,16 @@ export type BoardWhereInput = {
   description?: Prisma.StringNullableFilter<"Board"> | string | null
   isDelete?: Prisma.BoolFilter<"Board"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Board"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Board"> | Date | string
+  useGlobalMethodology?: Prisma.BoolFilter<"Board"> | boolean
+  customMethodologyId?: Prisma.BigIntNullableFilter<"Board"> | bigint | number | null
   project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.projectWhereInput>
+  customMethodology?: Prisma.XOR<Prisma.MethodologyNullableScalarRelationFilter, Prisma.MethodologyWhereInput> | null
+  members?: Prisma.BoardMemberListRelationFilter
   tasks?: Prisma.TaskListRelationFilter
   cycles?: Prisma.CycleListRelationFilter
+  activities?: Prisma.BoardActivityListRelationFilter
+  workflowStages?: Prisma.WorkflowStageListRelationFilter
 }
 
 export type BoardOrderByWithRelationInput = {
@@ -240,9 +272,16 @@ export type BoardOrderByWithRelationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   isDelete?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  useGlobalMethodology?: Prisma.SortOrder
+  customMethodologyId?: Prisma.SortOrderInput | Prisma.SortOrder
   project?: Prisma.projectOrderByWithRelationInput
+  customMethodology?: Prisma.MethodologyOrderByWithRelationInput
+  members?: Prisma.BoardMemberOrderByRelationAggregateInput
   tasks?: Prisma.TaskOrderByRelationAggregateInput
   cycles?: Prisma.CycleOrderByRelationAggregateInput
+  activities?: Prisma.BoardActivityOrderByRelationAggregateInput
+  workflowStages?: Prisma.WorkflowStageOrderByRelationAggregateInput
 }
 
 export type BoardWhereUniqueInput = Prisma.AtLeast<{
@@ -255,9 +294,16 @@ export type BoardWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringNullableFilter<"Board"> | string | null
   isDelete?: Prisma.BoolFilter<"Board"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Board"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Board"> | Date | string
+  useGlobalMethodology?: Prisma.BoolFilter<"Board"> | boolean
+  customMethodologyId?: Prisma.BigIntNullableFilter<"Board"> | bigint | number | null
   project?: Prisma.XOR<Prisma.ProjectScalarRelationFilter, Prisma.projectWhereInput>
+  customMethodology?: Prisma.XOR<Prisma.MethodologyNullableScalarRelationFilter, Prisma.MethodologyWhereInput> | null
+  members?: Prisma.BoardMemberListRelationFilter
   tasks?: Prisma.TaskListRelationFilter
   cycles?: Prisma.CycleListRelationFilter
+  activities?: Prisma.BoardActivityListRelationFilter
+  workflowStages?: Prisma.WorkflowStageListRelationFilter
 }, "id">
 
 export type BoardOrderByWithAggregationInput = {
@@ -267,6 +313,9 @@ export type BoardOrderByWithAggregationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   isDelete?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  useGlobalMethodology?: Prisma.SortOrder
+  customMethodologyId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.BoardCountOrderByAggregateInput
   _avg?: Prisma.BoardAvgOrderByAggregateInput
   _max?: Prisma.BoardMaxOrderByAggregateInput
@@ -284,6 +333,9 @@ export type BoardScalarWhereWithAggregatesInput = {
   description?: Prisma.StringNullableWithAggregatesFilter<"Board"> | string | null
   isDelete?: Prisma.BoolWithAggregatesFilter<"Board"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Board"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Board"> | Date | string
+  useGlobalMethodology?: Prisma.BoolWithAggregatesFilter<"Board"> | boolean
+  customMethodologyId?: Prisma.BigIntNullableWithAggregatesFilter<"Board"> | bigint | number | null
 }
 
 export type BoardCreateInput = {
@@ -292,9 +344,15 @@ export type BoardCreateInput = {
   description?: string | null
   isDelete?: boolean
   createdAt?: Date | string
+  updatedAt?: Date | string
+  useGlobalMethodology?: boolean
   project: Prisma.projectCreateNestedOneWithoutBoardsInput
+  customMethodology?: Prisma.MethodologyCreateNestedOneWithoutCustomBoardsInput
+  members?: Prisma.BoardMemberCreateNestedManyWithoutBoardInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBoardInput
   cycles?: Prisma.CycleCreateNestedManyWithoutBoardInput
+  activities?: Prisma.BoardActivityCreateNestedManyWithoutBoardInput
+  workflowStages?: Prisma.WorkflowStageCreateNestedManyWithoutBoardInput
 }
 
 export type BoardUncheckedCreateInput = {
@@ -304,8 +362,14 @@ export type BoardUncheckedCreateInput = {
   description?: string | null
   isDelete?: boolean
   createdAt?: Date | string
+  updatedAt?: Date | string
+  useGlobalMethodology?: boolean
+  customMethodologyId?: bigint | number | null
+  members?: Prisma.BoardMemberUncheckedCreateNestedManyWithoutBoardInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBoardInput
   cycles?: Prisma.CycleUncheckedCreateNestedManyWithoutBoardInput
+  activities?: Prisma.BoardActivityUncheckedCreateNestedManyWithoutBoardInput
+  workflowStages?: Prisma.WorkflowStageUncheckedCreateNestedManyWithoutBoardInput
 }
 
 export type BoardUpdateInput = {
@@ -314,9 +378,15 @@ export type BoardUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  useGlobalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
   project?: Prisma.projectUpdateOneRequiredWithoutBoardsNestedInput
+  customMethodology?: Prisma.MethodologyUpdateOneWithoutCustomBoardsNestedInput
+  members?: Prisma.BoardMemberUpdateManyWithoutBoardNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBoardNestedInput
   cycles?: Prisma.CycleUpdateManyWithoutBoardNestedInput
+  activities?: Prisma.BoardActivityUpdateManyWithoutBoardNestedInput
+  workflowStages?: Prisma.WorkflowStageUpdateManyWithoutBoardNestedInput
 }
 
 export type BoardUncheckedUpdateInput = {
@@ -326,8 +396,14 @@ export type BoardUncheckedUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  useGlobalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  customMethodologyId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  members?: Prisma.BoardMemberUncheckedUpdateManyWithoutBoardNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBoardNestedInput
   cycles?: Prisma.CycleUncheckedUpdateManyWithoutBoardNestedInput
+  activities?: Prisma.BoardActivityUncheckedUpdateManyWithoutBoardNestedInput
+  workflowStages?: Prisma.WorkflowStageUncheckedUpdateManyWithoutBoardNestedInput
 }
 
 export type BoardCreateManyInput = {
@@ -337,6 +413,9 @@ export type BoardCreateManyInput = {
   description?: string | null
   isDelete?: boolean
   createdAt?: Date | string
+  updatedAt?: Date | string
+  useGlobalMethodology?: boolean
+  customMethodologyId?: bigint | number | null
 }
 
 export type BoardUpdateManyMutationInput = {
@@ -345,6 +424,8 @@ export type BoardUpdateManyMutationInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  useGlobalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type BoardUncheckedUpdateManyInput = {
@@ -354,6 +435,9 @@ export type BoardUncheckedUpdateManyInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  useGlobalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  customMethodologyId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
 }
 
 export type BoardListRelationFilter = {
@@ -373,11 +457,15 @@ export type BoardCountOrderByAggregateInput = {
   description?: Prisma.SortOrder
   isDelete?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  useGlobalMethodology?: Prisma.SortOrder
+  customMethodologyId?: Prisma.SortOrder
 }
 
 export type BoardAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
+  customMethodologyId?: Prisma.SortOrder
 }
 
 export type BoardMaxOrderByAggregateInput = {
@@ -387,6 +475,9 @@ export type BoardMaxOrderByAggregateInput = {
   description?: Prisma.SortOrder
   isDelete?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  useGlobalMethodology?: Prisma.SortOrder
+  customMethodologyId?: Prisma.SortOrder
 }
 
 export type BoardMinOrderByAggregateInput = {
@@ -396,11 +487,15 @@ export type BoardMinOrderByAggregateInput = {
   description?: Prisma.SortOrder
   isDelete?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  useGlobalMethodology?: Prisma.SortOrder
+  customMethodologyId?: Prisma.SortOrder
 }
 
 export type BoardSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
+  customMethodologyId?: Prisma.SortOrder
 }
 
 export type BoardScalarRelationFilter = {
@@ -450,6 +545,76 @@ export type BoardUncheckedUpdateManyWithoutProjectNestedInput = {
   deleteMany?: Prisma.BoardScalarWhereInput | Prisma.BoardScalarWhereInput[]
 }
 
+export type BoardCreateNestedManyWithoutCustomMethodologyInput = {
+  create?: Prisma.XOR<Prisma.BoardCreateWithoutCustomMethodologyInput, Prisma.BoardUncheckedCreateWithoutCustomMethodologyInput> | Prisma.BoardCreateWithoutCustomMethodologyInput[] | Prisma.BoardUncheckedCreateWithoutCustomMethodologyInput[]
+  connectOrCreate?: Prisma.BoardCreateOrConnectWithoutCustomMethodologyInput | Prisma.BoardCreateOrConnectWithoutCustomMethodologyInput[]
+  createMany?: Prisma.BoardCreateManyCustomMethodologyInputEnvelope
+  connect?: Prisma.BoardWhereUniqueInput | Prisma.BoardWhereUniqueInput[]
+}
+
+export type BoardUncheckedCreateNestedManyWithoutCustomMethodologyInput = {
+  create?: Prisma.XOR<Prisma.BoardCreateWithoutCustomMethodologyInput, Prisma.BoardUncheckedCreateWithoutCustomMethodologyInput> | Prisma.BoardCreateWithoutCustomMethodologyInput[] | Prisma.BoardUncheckedCreateWithoutCustomMethodologyInput[]
+  connectOrCreate?: Prisma.BoardCreateOrConnectWithoutCustomMethodologyInput | Prisma.BoardCreateOrConnectWithoutCustomMethodologyInput[]
+  createMany?: Prisma.BoardCreateManyCustomMethodologyInputEnvelope
+  connect?: Prisma.BoardWhereUniqueInput | Prisma.BoardWhereUniqueInput[]
+}
+
+export type BoardUpdateManyWithoutCustomMethodologyNestedInput = {
+  create?: Prisma.XOR<Prisma.BoardCreateWithoutCustomMethodologyInput, Prisma.BoardUncheckedCreateWithoutCustomMethodologyInput> | Prisma.BoardCreateWithoutCustomMethodologyInput[] | Prisma.BoardUncheckedCreateWithoutCustomMethodologyInput[]
+  connectOrCreate?: Prisma.BoardCreateOrConnectWithoutCustomMethodologyInput | Prisma.BoardCreateOrConnectWithoutCustomMethodologyInput[]
+  upsert?: Prisma.BoardUpsertWithWhereUniqueWithoutCustomMethodologyInput | Prisma.BoardUpsertWithWhereUniqueWithoutCustomMethodologyInput[]
+  createMany?: Prisma.BoardCreateManyCustomMethodologyInputEnvelope
+  set?: Prisma.BoardWhereUniqueInput | Prisma.BoardWhereUniqueInput[]
+  disconnect?: Prisma.BoardWhereUniqueInput | Prisma.BoardWhereUniqueInput[]
+  delete?: Prisma.BoardWhereUniqueInput | Prisma.BoardWhereUniqueInput[]
+  connect?: Prisma.BoardWhereUniqueInput | Prisma.BoardWhereUniqueInput[]
+  update?: Prisma.BoardUpdateWithWhereUniqueWithoutCustomMethodologyInput | Prisma.BoardUpdateWithWhereUniqueWithoutCustomMethodologyInput[]
+  updateMany?: Prisma.BoardUpdateManyWithWhereWithoutCustomMethodologyInput | Prisma.BoardUpdateManyWithWhereWithoutCustomMethodologyInput[]
+  deleteMany?: Prisma.BoardScalarWhereInput | Prisma.BoardScalarWhereInput[]
+}
+
+export type BoardUncheckedUpdateManyWithoutCustomMethodologyNestedInput = {
+  create?: Prisma.XOR<Prisma.BoardCreateWithoutCustomMethodologyInput, Prisma.BoardUncheckedCreateWithoutCustomMethodologyInput> | Prisma.BoardCreateWithoutCustomMethodologyInput[] | Prisma.BoardUncheckedCreateWithoutCustomMethodologyInput[]
+  connectOrCreate?: Prisma.BoardCreateOrConnectWithoutCustomMethodologyInput | Prisma.BoardCreateOrConnectWithoutCustomMethodologyInput[]
+  upsert?: Prisma.BoardUpsertWithWhereUniqueWithoutCustomMethodologyInput | Prisma.BoardUpsertWithWhereUniqueWithoutCustomMethodologyInput[]
+  createMany?: Prisma.BoardCreateManyCustomMethodologyInputEnvelope
+  set?: Prisma.BoardWhereUniqueInput | Prisma.BoardWhereUniqueInput[]
+  disconnect?: Prisma.BoardWhereUniqueInput | Prisma.BoardWhereUniqueInput[]
+  delete?: Prisma.BoardWhereUniqueInput | Prisma.BoardWhereUniqueInput[]
+  connect?: Prisma.BoardWhereUniqueInput | Prisma.BoardWhereUniqueInput[]
+  update?: Prisma.BoardUpdateWithWhereUniqueWithoutCustomMethodologyInput | Prisma.BoardUpdateWithWhereUniqueWithoutCustomMethodologyInput[]
+  updateMany?: Prisma.BoardUpdateManyWithWhereWithoutCustomMethodologyInput | Prisma.BoardUpdateManyWithWhereWithoutCustomMethodologyInput[]
+  deleteMany?: Prisma.BoardScalarWhereInput | Prisma.BoardScalarWhereInput[]
+}
+
+export type BoardCreateNestedOneWithoutActivitiesInput = {
+  create?: Prisma.XOR<Prisma.BoardCreateWithoutActivitiesInput, Prisma.BoardUncheckedCreateWithoutActivitiesInput>
+  connectOrCreate?: Prisma.BoardCreateOrConnectWithoutActivitiesInput
+  connect?: Prisma.BoardWhereUniqueInput
+}
+
+export type BoardUpdateOneRequiredWithoutActivitiesNestedInput = {
+  create?: Prisma.XOR<Prisma.BoardCreateWithoutActivitiesInput, Prisma.BoardUncheckedCreateWithoutActivitiesInput>
+  connectOrCreate?: Prisma.BoardCreateOrConnectWithoutActivitiesInput
+  upsert?: Prisma.BoardUpsertWithoutActivitiesInput
+  connect?: Prisma.BoardWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BoardUpdateToOneWithWhereWithoutActivitiesInput, Prisma.BoardUpdateWithoutActivitiesInput>, Prisma.BoardUncheckedUpdateWithoutActivitiesInput>
+}
+
+export type BoardCreateNestedOneWithoutMembersInput = {
+  create?: Prisma.XOR<Prisma.BoardCreateWithoutMembersInput, Prisma.BoardUncheckedCreateWithoutMembersInput>
+  connectOrCreate?: Prisma.BoardCreateOrConnectWithoutMembersInput
+  connect?: Prisma.BoardWhereUniqueInput
+}
+
+export type BoardUpdateOneRequiredWithoutMembersNestedInput = {
+  create?: Prisma.XOR<Prisma.BoardCreateWithoutMembersInput, Prisma.BoardUncheckedCreateWithoutMembersInput>
+  connectOrCreate?: Prisma.BoardCreateOrConnectWithoutMembersInput
+  upsert?: Prisma.BoardUpsertWithoutMembersInput
+  connect?: Prisma.BoardWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BoardUpdateToOneWithWhereWithoutMembersInput, Prisma.BoardUpdateWithoutMembersInput>, Prisma.BoardUncheckedUpdateWithoutMembersInput>
+}
+
 export type BoardCreateNestedOneWithoutCyclesInput = {
   create?: Prisma.XOR<Prisma.BoardCreateWithoutCyclesInput, Prisma.BoardUncheckedCreateWithoutCyclesInput>
   connectOrCreate?: Prisma.BoardCreateOrConnectWithoutCyclesInput
@@ -462,6 +627,20 @@ export type BoardUpdateOneRequiredWithoutCyclesNestedInput = {
   upsert?: Prisma.BoardUpsertWithoutCyclesInput
   connect?: Prisma.BoardWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.BoardUpdateToOneWithWhereWithoutCyclesInput, Prisma.BoardUpdateWithoutCyclesInput>, Prisma.BoardUncheckedUpdateWithoutCyclesInput>
+}
+
+export type BoardCreateNestedOneWithoutWorkflowStagesInput = {
+  create?: Prisma.XOR<Prisma.BoardCreateWithoutWorkflowStagesInput, Prisma.BoardUncheckedCreateWithoutWorkflowStagesInput>
+  connectOrCreate?: Prisma.BoardCreateOrConnectWithoutWorkflowStagesInput
+  connect?: Prisma.BoardWhereUniqueInput
+}
+
+export type BoardUpdateOneRequiredWithoutWorkflowStagesNestedInput = {
+  create?: Prisma.XOR<Prisma.BoardCreateWithoutWorkflowStagesInput, Prisma.BoardUncheckedCreateWithoutWorkflowStagesInput>
+  connectOrCreate?: Prisma.BoardCreateOrConnectWithoutWorkflowStagesInput
+  upsert?: Prisma.BoardUpsertWithoutWorkflowStagesInput
+  connect?: Prisma.BoardWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BoardUpdateToOneWithWhereWithoutWorkflowStagesInput, Prisma.BoardUpdateWithoutWorkflowStagesInput>, Prisma.BoardUncheckedUpdateWithoutWorkflowStagesInput>
 }
 
 export type BoardCreateNestedOneWithoutTasksInput = {
@@ -484,8 +663,14 @@ export type BoardCreateWithoutProjectInput = {
   description?: string | null
   isDelete?: boolean
   createdAt?: Date | string
+  updatedAt?: Date | string
+  useGlobalMethodology?: boolean
+  customMethodology?: Prisma.MethodologyCreateNestedOneWithoutCustomBoardsInput
+  members?: Prisma.BoardMemberCreateNestedManyWithoutBoardInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBoardInput
   cycles?: Prisma.CycleCreateNestedManyWithoutBoardInput
+  activities?: Prisma.BoardActivityCreateNestedManyWithoutBoardInput
+  workflowStages?: Prisma.WorkflowStageCreateNestedManyWithoutBoardInput
 }
 
 export type BoardUncheckedCreateWithoutProjectInput = {
@@ -494,8 +679,14 @@ export type BoardUncheckedCreateWithoutProjectInput = {
   description?: string | null
   isDelete?: boolean
   createdAt?: Date | string
+  updatedAt?: Date | string
+  useGlobalMethodology?: boolean
+  customMethodologyId?: bigint | number | null
+  members?: Prisma.BoardMemberUncheckedCreateNestedManyWithoutBoardInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBoardInput
   cycles?: Prisma.CycleUncheckedCreateNestedManyWithoutBoardInput
+  activities?: Prisma.BoardActivityUncheckedCreateNestedManyWithoutBoardInput
+  workflowStages?: Prisma.WorkflowStageUncheckedCreateNestedManyWithoutBoardInput
 }
 
 export type BoardCreateOrConnectWithoutProjectInput = {
@@ -534,6 +725,227 @@ export type BoardScalarWhereInput = {
   description?: Prisma.StringNullableFilter<"Board"> | string | null
   isDelete?: Prisma.BoolFilter<"Board"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Board"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Board"> | Date | string
+  useGlobalMethodology?: Prisma.BoolFilter<"Board"> | boolean
+  customMethodologyId?: Prisma.BigIntNullableFilter<"Board"> | bigint | number | null
+}
+
+export type BoardCreateWithoutCustomMethodologyInput = {
+  id?: bigint | number
+  title: string
+  description?: string | null
+  isDelete?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  useGlobalMethodology?: boolean
+  project: Prisma.projectCreateNestedOneWithoutBoardsInput
+  members?: Prisma.BoardMemberCreateNestedManyWithoutBoardInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutBoardInput
+  cycles?: Prisma.CycleCreateNestedManyWithoutBoardInput
+  activities?: Prisma.BoardActivityCreateNestedManyWithoutBoardInput
+  workflowStages?: Prisma.WorkflowStageCreateNestedManyWithoutBoardInput
+}
+
+export type BoardUncheckedCreateWithoutCustomMethodologyInput = {
+  id?: bigint | number
+  title: string
+  projectId: bigint | number
+  description?: string | null
+  isDelete?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  useGlobalMethodology?: boolean
+  members?: Prisma.BoardMemberUncheckedCreateNestedManyWithoutBoardInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBoardInput
+  cycles?: Prisma.CycleUncheckedCreateNestedManyWithoutBoardInput
+  activities?: Prisma.BoardActivityUncheckedCreateNestedManyWithoutBoardInput
+  workflowStages?: Prisma.WorkflowStageUncheckedCreateNestedManyWithoutBoardInput
+}
+
+export type BoardCreateOrConnectWithoutCustomMethodologyInput = {
+  where: Prisma.BoardWhereUniqueInput
+  create: Prisma.XOR<Prisma.BoardCreateWithoutCustomMethodologyInput, Prisma.BoardUncheckedCreateWithoutCustomMethodologyInput>
+}
+
+export type BoardCreateManyCustomMethodologyInputEnvelope = {
+  data: Prisma.BoardCreateManyCustomMethodologyInput | Prisma.BoardCreateManyCustomMethodologyInput[]
+  skipDuplicates?: boolean
+}
+
+export type BoardUpsertWithWhereUniqueWithoutCustomMethodologyInput = {
+  where: Prisma.BoardWhereUniqueInput
+  update: Prisma.XOR<Prisma.BoardUpdateWithoutCustomMethodologyInput, Prisma.BoardUncheckedUpdateWithoutCustomMethodologyInput>
+  create: Prisma.XOR<Prisma.BoardCreateWithoutCustomMethodologyInput, Prisma.BoardUncheckedCreateWithoutCustomMethodologyInput>
+}
+
+export type BoardUpdateWithWhereUniqueWithoutCustomMethodologyInput = {
+  where: Prisma.BoardWhereUniqueInput
+  data: Prisma.XOR<Prisma.BoardUpdateWithoutCustomMethodologyInput, Prisma.BoardUncheckedUpdateWithoutCustomMethodologyInput>
+}
+
+export type BoardUpdateManyWithWhereWithoutCustomMethodologyInput = {
+  where: Prisma.BoardScalarWhereInput
+  data: Prisma.XOR<Prisma.BoardUpdateManyMutationInput, Prisma.BoardUncheckedUpdateManyWithoutCustomMethodologyInput>
+}
+
+export type BoardCreateWithoutActivitiesInput = {
+  id?: bigint | number
+  title: string
+  description?: string | null
+  isDelete?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  useGlobalMethodology?: boolean
+  project: Prisma.projectCreateNestedOneWithoutBoardsInput
+  customMethodology?: Prisma.MethodologyCreateNestedOneWithoutCustomBoardsInput
+  members?: Prisma.BoardMemberCreateNestedManyWithoutBoardInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutBoardInput
+  cycles?: Prisma.CycleCreateNestedManyWithoutBoardInput
+  workflowStages?: Prisma.WorkflowStageCreateNestedManyWithoutBoardInput
+}
+
+export type BoardUncheckedCreateWithoutActivitiesInput = {
+  id?: bigint | number
+  title: string
+  projectId: bigint | number
+  description?: string | null
+  isDelete?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  useGlobalMethodology?: boolean
+  customMethodologyId?: bigint | number | null
+  members?: Prisma.BoardMemberUncheckedCreateNestedManyWithoutBoardInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBoardInput
+  cycles?: Prisma.CycleUncheckedCreateNestedManyWithoutBoardInput
+  workflowStages?: Prisma.WorkflowStageUncheckedCreateNestedManyWithoutBoardInput
+}
+
+export type BoardCreateOrConnectWithoutActivitiesInput = {
+  where: Prisma.BoardWhereUniqueInput
+  create: Prisma.XOR<Prisma.BoardCreateWithoutActivitiesInput, Prisma.BoardUncheckedCreateWithoutActivitiesInput>
+}
+
+export type BoardUpsertWithoutActivitiesInput = {
+  update: Prisma.XOR<Prisma.BoardUpdateWithoutActivitiesInput, Prisma.BoardUncheckedUpdateWithoutActivitiesInput>
+  create: Prisma.XOR<Prisma.BoardCreateWithoutActivitiesInput, Prisma.BoardUncheckedCreateWithoutActivitiesInput>
+  where?: Prisma.BoardWhereInput
+}
+
+export type BoardUpdateToOneWithWhereWithoutActivitiesInput = {
+  where?: Prisma.BoardWhereInput
+  data: Prisma.XOR<Prisma.BoardUpdateWithoutActivitiesInput, Prisma.BoardUncheckedUpdateWithoutActivitiesInput>
+}
+
+export type BoardUpdateWithoutActivitiesInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  useGlobalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  project?: Prisma.projectUpdateOneRequiredWithoutBoardsNestedInput
+  customMethodology?: Prisma.MethodologyUpdateOneWithoutCustomBoardsNestedInput
+  members?: Prisma.BoardMemberUpdateManyWithoutBoardNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutBoardNestedInput
+  cycles?: Prisma.CycleUpdateManyWithoutBoardNestedInput
+  workflowStages?: Prisma.WorkflowStageUpdateManyWithoutBoardNestedInput
+}
+
+export type BoardUncheckedUpdateWithoutActivitiesInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  useGlobalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  customMethodologyId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  members?: Prisma.BoardMemberUncheckedUpdateManyWithoutBoardNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutBoardNestedInput
+  cycles?: Prisma.CycleUncheckedUpdateManyWithoutBoardNestedInput
+  workflowStages?: Prisma.WorkflowStageUncheckedUpdateManyWithoutBoardNestedInput
+}
+
+export type BoardCreateWithoutMembersInput = {
+  id?: bigint | number
+  title: string
+  description?: string | null
+  isDelete?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  useGlobalMethodology?: boolean
+  project: Prisma.projectCreateNestedOneWithoutBoardsInput
+  customMethodology?: Prisma.MethodologyCreateNestedOneWithoutCustomBoardsInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutBoardInput
+  cycles?: Prisma.CycleCreateNestedManyWithoutBoardInput
+  activities?: Prisma.BoardActivityCreateNestedManyWithoutBoardInput
+  workflowStages?: Prisma.WorkflowStageCreateNestedManyWithoutBoardInput
+}
+
+export type BoardUncheckedCreateWithoutMembersInput = {
+  id?: bigint | number
+  title: string
+  projectId: bigint | number
+  description?: string | null
+  isDelete?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  useGlobalMethodology?: boolean
+  customMethodologyId?: bigint | number | null
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBoardInput
+  cycles?: Prisma.CycleUncheckedCreateNestedManyWithoutBoardInput
+  activities?: Prisma.BoardActivityUncheckedCreateNestedManyWithoutBoardInput
+  workflowStages?: Prisma.WorkflowStageUncheckedCreateNestedManyWithoutBoardInput
+}
+
+export type BoardCreateOrConnectWithoutMembersInput = {
+  where: Prisma.BoardWhereUniqueInput
+  create: Prisma.XOR<Prisma.BoardCreateWithoutMembersInput, Prisma.BoardUncheckedCreateWithoutMembersInput>
+}
+
+export type BoardUpsertWithoutMembersInput = {
+  update: Prisma.XOR<Prisma.BoardUpdateWithoutMembersInput, Prisma.BoardUncheckedUpdateWithoutMembersInput>
+  create: Prisma.XOR<Prisma.BoardCreateWithoutMembersInput, Prisma.BoardUncheckedCreateWithoutMembersInput>
+  where?: Prisma.BoardWhereInput
+}
+
+export type BoardUpdateToOneWithWhereWithoutMembersInput = {
+  where?: Prisma.BoardWhereInput
+  data: Prisma.XOR<Prisma.BoardUpdateWithoutMembersInput, Prisma.BoardUncheckedUpdateWithoutMembersInput>
+}
+
+export type BoardUpdateWithoutMembersInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  useGlobalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  project?: Prisma.projectUpdateOneRequiredWithoutBoardsNestedInput
+  customMethodology?: Prisma.MethodologyUpdateOneWithoutCustomBoardsNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutBoardNestedInput
+  cycles?: Prisma.CycleUpdateManyWithoutBoardNestedInput
+  activities?: Prisma.BoardActivityUpdateManyWithoutBoardNestedInput
+  workflowStages?: Prisma.WorkflowStageUpdateManyWithoutBoardNestedInput
+}
+
+export type BoardUncheckedUpdateWithoutMembersInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  useGlobalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  customMethodologyId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutBoardNestedInput
+  cycles?: Prisma.CycleUncheckedUpdateManyWithoutBoardNestedInput
+  activities?: Prisma.BoardActivityUncheckedUpdateManyWithoutBoardNestedInput
+  workflowStages?: Prisma.WorkflowStageUncheckedUpdateManyWithoutBoardNestedInput
 }
 
 export type BoardCreateWithoutCyclesInput = {
@@ -542,8 +954,14 @@ export type BoardCreateWithoutCyclesInput = {
   description?: string | null
   isDelete?: boolean
   createdAt?: Date | string
+  updatedAt?: Date | string
+  useGlobalMethodology?: boolean
   project: Prisma.projectCreateNestedOneWithoutBoardsInput
+  customMethodology?: Prisma.MethodologyCreateNestedOneWithoutCustomBoardsInput
+  members?: Prisma.BoardMemberCreateNestedManyWithoutBoardInput
   tasks?: Prisma.TaskCreateNestedManyWithoutBoardInput
+  activities?: Prisma.BoardActivityCreateNestedManyWithoutBoardInput
+  workflowStages?: Prisma.WorkflowStageCreateNestedManyWithoutBoardInput
 }
 
 export type BoardUncheckedCreateWithoutCyclesInput = {
@@ -553,7 +971,13 @@ export type BoardUncheckedCreateWithoutCyclesInput = {
   description?: string | null
   isDelete?: boolean
   createdAt?: Date | string
+  updatedAt?: Date | string
+  useGlobalMethodology?: boolean
+  customMethodologyId?: bigint | number | null
+  members?: Prisma.BoardMemberUncheckedCreateNestedManyWithoutBoardInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBoardInput
+  activities?: Prisma.BoardActivityUncheckedCreateNestedManyWithoutBoardInput
+  workflowStages?: Prisma.WorkflowStageUncheckedCreateNestedManyWithoutBoardInput
 }
 
 export type BoardCreateOrConnectWithoutCyclesInput = {
@@ -578,8 +1002,14 @@ export type BoardUpdateWithoutCyclesInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  useGlobalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
   project?: Prisma.projectUpdateOneRequiredWithoutBoardsNestedInput
+  customMethodology?: Prisma.MethodologyUpdateOneWithoutCustomBoardsNestedInput
+  members?: Prisma.BoardMemberUpdateManyWithoutBoardNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBoardNestedInput
+  activities?: Prisma.BoardActivityUpdateManyWithoutBoardNestedInput
+  workflowStages?: Prisma.WorkflowStageUpdateManyWithoutBoardNestedInput
 }
 
 export type BoardUncheckedUpdateWithoutCyclesInput = {
@@ -589,7 +1019,93 @@ export type BoardUncheckedUpdateWithoutCyclesInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  useGlobalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  customMethodologyId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  members?: Prisma.BoardMemberUncheckedUpdateManyWithoutBoardNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBoardNestedInput
+  activities?: Prisma.BoardActivityUncheckedUpdateManyWithoutBoardNestedInput
+  workflowStages?: Prisma.WorkflowStageUncheckedUpdateManyWithoutBoardNestedInput
+}
+
+export type BoardCreateWithoutWorkflowStagesInput = {
+  id?: bigint | number
+  title: string
+  description?: string | null
+  isDelete?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  useGlobalMethodology?: boolean
+  project: Prisma.projectCreateNestedOneWithoutBoardsInput
+  customMethodology?: Prisma.MethodologyCreateNestedOneWithoutCustomBoardsInput
+  members?: Prisma.BoardMemberCreateNestedManyWithoutBoardInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutBoardInput
+  cycles?: Prisma.CycleCreateNestedManyWithoutBoardInput
+  activities?: Prisma.BoardActivityCreateNestedManyWithoutBoardInput
+}
+
+export type BoardUncheckedCreateWithoutWorkflowStagesInput = {
+  id?: bigint | number
+  title: string
+  projectId: bigint | number
+  description?: string | null
+  isDelete?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  useGlobalMethodology?: boolean
+  customMethodologyId?: bigint | number | null
+  members?: Prisma.BoardMemberUncheckedCreateNestedManyWithoutBoardInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutBoardInput
+  cycles?: Prisma.CycleUncheckedCreateNestedManyWithoutBoardInput
+  activities?: Prisma.BoardActivityUncheckedCreateNestedManyWithoutBoardInput
+}
+
+export type BoardCreateOrConnectWithoutWorkflowStagesInput = {
+  where: Prisma.BoardWhereUniqueInput
+  create: Prisma.XOR<Prisma.BoardCreateWithoutWorkflowStagesInput, Prisma.BoardUncheckedCreateWithoutWorkflowStagesInput>
+}
+
+export type BoardUpsertWithoutWorkflowStagesInput = {
+  update: Prisma.XOR<Prisma.BoardUpdateWithoutWorkflowStagesInput, Prisma.BoardUncheckedUpdateWithoutWorkflowStagesInput>
+  create: Prisma.XOR<Prisma.BoardCreateWithoutWorkflowStagesInput, Prisma.BoardUncheckedCreateWithoutWorkflowStagesInput>
+  where?: Prisma.BoardWhereInput
+}
+
+export type BoardUpdateToOneWithWhereWithoutWorkflowStagesInput = {
+  where?: Prisma.BoardWhereInput
+  data: Prisma.XOR<Prisma.BoardUpdateWithoutWorkflowStagesInput, Prisma.BoardUncheckedUpdateWithoutWorkflowStagesInput>
+}
+
+export type BoardUpdateWithoutWorkflowStagesInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  useGlobalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  project?: Prisma.projectUpdateOneRequiredWithoutBoardsNestedInput
+  customMethodology?: Prisma.MethodologyUpdateOneWithoutCustomBoardsNestedInput
+  members?: Prisma.BoardMemberUpdateManyWithoutBoardNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutBoardNestedInput
+  cycles?: Prisma.CycleUpdateManyWithoutBoardNestedInput
+  activities?: Prisma.BoardActivityUpdateManyWithoutBoardNestedInput
+}
+
+export type BoardUncheckedUpdateWithoutWorkflowStagesInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  useGlobalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  customMethodologyId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  members?: Prisma.BoardMemberUncheckedUpdateManyWithoutBoardNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutBoardNestedInput
+  cycles?: Prisma.CycleUncheckedUpdateManyWithoutBoardNestedInput
+  activities?: Prisma.BoardActivityUncheckedUpdateManyWithoutBoardNestedInput
 }
 
 export type BoardCreateWithoutTasksInput = {
@@ -598,8 +1114,14 @@ export type BoardCreateWithoutTasksInput = {
   description?: string | null
   isDelete?: boolean
   createdAt?: Date | string
+  updatedAt?: Date | string
+  useGlobalMethodology?: boolean
   project: Prisma.projectCreateNestedOneWithoutBoardsInput
+  customMethodology?: Prisma.MethodologyCreateNestedOneWithoutCustomBoardsInput
+  members?: Prisma.BoardMemberCreateNestedManyWithoutBoardInput
   cycles?: Prisma.CycleCreateNestedManyWithoutBoardInput
+  activities?: Prisma.BoardActivityCreateNestedManyWithoutBoardInput
+  workflowStages?: Prisma.WorkflowStageCreateNestedManyWithoutBoardInput
 }
 
 export type BoardUncheckedCreateWithoutTasksInput = {
@@ -609,7 +1131,13 @@ export type BoardUncheckedCreateWithoutTasksInput = {
   description?: string | null
   isDelete?: boolean
   createdAt?: Date | string
+  updatedAt?: Date | string
+  useGlobalMethodology?: boolean
+  customMethodologyId?: bigint | number | null
+  members?: Prisma.BoardMemberUncheckedCreateNestedManyWithoutBoardInput
   cycles?: Prisma.CycleUncheckedCreateNestedManyWithoutBoardInput
+  activities?: Prisma.BoardActivityUncheckedCreateNestedManyWithoutBoardInput
+  workflowStages?: Prisma.WorkflowStageUncheckedCreateNestedManyWithoutBoardInput
 }
 
 export type BoardCreateOrConnectWithoutTasksInput = {
@@ -634,8 +1162,14 @@ export type BoardUpdateWithoutTasksInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  useGlobalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
   project?: Prisma.projectUpdateOneRequiredWithoutBoardsNestedInput
+  customMethodology?: Prisma.MethodologyUpdateOneWithoutCustomBoardsNestedInput
+  members?: Prisma.BoardMemberUpdateManyWithoutBoardNestedInput
   cycles?: Prisma.CycleUpdateManyWithoutBoardNestedInput
+  activities?: Prisma.BoardActivityUpdateManyWithoutBoardNestedInput
+  workflowStages?: Prisma.WorkflowStageUpdateManyWithoutBoardNestedInput
 }
 
 export type BoardUncheckedUpdateWithoutTasksInput = {
@@ -645,7 +1179,13 @@ export type BoardUncheckedUpdateWithoutTasksInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  useGlobalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  customMethodologyId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  members?: Prisma.BoardMemberUncheckedUpdateManyWithoutBoardNestedInput
   cycles?: Prisma.CycleUncheckedUpdateManyWithoutBoardNestedInput
+  activities?: Prisma.BoardActivityUncheckedUpdateManyWithoutBoardNestedInput
+  workflowStages?: Prisma.WorkflowStageUncheckedUpdateManyWithoutBoardNestedInput
 }
 
 export type BoardCreateManyProjectInput = {
@@ -654,6 +1194,9 @@ export type BoardCreateManyProjectInput = {
   description?: string | null
   isDelete?: boolean
   createdAt?: Date | string
+  updatedAt?: Date | string
+  useGlobalMethodology?: boolean
+  customMethodologyId?: bigint | number | null
 }
 
 export type BoardUpdateWithoutProjectInput = {
@@ -662,8 +1205,14 @@ export type BoardUpdateWithoutProjectInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  useGlobalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  customMethodology?: Prisma.MethodologyUpdateOneWithoutCustomBoardsNestedInput
+  members?: Prisma.BoardMemberUpdateManyWithoutBoardNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutBoardNestedInput
   cycles?: Prisma.CycleUpdateManyWithoutBoardNestedInput
+  activities?: Prisma.BoardActivityUpdateManyWithoutBoardNestedInput
+  workflowStages?: Prisma.WorkflowStageUpdateManyWithoutBoardNestedInput
 }
 
 export type BoardUncheckedUpdateWithoutProjectInput = {
@@ -672,8 +1221,14 @@ export type BoardUncheckedUpdateWithoutProjectInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  useGlobalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  customMethodologyId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  members?: Prisma.BoardMemberUncheckedUpdateManyWithoutBoardNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutBoardNestedInput
   cycles?: Prisma.CycleUncheckedUpdateManyWithoutBoardNestedInput
+  activities?: Prisma.BoardActivityUncheckedUpdateManyWithoutBoardNestedInput
+  workflowStages?: Prisma.WorkflowStageUncheckedUpdateManyWithoutBoardNestedInput
 }
 
 export type BoardUncheckedUpdateManyWithoutProjectInput = {
@@ -682,6 +1237,63 @@ export type BoardUncheckedUpdateManyWithoutProjectInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  useGlobalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  customMethodologyId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+}
+
+export type BoardCreateManyCustomMethodologyInput = {
+  id?: bigint | number
+  title: string
+  projectId: bigint | number
+  description?: string | null
+  isDelete?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  useGlobalMethodology?: boolean
+}
+
+export type BoardUpdateWithoutCustomMethodologyInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  useGlobalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  project?: Prisma.projectUpdateOneRequiredWithoutBoardsNestedInput
+  members?: Prisma.BoardMemberUpdateManyWithoutBoardNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutBoardNestedInput
+  cycles?: Prisma.CycleUpdateManyWithoutBoardNestedInput
+  activities?: Prisma.BoardActivityUpdateManyWithoutBoardNestedInput
+  workflowStages?: Prisma.WorkflowStageUpdateManyWithoutBoardNestedInput
+}
+
+export type BoardUncheckedUpdateWithoutCustomMethodologyInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  useGlobalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  members?: Prisma.BoardMemberUncheckedUpdateManyWithoutBoardNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutBoardNestedInput
+  cycles?: Prisma.CycleUncheckedUpdateManyWithoutBoardNestedInput
+  activities?: Prisma.BoardActivityUncheckedUpdateManyWithoutBoardNestedInput
+  workflowStages?: Prisma.WorkflowStageUncheckedUpdateManyWithoutBoardNestedInput
+}
+
+export type BoardUncheckedUpdateManyWithoutCustomMethodologyInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  useGlobalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 
@@ -690,13 +1302,19 @@ export type BoardUncheckedUpdateManyWithoutProjectInput = {
  */
 
 export type BoardCountOutputType = {
+  members: number
   tasks: number
   cycles: number
+  activities: number
+  workflowStages: number
 }
 
 export type BoardCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  members?: boolean | BoardCountOutputTypeCountMembersArgs
   tasks?: boolean | BoardCountOutputTypeCountTasksArgs
   cycles?: boolean | BoardCountOutputTypeCountCyclesArgs
+  activities?: boolean | BoardCountOutputTypeCountActivitiesArgs
+  workflowStages?: boolean | BoardCountOutputTypeCountWorkflowStagesArgs
 }
 
 /**
@@ -707,6 +1325,13 @@ export type BoardCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extens
    * Select specific fields to fetch from the BoardCountOutputType
    */
   select?: Prisma.BoardCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * BoardCountOutputType without action
+ */
+export type BoardCountOutputTypeCountMembersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BoardMemberWhereInput
 }
 
 /**
@@ -723,6 +1348,20 @@ export type BoardCountOutputTypeCountCyclesArgs<ExtArgs extends runtime.Types.Ex
   where?: Prisma.CycleWhereInput
 }
 
+/**
+ * BoardCountOutputType without action
+ */
+export type BoardCountOutputTypeCountActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BoardActivityWhereInput
+}
+
+/**
+ * BoardCountOutputType without action
+ */
+export type BoardCountOutputTypeCountWorkflowStagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkflowStageWhereInput
+}
+
 
 export type BoardSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -731,9 +1370,16 @@ export type BoardSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   description?: boolean
   isDelete?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
+  useGlobalMethodology?: boolean
+  customMethodologyId?: boolean
   project?: boolean | Prisma.projectDefaultArgs<ExtArgs>
+  customMethodology?: boolean | Prisma.Board$customMethodologyArgs<ExtArgs>
+  members?: boolean | Prisma.Board$membersArgs<ExtArgs>
   tasks?: boolean | Prisma.Board$tasksArgs<ExtArgs>
   cycles?: boolean | Prisma.Board$cyclesArgs<ExtArgs>
+  activities?: boolean | Prisma.Board$activitiesArgs<ExtArgs>
+  workflowStages?: boolean | Prisma.Board$workflowStagesArgs<ExtArgs>
   _count?: boolean | Prisma.BoardCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["board"]>
 
@@ -744,7 +1390,11 @@ export type BoardSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   description?: boolean
   isDelete?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
+  useGlobalMethodology?: boolean
+  customMethodologyId?: boolean
   project?: boolean | Prisma.projectDefaultArgs<ExtArgs>
+  customMethodology?: boolean | Prisma.Board$customMethodologyArgs<ExtArgs>
 }, ExtArgs["result"]["board"]>
 
 export type BoardSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -754,7 +1404,11 @@ export type BoardSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   description?: boolean
   isDelete?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
+  useGlobalMethodology?: boolean
+  customMethodologyId?: boolean
   project?: boolean | Prisma.projectDefaultArgs<ExtArgs>
+  customMethodology?: boolean | Prisma.Board$customMethodologyArgs<ExtArgs>
 }, ExtArgs["result"]["board"]>
 
 export type BoardSelectScalar = {
@@ -764,28 +1418,41 @@ export type BoardSelectScalar = {
   description?: boolean
   isDelete?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
+  useGlobalMethodology?: boolean
+  customMethodologyId?: boolean
 }
 
-export type BoardOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "projectId" | "description" | "isDelete" | "createdAt", ExtArgs["result"]["board"]>
+export type BoardOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "projectId" | "description" | "isDelete" | "createdAt" | "updatedAt" | "useGlobalMethodology" | "customMethodologyId", ExtArgs["result"]["board"]>
 export type BoardInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   project?: boolean | Prisma.projectDefaultArgs<ExtArgs>
+  customMethodology?: boolean | Prisma.Board$customMethodologyArgs<ExtArgs>
+  members?: boolean | Prisma.Board$membersArgs<ExtArgs>
   tasks?: boolean | Prisma.Board$tasksArgs<ExtArgs>
   cycles?: boolean | Prisma.Board$cyclesArgs<ExtArgs>
+  activities?: boolean | Prisma.Board$activitiesArgs<ExtArgs>
+  workflowStages?: boolean | Prisma.Board$workflowStagesArgs<ExtArgs>
   _count?: boolean | Prisma.BoardCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type BoardIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   project?: boolean | Prisma.projectDefaultArgs<ExtArgs>
+  customMethodology?: boolean | Prisma.Board$customMethodologyArgs<ExtArgs>
 }
 export type BoardIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   project?: boolean | Prisma.projectDefaultArgs<ExtArgs>
+  customMethodology?: boolean | Prisma.Board$customMethodologyArgs<ExtArgs>
 }
 
 export type $BoardPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Board"
   objects: {
     project: Prisma.$projectPayload<ExtArgs>
+    customMethodology: Prisma.$MethodologyPayload<ExtArgs> | null
+    members: Prisma.$BoardMemberPayload<ExtArgs>[]
     tasks: Prisma.$TaskPayload<ExtArgs>[]
     cycles: Prisma.$CyclePayload<ExtArgs>[]
+    activities: Prisma.$BoardActivityPayload<ExtArgs>[]
+    workflowStages: Prisma.$WorkflowStagePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: bigint
@@ -794,6 +1461,9 @@ export type $BoardPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     description: string | null
     isDelete: boolean
     createdAt: Date
+    updatedAt: Date
+    useGlobalMethodology: boolean
+    customMethodologyId: bigint | null
   }, ExtArgs["result"]["board"]>
   composites: {}
 }
@@ -1189,8 +1859,12 @@ readonly fields: BoardFieldRefs;
 export interface Prisma__BoardClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   project<T extends Prisma.projectDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.projectDefaultArgs<ExtArgs>>): Prisma.Prisma__projectClient<runtime.Types.Result.GetResult<Prisma.$projectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  customMethodology<T extends Prisma.Board$customMethodologyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Board$customMethodologyArgs<ExtArgs>>): Prisma.Prisma__MethodologyClient<runtime.Types.Result.GetResult<Prisma.$MethodologyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  members<T extends Prisma.Board$membersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Board$membersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BoardMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   tasks<T extends Prisma.Board$tasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Board$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   cycles<T extends Prisma.Board$cyclesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Board$cyclesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CyclePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  activities<T extends Prisma.Board$activitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Board$activitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BoardActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  workflowStages<T extends Prisma.Board$workflowStagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Board$workflowStagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkflowStagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1226,6 +1900,9 @@ export interface BoardFieldRefs {
   readonly description: Prisma.FieldRef<"Board", 'String'>
   readonly isDelete: Prisma.FieldRef<"Board", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Board", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"Board", 'DateTime'>
+  readonly useGlobalMethodology: Prisma.FieldRef<"Board", 'Boolean'>
+  readonly customMethodologyId: Prisma.FieldRef<"Board", 'BigInt'>
 }
     
 
@@ -1627,6 +2304,49 @@ export type BoardDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
+ * Board.customMethodology
+ */
+export type Board$customMethodologyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Methodology
+   */
+  select?: Prisma.MethodologySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Methodology
+   */
+  omit?: Prisma.MethodologyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MethodologyInclude<ExtArgs> | null
+  where?: Prisma.MethodologyWhereInput
+}
+
+/**
+ * Board.members
+ */
+export type Board$membersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BoardMember
+   */
+  select?: Prisma.BoardMemberSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BoardMember
+   */
+  omit?: Prisma.BoardMemberOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BoardMemberInclude<ExtArgs> | null
+  where?: Prisma.BoardMemberWhereInput
+  orderBy?: Prisma.BoardMemberOrderByWithRelationInput | Prisma.BoardMemberOrderByWithRelationInput[]
+  cursor?: Prisma.BoardMemberWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BoardMemberScalarFieldEnum | Prisma.BoardMemberScalarFieldEnum[]
+}
+
+/**
  * Board.tasks
  */
 export type Board$tasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1672,6 +2392,54 @@ export type Board$cyclesArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.CycleScalarFieldEnum | Prisma.CycleScalarFieldEnum[]
+}
+
+/**
+ * Board.activities
+ */
+export type Board$activitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BoardActivity
+   */
+  select?: Prisma.BoardActivitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BoardActivity
+   */
+  omit?: Prisma.BoardActivityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BoardActivityInclude<ExtArgs> | null
+  where?: Prisma.BoardActivityWhereInput
+  orderBy?: Prisma.BoardActivityOrderByWithRelationInput | Prisma.BoardActivityOrderByWithRelationInput[]
+  cursor?: Prisma.BoardActivityWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BoardActivityScalarFieldEnum | Prisma.BoardActivityScalarFieldEnum[]
+}
+
+/**
+ * Board.workflowStages
+ */
+export type Board$workflowStagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkflowStage
+   */
+  select?: Prisma.WorkflowStageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkflowStage
+   */
+  omit?: Prisma.WorkflowStageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkflowStageInclude<ExtArgs> | null
+  where?: Prisma.WorkflowStageWhereInput
+  orderBy?: Prisma.WorkflowStageOrderByWithRelationInput | Prisma.WorkflowStageOrderByWithRelationInput[]
+  cursor?: Prisma.WorkflowStageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkflowStageScalarFieldEnum | Prisma.WorkflowStageScalarFieldEnum[]
 }
 
 /**

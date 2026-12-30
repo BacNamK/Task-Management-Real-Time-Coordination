@@ -29,20 +29,24 @@ export type AggregateTask = {
 export type TaskAvgAggregateOutputType = {
   id: number | null
   position: number | null
+  estimate: runtime.Decimal | null
   priority: number | null
   censorId: number | null
   creatorId: number | null
   cycleId: number | null
+  workflowStageId: number | null
   boardId: number | null
 }
 
 export type TaskSumAggregateOutputType = {
   id: bigint | null
   position: number | null
+  estimate: runtime.Decimal | null
   priority: number | null
   censorId: bigint | null
   creatorId: bigint | null
   cycleId: bigint | null
+  workflowStageId: bigint | null
   boardId: bigint | null
 }
 
@@ -52,6 +56,9 @@ export type TaskMinAggregateOutputType = {
   title: string | null
   position: number | null
   description: string | null
+  estimate: runtime.Decimal | null
+  estimateUnit: string | null
+  acceptanceCriteria: string | null
   isDelete: boolean | null
   priority: number | null
   censorId: bigint | null
@@ -60,6 +67,7 @@ export type TaskMinAggregateOutputType = {
   updatedAt: Date | null
   creatorId: bigint | null
   cycleId: bigint | null
+  workflowStageId: bigint | null
   boardId: bigint | null
 }
 
@@ -69,6 +77,9 @@ export type TaskMaxAggregateOutputType = {
   title: string | null
   position: number | null
   description: string | null
+  estimate: runtime.Decimal | null
+  estimateUnit: string | null
+  acceptanceCriteria: string | null
   isDelete: boolean | null
   priority: number | null
   censorId: bigint | null
@@ -77,6 +88,7 @@ export type TaskMaxAggregateOutputType = {
   updatedAt: Date | null
   creatorId: bigint | null
   cycleId: bigint | null
+  workflowStageId: bigint | null
   boardId: bigint | null
 }
 
@@ -86,6 +98,9 @@ export type TaskCountAggregateOutputType = {
   title: number
   position: number
   description: number
+  estimate: number
+  estimateUnit: number
+  acceptanceCriteria: number
   isDelete: number
   priority: number
   censorId: number
@@ -94,6 +109,7 @@ export type TaskCountAggregateOutputType = {
   updatedAt: number
   creatorId: number
   cycleId: number
+  workflowStageId: number
   boardId: number
   _all: number
 }
@@ -102,20 +118,24 @@ export type TaskCountAggregateOutputType = {
 export type TaskAvgAggregateInputType = {
   id?: true
   position?: true
+  estimate?: true
   priority?: true
   censorId?: true
   creatorId?: true
   cycleId?: true
+  workflowStageId?: true
   boardId?: true
 }
 
 export type TaskSumAggregateInputType = {
   id?: true
   position?: true
+  estimate?: true
   priority?: true
   censorId?: true
   creatorId?: true
   cycleId?: true
+  workflowStageId?: true
   boardId?: true
 }
 
@@ -125,6 +145,9 @@ export type TaskMinAggregateInputType = {
   title?: true
   position?: true
   description?: true
+  estimate?: true
+  estimateUnit?: true
+  acceptanceCriteria?: true
   isDelete?: true
   priority?: true
   censorId?: true
@@ -133,6 +156,7 @@ export type TaskMinAggregateInputType = {
   updatedAt?: true
   creatorId?: true
   cycleId?: true
+  workflowStageId?: true
   boardId?: true
 }
 
@@ -142,6 +166,9 @@ export type TaskMaxAggregateInputType = {
   title?: true
   position?: true
   description?: true
+  estimate?: true
+  estimateUnit?: true
+  acceptanceCriteria?: true
   isDelete?: true
   priority?: true
   censorId?: true
@@ -150,6 +177,7 @@ export type TaskMaxAggregateInputType = {
   updatedAt?: true
   creatorId?: true
   cycleId?: true
+  workflowStageId?: true
   boardId?: true
 }
 
@@ -159,6 +187,9 @@ export type TaskCountAggregateInputType = {
   title?: true
   position?: true
   description?: true
+  estimate?: true
+  estimateUnit?: true
+  acceptanceCriteria?: true
   isDelete?: true
   priority?: true
   censorId?: true
@@ -167,6 +198,7 @@ export type TaskCountAggregateInputType = {
   updatedAt?: true
   creatorId?: true
   cycleId?: true
+  workflowStageId?: true
   boardId?: true
   _all?: true
 }
@@ -263,14 +295,18 @@ export type TaskGroupByOutputType = {
   title: string
   position: number
   description: string | null
+  estimate: runtime.Decimal | null
+  estimateUnit: string | null
+  acceptanceCriteria: string | null
   isDelete: boolean
   priority: number
   censorId: bigint | null
   createdAt: Date
   dueDate: Date | null
-  updatedAt: Date | null
+  updatedAt: Date
   creatorId: bigint
   cycleId: bigint | null
+  workflowStageId: bigint | null
   boardId: bigint
   _count: TaskCountAggregateOutputType | null
   _avg: TaskAvgAggregateOutputType | null
@@ -303,22 +339,28 @@ export type TaskWhereInput = {
   title?: Prisma.StringFilter<"Task"> | string
   position?: Prisma.IntFilter<"Task"> | number
   description?: Prisma.StringNullableFilter<"Task"> | string | null
+  estimate?: Prisma.DecimalNullableFilter<"Task"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.StringNullableFilter<"Task"> | string | null
+  acceptanceCriteria?: Prisma.StringNullableFilter<"Task"> | string | null
   isDelete?: Prisma.BoolFilter<"Task"> | boolean
   priority?: Prisma.IntFilter<"Task"> | number
   censorId?: Prisma.BigIntNullableFilter<"Task"> | bigint | number | null
   createdAt?: Prisma.DateTimeFilter<"Task"> | Date | string
   dueDate?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"Task"> | Date | string
   creatorId?: Prisma.BigIntFilter<"Task"> | bigint | number
   cycleId?: Prisma.BigIntNullableFilter<"Task"> | bigint | number | null
+  workflowStageId?: Prisma.BigIntNullableFilter<"Task"> | bigint | number | null
   boardId?: Prisma.BigIntFilter<"Task"> | bigint | number
   assigneeds?: Prisma.AssigneedsListRelationFilter
-  files?: Prisma.FilesListRelationFilter
+  members?: Prisma.TaskMemberListRelationFilter
   comments?: Prisma.CommentsListRelationFilter
   tags?: Prisma.TaskTagListRelationFilter
+  contents?: Prisma.TaskContentListRelationFilter
   board?: Prisma.XOR<Prisma.BoardScalarRelationFilter, Prisma.BoardWhereInput>
   creator?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   cycle?: Prisma.XOR<Prisma.CycleNullableScalarRelationFilter, Prisma.CycleWhereInput> | null
+  workflowStage?: Prisma.XOR<Prisma.WorkflowStageNullableScalarRelationFilter, Prisma.WorkflowStageWhereInput> | null
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
 
@@ -328,22 +370,28 @@ export type TaskOrderByWithRelationInput = {
   title?: Prisma.SortOrder
   position?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  estimate?: Prisma.SortOrderInput | Prisma.SortOrder
+  estimateUnit?: Prisma.SortOrderInput | Prisma.SortOrder
+  acceptanceCriteria?: Prisma.SortOrderInput | Prisma.SortOrder
   isDelete?: Prisma.SortOrder
   priority?: Prisma.SortOrder
   censorId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   dueDate?: Prisma.SortOrderInput | Prisma.SortOrder
-  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   creatorId?: Prisma.SortOrder
   cycleId?: Prisma.SortOrderInput | Prisma.SortOrder
+  workflowStageId?: Prisma.SortOrderInput | Prisma.SortOrder
   boardId?: Prisma.SortOrder
   assigneeds?: Prisma.AssigneedsOrderByRelationAggregateInput
-  files?: Prisma.FilesOrderByRelationAggregateInput
+  members?: Prisma.TaskMemberOrderByRelationAggregateInput
   comments?: Prisma.CommentsOrderByRelationAggregateInput
   tags?: Prisma.TaskTagOrderByRelationAggregateInput
+  contents?: Prisma.TaskContentOrderByRelationAggregateInput
   board?: Prisma.BoardOrderByWithRelationInput
   creator?: Prisma.UserOrderByWithRelationInput
   cycle?: Prisma.CycleOrderByWithRelationInput
+  workflowStage?: Prisma.WorkflowStageOrderByWithRelationInput
   user?: Prisma.UserOrderByWithRelationInput
 }
 
@@ -356,22 +404,28 @@ export type TaskWhereUniqueInput = Prisma.AtLeast<{
   title?: Prisma.StringFilter<"Task"> | string
   position?: Prisma.IntFilter<"Task"> | number
   description?: Prisma.StringNullableFilter<"Task"> | string | null
+  estimate?: Prisma.DecimalNullableFilter<"Task"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.StringNullableFilter<"Task"> | string | null
+  acceptanceCriteria?: Prisma.StringNullableFilter<"Task"> | string | null
   isDelete?: Prisma.BoolFilter<"Task"> | boolean
   priority?: Prisma.IntFilter<"Task"> | number
   censorId?: Prisma.BigIntNullableFilter<"Task"> | bigint | number | null
   createdAt?: Prisma.DateTimeFilter<"Task"> | Date | string
   dueDate?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"Task"> | Date | string
   creatorId?: Prisma.BigIntFilter<"Task"> | bigint | number
   cycleId?: Prisma.BigIntNullableFilter<"Task"> | bigint | number | null
+  workflowStageId?: Prisma.BigIntNullableFilter<"Task"> | bigint | number | null
   boardId?: Prisma.BigIntFilter<"Task"> | bigint | number
   assigneeds?: Prisma.AssigneedsListRelationFilter
-  files?: Prisma.FilesListRelationFilter
+  members?: Prisma.TaskMemberListRelationFilter
   comments?: Prisma.CommentsListRelationFilter
   tags?: Prisma.TaskTagListRelationFilter
+  contents?: Prisma.TaskContentListRelationFilter
   board?: Prisma.XOR<Prisma.BoardScalarRelationFilter, Prisma.BoardWhereInput>
   creator?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   cycle?: Prisma.XOR<Prisma.CycleNullableScalarRelationFilter, Prisma.CycleWhereInput> | null
+  workflowStage?: Prisma.XOR<Prisma.WorkflowStageNullableScalarRelationFilter, Prisma.WorkflowStageWhereInput> | null
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }, "id" | "uuid">
 
@@ -381,14 +435,18 @@ export type TaskOrderByWithAggregationInput = {
   title?: Prisma.SortOrder
   position?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  estimate?: Prisma.SortOrderInput | Prisma.SortOrder
+  estimateUnit?: Prisma.SortOrderInput | Prisma.SortOrder
+  acceptanceCriteria?: Prisma.SortOrderInput | Prisma.SortOrder
   isDelete?: Prisma.SortOrder
   priority?: Prisma.SortOrder
   censorId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   dueDate?: Prisma.SortOrderInput | Prisma.SortOrder
-  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   creatorId?: Prisma.SortOrder
   cycleId?: Prisma.SortOrderInput | Prisma.SortOrder
+  workflowStageId?: Prisma.SortOrderInput | Prisma.SortOrder
   boardId?: Prisma.SortOrder
   _count?: Prisma.TaskCountOrderByAggregateInput
   _avg?: Prisma.TaskAvgOrderByAggregateInput
@@ -406,14 +464,18 @@ export type TaskScalarWhereWithAggregatesInput = {
   title?: Prisma.StringWithAggregatesFilter<"Task"> | string
   position?: Prisma.IntWithAggregatesFilter<"Task"> | number
   description?: Prisma.StringNullableWithAggregatesFilter<"Task"> | string | null
+  estimate?: Prisma.DecimalNullableWithAggregatesFilter<"Task"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.StringNullableWithAggregatesFilter<"Task"> | string | null
+  acceptanceCriteria?: Prisma.StringNullableWithAggregatesFilter<"Task"> | string | null
   isDelete?: Prisma.BoolWithAggregatesFilter<"Task"> | boolean
   priority?: Prisma.IntWithAggregatesFilter<"Task"> | number
   censorId?: Prisma.BigIntNullableWithAggregatesFilter<"Task"> | bigint | number | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Task"> | Date | string
   dueDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Task"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Task"> | Date | string | null
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Task"> | Date | string
   creatorId?: Prisma.BigIntWithAggregatesFilter<"Task"> | bigint | number
   cycleId?: Prisma.BigIntNullableWithAggregatesFilter<"Task"> | bigint | number | null
+  workflowStageId?: Prisma.BigIntNullableWithAggregatesFilter<"Task"> | bigint | number | null
   boardId?: Prisma.BigIntWithAggregatesFilter<"Task"> | bigint | number
 }
 
@@ -423,18 +485,23 @@ export type TaskCreateInput = {
   title: string
   position: number
   description?: string | null
+  estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: string | null
+  acceptanceCriteria?: string | null
   isDelete?: boolean
   priority?: number
   createdAt?: Date | string
   dueDate?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   assigneeds?: Prisma.AssigneedsCreateNestedManyWithoutTaskInput
-  files?: Prisma.FilesCreateNestedManyWithoutTaskInput
+  members?: Prisma.TaskMemberCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsCreateNestedManyWithoutTaskInput
   tags?: Prisma.TaskTagCreateNestedManyWithoutTaskInput
+  contents?: Prisma.TaskContentCreateNestedManyWithoutTaskInput
   board: Prisma.BoardCreateNestedOneWithoutTasksInput
   creator: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
   cycle?: Prisma.CycleCreateNestedOneWithoutTasksInput
+  workflowStage?: Prisma.WorkflowStageCreateNestedOneWithoutTasksInput
   user?: Prisma.UserCreateNestedOneWithoutTaskInput
 }
 
@@ -444,19 +511,24 @@ export type TaskUncheckedCreateInput = {
   title: string
   position: number
   description?: string | null
+  estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: string | null
+  acceptanceCriteria?: string | null
   isDelete?: boolean
   priority?: number
   censorId?: bigint | number | null
   createdAt?: Date | string
   dueDate?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   creatorId: bigint | number
   cycleId?: bigint | number | null
+  workflowStageId?: bigint | number | null
   boardId: bigint | number
   assigneeds?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutTaskInput
-  files?: Prisma.FilesUncheckedCreateNestedManyWithoutTaskInput
+  members?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutTaskInput
   tags?: Prisma.TaskTagUncheckedCreateNestedManyWithoutTaskInput
+  contents?: Prisma.TaskContentUncheckedCreateNestedManyWithoutTaskInput
 }
 
 export type TaskUpdateInput = {
@@ -465,18 +537,23 @@ export type TaskUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assigneeds?: Prisma.AssigneedsUpdateManyWithoutTaskNestedInput
-  files?: Prisma.FilesUpdateManyWithoutTaskNestedInput
+  members?: Prisma.TaskMemberUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUpdateManyWithoutTaskNestedInput
   tags?: Prisma.TaskTagUpdateManyWithoutTaskNestedInput
+  contents?: Prisma.TaskContentUpdateManyWithoutTaskNestedInput
   board?: Prisma.BoardUpdateOneRequiredWithoutTasksNestedInput
   creator?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
   cycle?: Prisma.CycleUpdateOneWithoutTasksNestedInput
+  workflowStage?: Prisma.WorkflowStageUpdateOneWithoutTasksNestedInput
   user?: Prisma.UserUpdateOneWithoutTaskNestedInput
 }
 
@@ -486,19 +563,24 @@ export type TaskUncheckedUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   censorId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   creatorId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  workflowStageId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   assigneeds?: Prisma.AssigneedsUncheckedUpdateManyWithoutTaskNestedInput
-  files?: Prisma.FilesUncheckedUpdateManyWithoutTaskNestedInput
+  members?: Prisma.TaskMemberUncheckedUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutTaskNestedInput
   tags?: Prisma.TaskTagUncheckedUpdateManyWithoutTaskNestedInput
+  contents?: Prisma.TaskContentUncheckedUpdateManyWithoutTaskNestedInput
 }
 
 export type TaskCreateManyInput = {
@@ -507,14 +589,18 @@ export type TaskCreateManyInput = {
   title: string
   position: number
   description?: string | null
+  estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: string | null
+  acceptanceCriteria?: string | null
   isDelete?: boolean
   priority?: number
   censorId?: bigint | number | null
   createdAt?: Date | string
   dueDate?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   creatorId: bigint | number
   cycleId?: bigint | number | null
+  workflowStageId?: bigint | number | null
   boardId: bigint | number
 }
 
@@ -524,11 +610,14 @@ export type TaskUpdateManyMutationInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type TaskUncheckedUpdateManyInput = {
@@ -537,14 +626,18 @@ export type TaskUncheckedUpdateManyInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   censorId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   creatorId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  workflowStageId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
 }
 
@@ -564,6 +657,9 @@ export type TaskCountOrderByAggregateInput = {
   title?: Prisma.SortOrder
   position?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  estimate?: Prisma.SortOrder
+  estimateUnit?: Prisma.SortOrder
+  acceptanceCriteria?: Prisma.SortOrder
   isDelete?: Prisma.SortOrder
   priority?: Prisma.SortOrder
   censorId?: Prisma.SortOrder
@@ -572,16 +668,19 @@ export type TaskCountOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
   creatorId?: Prisma.SortOrder
   cycleId?: Prisma.SortOrder
+  workflowStageId?: Prisma.SortOrder
   boardId?: Prisma.SortOrder
 }
 
 export type TaskAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   position?: Prisma.SortOrder
+  estimate?: Prisma.SortOrder
   priority?: Prisma.SortOrder
   censorId?: Prisma.SortOrder
   creatorId?: Prisma.SortOrder
   cycleId?: Prisma.SortOrder
+  workflowStageId?: Prisma.SortOrder
   boardId?: Prisma.SortOrder
 }
 
@@ -591,6 +690,9 @@ export type TaskMaxOrderByAggregateInput = {
   title?: Prisma.SortOrder
   position?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  estimate?: Prisma.SortOrder
+  estimateUnit?: Prisma.SortOrder
+  acceptanceCriteria?: Prisma.SortOrder
   isDelete?: Prisma.SortOrder
   priority?: Prisma.SortOrder
   censorId?: Prisma.SortOrder
@@ -599,6 +701,7 @@ export type TaskMaxOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
   creatorId?: Prisma.SortOrder
   cycleId?: Prisma.SortOrder
+  workflowStageId?: Prisma.SortOrder
   boardId?: Prisma.SortOrder
 }
 
@@ -608,6 +711,9 @@ export type TaskMinOrderByAggregateInput = {
   title?: Prisma.SortOrder
   position?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  estimate?: Prisma.SortOrder
+  estimateUnit?: Prisma.SortOrder
+  acceptanceCriteria?: Prisma.SortOrder
   isDelete?: Prisma.SortOrder
   priority?: Prisma.SortOrder
   censorId?: Prisma.SortOrder
@@ -616,16 +722,19 @@ export type TaskMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
   creatorId?: Prisma.SortOrder
   cycleId?: Prisma.SortOrder
+  workflowStageId?: Prisma.SortOrder
   boardId?: Prisma.SortOrder
 }
 
 export type TaskSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   position?: Prisma.SortOrder
+  estimate?: Prisma.SortOrder
   priority?: Prisma.SortOrder
   censorId?: Prisma.SortOrder
   creatorId?: Prisma.SortOrder
   cycleId?: Prisma.SortOrder
+  workflowStageId?: Prisma.SortOrder
   boardId?: Prisma.SortOrder
 }
 
@@ -802,12 +911,82 @@ export type TaskUncheckedUpdateManyWithoutCycleNestedInput = {
   deleteMany?: Prisma.TaskScalarWhereInput | Prisma.TaskScalarWhereInput[]
 }
 
-export type NullableBigIntFieldUpdateOperationsInput = {
-  set?: bigint | number | null
-  increment?: bigint | number
-  decrement?: bigint | number
-  multiply?: bigint | number
-  divide?: bigint | number
+export type TaskCreateNestedManyWithoutWorkflowStageInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutWorkflowStageInput, Prisma.TaskUncheckedCreateWithoutWorkflowStageInput> | Prisma.TaskCreateWithoutWorkflowStageInput[] | Prisma.TaskUncheckedCreateWithoutWorkflowStageInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutWorkflowStageInput | Prisma.TaskCreateOrConnectWithoutWorkflowStageInput[]
+  createMany?: Prisma.TaskCreateManyWorkflowStageInputEnvelope
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+}
+
+export type TaskUncheckedCreateNestedManyWithoutWorkflowStageInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutWorkflowStageInput, Prisma.TaskUncheckedCreateWithoutWorkflowStageInput> | Prisma.TaskCreateWithoutWorkflowStageInput[] | Prisma.TaskUncheckedCreateWithoutWorkflowStageInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutWorkflowStageInput | Prisma.TaskCreateOrConnectWithoutWorkflowStageInput[]
+  createMany?: Prisma.TaskCreateManyWorkflowStageInputEnvelope
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+}
+
+export type TaskUpdateManyWithoutWorkflowStageNestedInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutWorkflowStageInput, Prisma.TaskUncheckedCreateWithoutWorkflowStageInput> | Prisma.TaskCreateWithoutWorkflowStageInput[] | Prisma.TaskUncheckedCreateWithoutWorkflowStageInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutWorkflowStageInput | Prisma.TaskCreateOrConnectWithoutWorkflowStageInput[]
+  upsert?: Prisma.TaskUpsertWithWhereUniqueWithoutWorkflowStageInput | Prisma.TaskUpsertWithWhereUniqueWithoutWorkflowStageInput[]
+  createMany?: Prisma.TaskCreateManyWorkflowStageInputEnvelope
+  set?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  disconnect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  delete?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  update?: Prisma.TaskUpdateWithWhereUniqueWithoutWorkflowStageInput | Prisma.TaskUpdateWithWhereUniqueWithoutWorkflowStageInput[]
+  updateMany?: Prisma.TaskUpdateManyWithWhereWithoutWorkflowStageInput | Prisma.TaskUpdateManyWithWhereWithoutWorkflowStageInput[]
+  deleteMany?: Prisma.TaskScalarWhereInput | Prisma.TaskScalarWhereInput[]
+}
+
+export type TaskUncheckedUpdateManyWithoutWorkflowStageNestedInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutWorkflowStageInput, Prisma.TaskUncheckedCreateWithoutWorkflowStageInput> | Prisma.TaskCreateWithoutWorkflowStageInput[] | Prisma.TaskUncheckedCreateWithoutWorkflowStageInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutWorkflowStageInput | Prisma.TaskCreateOrConnectWithoutWorkflowStageInput[]
+  upsert?: Prisma.TaskUpsertWithWhereUniqueWithoutWorkflowStageInput | Prisma.TaskUpsertWithWhereUniqueWithoutWorkflowStageInput[]
+  createMany?: Prisma.TaskCreateManyWorkflowStageInputEnvelope
+  set?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  disconnect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  delete?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  update?: Prisma.TaskUpdateWithWhereUniqueWithoutWorkflowStageInput | Prisma.TaskUpdateWithWhereUniqueWithoutWorkflowStageInput[]
+  updateMany?: Prisma.TaskUpdateManyWithWhereWithoutWorkflowStageInput | Prisma.TaskUpdateManyWithWhereWithoutWorkflowStageInput[]
+  deleteMany?: Prisma.TaskScalarWhereInput | Prisma.TaskScalarWhereInput[]
+}
+
+export type NullableDecimalFieldUpdateOperationsInput = {
+  set?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
+}
+
+export type TaskCreateNestedOneWithoutContentsInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutContentsInput, Prisma.TaskUncheckedCreateWithoutContentsInput>
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutContentsInput
+  connect?: Prisma.TaskWhereUniqueInput
+}
+
+export type TaskUpdateOneRequiredWithoutContentsNestedInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutContentsInput, Prisma.TaskUncheckedCreateWithoutContentsInput>
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutContentsInput
+  upsert?: Prisma.TaskUpsertWithoutContentsInput
+  connect?: Prisma.TaskWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TaskUpdateToOneWithWhereWithoutContentsInput, Prisma.TaskUpdateWithoutContentsInput>, Prisma.TaskUncheckedUpdateWithoutContentsInput>
+}
+
+export type TaskCreateNestedOneWithoutMembersInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutMembersInput, Prisma.TaskUncheckedCreateWithoutMembersInput>
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutMembersInput
+  connect?: Prisma.TaskWhereUniqueInput
+}
+
+export type TaskUpdateOneRequiredWithoutMembersNestedInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutMembersInput, Prisma.TaskUncheckedCreateWithoutMembersInput>
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutMembersInput
+  upsert?: Prisma.TaskUpsertWithoutMembersInput
+  connect?: Prisma.TaskWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TaskUpdateToOneWithWhereWithoutMembersInput, Prisma.TaskUpdateWithoutMembersInput>, Prisma.TaskUncheckedUpdateWithoutMembersInput>
 }
 
 export type TaskCreateNestedOneWithoutTagsInput = {
@@ -838,20 +1017,6 @@ export type TaskUpdateOneRequiredWithoutCommentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TaskUpdateToOneWithWhereWithoutCommentsInput, Prisma.TaskUpdateWithoutCommentsInput>, Prisma.TaskUncheckedUpdateWithoutCommentsInput>
 }
 
-export type TaskCreateNestedOneWithoutFilesInput = {
-  create?: Prisma.XOR<Prisma.TaskCreateWithoutFilesInput, Prisma.TaskUncheckedCreateWithoutFilesInput>
-  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutFilesInput
-  connect?: Prisma.TaskWhereUniqueInput
-}
-
-export type TaskUpdateOneRequiredWithoutFilesNestedInput = {
-  create?: Prisma.XOR<Prisma.TaskCreateWithoutFilesInput, Prisma.TaskUncheckedCreateWithoutFilesInput>
-  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutFilesInput
-  upsert?: Prisma.TaskUpsertWithoutFilesInput
-  connect?: Prisma.TaskWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.TaskUpdateToOneWithWhereWithoutFilesInput, Prisma.TaskUpdateWithoutFilesInput>, Prisma.TaskUncheckedUpdateWithoutFilesInput>
-}
-
 export type TaskCreateNestedOneWithoutAssigneedsInput = {
   create?: Prisma.XOR<Prisma.TaskCreateWithoutAssigneedsInput, Prisma.TaskUncheckedCreateWithoutAssigneedsInput>
   connectOrCreate?: Prisma.TaskCreateOrConnectWithoutAssigneedsInput
@@ -872,17 +1037,22 @@ export type TaskCreateWithoutCreatorInput = {
   title: string
   position: number
   description?: string | null
+  estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: string | null
+  acceptanceCriteria?: string | null
   isDelete?: boolean
   priority?: number
   createdAt?: Date | string
   dueDate?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   assigneeds?: Prisma.AssigneedsCreateNestedManyWithoutTaskInput
-  files?: Prisma.FilesCreateNestedManyWithoutTaskInput
+  members?: Prisma.TaskMemberCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsCreateNestedManyWithoutTaskInput
   tags?: Prisma.TaskTagCreateNestedManyWithoutTaskInput
+  contents?: Prisma.TaskContentCreateNestedManyWithoutTaskInput
   board: Prisma.BoardCreateNestedOneWithoutTasksInput
   cycle?: Prisma.CycleCreateNestedOneWithoutTasksInput
+  workflowStage?: Prisma.WorkflowStageCreateNestedOneWithoutTasksInput
   user?: Prisma.UserCreateNestedOneWithoutTaskInput
 }
 
@@ -892,18 +1062,23 @@ export type TaskUncheckedCreateWithoutCreatorInput = {
   title: string
   position: number
   description?: string | null
+  estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: string | null
+  acceptanceCriteria?: string | null
   isDelete?: boolean
   priority?: number
   censorId?: bigint | number | null
   createdAt?: Date | string
   dueDate?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   cycleId?: bigint | number | null
+  workflowStageId?: bigint | number | null
   boardId: bigint | number
   assigneeds?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutTaskInput
-  files?: Prisma.FilesUncheckedCreateNestedManyWithoutTaskInput
+  members?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutTaskInput
   tags?: Prisma.TaskTagUncheckedCreateNestedManyWithoutTaskInput
+  contents?: Prisma.TaskContentUncheckedCreateNestedManyWithoutTaskInput
 }
 
 export type TaskCreateOrConnectWithoutCreatorInput = {
@@ -922,18 +1097,23 @@ export type TaskCreateWithoutUserInput = {
   title: string
   position: number
   description?: string | null
+  estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: string | null
+  acceptanceCriteria?: string | null
   isDelete?: boolean
   priority?: number
   createdAt?: Date | string
   dueDate?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   assigneeds?: Prisma.AssigneedsCreateNestedManyWithoutTaskInput
-  files?: Prisma.FilesCreateNestedManyWithoutTaskInput
+  members?: Prisma.TaskMemberCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsCreateNestedManyWithoutTaskInput
   tags?: Prisma.TaskTagCreateNestedManyWithoutTaskInput
+  contents?: Prisma.TaskContentCreateNestedManyWithoutTaskInput
   board: Prisma.BoardCreateNestedOneWithoutTasksInput
   creator: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
   cycle?: Prisma.CycleCreateNestedOneWithoutTasksInput
+  workflowStage?: Prisma.WorkflowStageCreateNestedOneWithoutTasksInput
 }
 
 export type TaskUncheckedCreateWithoutUserInput = {
@@ -942,18 +1122,23 @@ export type TaskUncheckedCreateWithoutUserInput = {
   title: string
   position: number
   description?: string | null
+  estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: string | null
+  acceptanceCriteria?: string | null
   isDelete?: boolean
   priority?: number
   createdAt?: Date | string
   dueDate?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   creatorId: bigint | number
   cycleId?: bigint | number | null
+  workflowStageId?: bigint | number | null
   boardId: bigint | number
   assigneeds?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutTaskInput
-  files?: Prisma.FilesUncheckedCreateNestedManyWithoutTaskInput
+  members?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutTaskInput
   tags?: Prisma.TaskTagUncheckedCreateNestedManyWithoutTaskInput
+  contents?: Prisma.TaskContentUncheckedCreateNestedManyWithoutTaskInput
 }
 
 export type TaskCreateOrConnectWithoutUserInput = {
@@ -991,14 +1176,18 @@ export type TaskScalarWhereInput = {
   title?: Prisma.StringFilter<"Task"> | string
   position?: Prisma.IntFilter<"Task"> | number
   description?: Prisma.StringNullableFilter<"Task"> | string | null
+  estimate?: Prisma.DecimalNullableFilter<"Task"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.StringNullableFilter<"Task"> | string | null
+  acceptanceCriteria?: Prisma.StringNullableFilter<"Task"> | string | null
   isDelete?: Prisma.BoolFilter<"Task"> | boolean
   priority?: Prisma.IntFilter<"Task"> | number
   censorId?: Prisma.BigIntNullableFilter<"Task"> | bigint | number | null
   createdAt?: Prisma.DateTimeFilter<"Task"> | Date | string
   dueDate?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
-  updatedAt?: Prisma.DateTimeNullableFilter<"Task"> | Date | string | null
+  updatedAt?: Prisma.DateTimeFilter<"Task"> | Date | string
   creatorId?: Prisma.BigIntFilter<"Task"> | bigint | number
   cycleId?: Prisma.BigIntNullableFilter<"Task"> | bigint | number | null
+  workflowStageId?: Prisma.BigIntNullableFilter<"Task"> | bigint | number | null
   boardId?: Prisma.BigIntFilter<"Task"> | bigint | number
 }
 
@@ -1024,17 +1213,22 @@ export type TaskCreateWithoutBoardInput = {
   title: string
   position: number
   description?: string | null
+  estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: string | null
+  acceptanceCriteria?: string | null
   isDelete?: boolean
   priority?: number
   createdAt?: Date | string
   dueDate?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   assigneeds?: Prisma.AssigneedsCreateNestedManyWithoutTaskInput
-  files?: Prisma.FilesCreateNestedManyWithoutTaskInput
+  members?: Prisma.TaskMemberCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsCreateNestedManyWithoutTaskInput
   tags?: Prisma.TaskTagCreateNestedManyWithoutTaskInput
+  contents?: Prisma.TaskContentCreateNestedManyWithoutTaskInput
   creator: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
   cycle?: Prisma.CycleCreateNestedOneWithoutTasksInput
+  workflowStage?: Prisma.WorkflowStageCreateNestedOneWithoutTasksInput
   user?: Prisma.UserCreateNestedOneWithoutTaskInput
 }
 
@@ -1044,18 +1238,23 @@ export type TaskUncheckedCreateWithoutBoardInput = {
   title: string
   position: number
   description?: string | null
+  estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: string | null
+  acceptanceCriteria?: string | null
   isDelete?: boolean
   priority?: number
   censorId?: bigint | number | null
   createdAt?: Date | string
   dueDate?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   creatorId: bigint | number
   cycleId?: bigint | number | null
+  workflowStageId?: bigint | number | null
   assigneeds?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutTaskInput
-  files?: Prisma.FilesUncheckedCreateNestedManyWithoutTaskInput
+  members?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutTaskInput
   tags?: Prisma.TaskTagUncheckedCreateNestedManyWithoutTaskInput
+  contents?: Prisma.TaskContentUncheckedCreateNestedManyWithoutTaskInput
 }
 
 export type TaskCreateOrConnectWithoutBoardInput = {
@@ -1090,17 +1289,22 @@ export type TaskCreateWithoutCycleInput = {
   title: string
   position: number
   description?: string | null
+  estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: string | null
+  acceptanceCriteria?: string | null
   isDelete?: boolean
   priority?: number
   createdAt?: Date | string
   dueDate?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   assigneeds?: Prisma.AssigneedsCreateNestedManyWithoutTaskInput
-  files?: Prisma.FilesCreateNestedManyWithoutTaskInput
+  members?: Prisma.TaskMemberCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsCreateNestedManyWithoutTaskInput
   tags?: Prisma.TaskTagCreateNestedManyWithoutTaskInput
+  contents?: Prisma.TaskContentCreateNestedManyWithoutTaskInput
   board: Prisma.BoardCreateNestedOneWithoutTasksInput
   creator: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
+  workflowStage?: Prisma.WorkflowStageCreateNestedOneWithoutTasksInput
   user?: Prisma.UserCreateNestedOneWithoutTaskInput
 }
 
@@ -1110,18 +1314,23 @@ export type TaskUncheckedCreateWithoutCycleInput = {
   title: string
   position: number
   description?: string | null
+  estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: string | null
+  acceptanceCriteria?: string | null
   isDelete?: boolean
   priority?: number
   censorId?: bigint | number | null
   createdAt?: Date | string
   dueDate?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   creatorId: bigint | number
+  workflowStageId?: bigint | number | null
   boardId: bigint | number
   assigneeds?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutTaskInput
-  files?: Prisma.FilesUncheckedCreateNestedManyWithoutTaskInput
+  members?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutTaskInput
   tags?: Prisma.TaskTagUncheckedCreateNestedManyWithoutTaskInput
+  contents?: Prisma.TaskContentUncheckedCreateNestedManyWithoutTaskInput
 }
 
 export type TaskCreateOrConnectWithoutCycleInput = {
@@ -1150,23 +1359,336 @@ export type TaskUpdateManyWithWhereWithoutCycleInput = {
   data: Prisma.XOR<Prisma.TaskUpdateManyMutationInput, Prisma.TaskUncheckedUpdateManyWithoutCycleInput>
 }
 
+export type TaskCreateWithoutWorkflowStageInput = {
+  id?: bigint | number
+  uuid?: string
+  title: string
+  position: number
+  description?: string | null
+  estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: string | null
+  acceptanceCriteria?: string | null
+  isDelete?: boolean
+  priority?: number
+  createdAt?: Date | string
+  dueDate?: Date | string | null
+  updatedAt?: Date | string
+  assigneeds?: Prisma.AssigneedsCreateNestedManyWithoutTaskInput
+  members?: Prisma.TaskMemberCreateNestedManyWithoutTaskInput
+  comments?: Prisma.CommentsCreateNestedManyWithoutTaskInput
+  tags?: Prisma.TaskTagCreateNestedManyWithoutTaskInput
+  contents?: Prisma.TaskContentCreateNestedManyWithoutTaskInput
+  board: Prisma.BoardCreateNestedOneWithoutTasksInput
+  creator: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
+  cycle?: Prisma.CycleCreateNestedOneWithoutTasksInput
+  user?: Prisma.UserCreateNestedOneWithoutTaskInput
+}
+
+export type TaskUncheckedCreateWithoutWorkflowStageInput = {
+  id?: bigint | number
+  uuid?: string
+  title: string
+  position: number
+  description?: string | null
+  estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: string | null
+  acceptanceCriteria?: string | null
+  isDelete?: boolean
+  priority?: number
+  censorId?: bigint | number | null
+  createdAt?: Date | string
+  dueDate?: Date | string | null
+  updatedAt?: Date | string
+  creatorId: bigint | number
+  cycleId?: bigint | number | null
+  boardId: bigint | number
+  assigneeds?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutTaskInput
+  members?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutTaskInput
+  comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutTaskInput
+  tags?: Prisma.TaskTagUncheckedCreateNestedManyWithoutTaskInput
+  contents?: Prisma.TaskContentUncheckedCreateNestedManyWithoutTaskInput
+}
+
+export type TaskCreateOrConnectWithoutWorkflowStageInput = {
+  where: Prisma.TaskWhereUniqueInput
+  create: Prisma.XOR<Prisma.TaskCreateWithoutWorkflowStageInput, Prisma.TaskUncheckedCreateWithoutWorkflowStageInput>
+}
+
+export type TaskCreateManyWorkflowStageInputEnvelope = {
+  data: Prisma.TaskCreateManyWorkflowStageInput | Prisma.TaskCreateManyWorkflowStageInput[]
+  skipDuplicates?: boolean
+}
+
+export type TaskUpsertWithWhereUniqueWithoutWorkflowStageInput = {
+  where: Prisma.TaskWhereUniqueInput
+  update: Prisma.XOR<Prisma.TaskUpdateWithoutWorkflowStageInput, Prisma.TaskUncheckedUpdateWithoutWorkflowStageInput>
+  create: Prisma.XOR<Prisma.TaskCreateWithoutWorkflowStageInput, Prisma.TaskUncheckedCreateWithoutWorkflowStageInput>
+}
+
+export type TaskUpdateWithWhereUniqueWithoutWorkflowStageInput = {
+  where: Prisma.TaskWhereUniqueInput
+  data: Prisma.XOR<Prisma.TaskUpdateWithoutWorkflowStageInput, Prisma.TaskUncheckedUpdateWithoutWorkflowStageInput>
+}
+
+export type TaskUpdateManyWithWhereWithoutWorkflowStageInput = {
+  where: Prisma.TaskScalarWhereInput
+  data: Prisma.XOR<Prisma.TaskUpdateManyMutationInput, Prisma.TaskUncheckedUpdateManyWithoutWorkflowStageInput>
+}
+
+export type TaskCreateWithoutContentsInput = {
+  id?: bigint | number
+  uuid?: string
+  title: string
+  position: number
+  description?: string | null
+  estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: string | null
+  acceptanceCriteria?: string | null
+  isDelete?: boolean
+  priority?: number
+  createdAt?: Date | string
+  dueDate?: Date | string | null
+  updatedAt?: Date | string
+  assigneeds?: Prisma.AssigneedsCreateNestedManyWithoutTaskInput
+  members?: Prisma.TaskMemberCreateNestedManyWithoutTaskInput
+  comments?: Prisma.CommentsCreateNestedManyWithoutTaskInput
+  tags?: Prisma.TaskTagCreateNestedManyWithoutTaskInput
+  board: Prisma.BoardCreateNestedOneWithoutTasksInput
+  creator: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
+  cycle?: Prisma.CycleCreateNestedOneWithoutTasksInput
+  workflowStage?: Prisma.WorkflowStageCreateNestedOneWithoutTasksInput
+  user?: Prisma.UserCreateNestedOneWithoutTaskInput
+}
+
+export type TaskUncheckedCreateWithoutContentsInput = {
+  id?: bigint | number
+  uuid?: string
+  title: string
+  position: number
+  description?: string | null
+  estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: string | null
+  acceptanceCriteria?: string | null
+  isDelete?: boolean
+  priority?: number
+  censorId?: bigint | number | null
+  createdAt?: Date | string
+  dueDate?: Date | string | null
+  updatedAt?: Date | string
+  creatorId: bigint | number
+  cycleId?: bigint | number | null
+  workflowStageId?: bigint | number | null
+  boardId: bigint | number
+  assigneeds?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutTaskInput
+  members?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutTaskInput
+  comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutTaskInput
+  tags?: Prisma.TaskTagUncheckedCreateNestedManyWithoutTaskInput
+}
+
+export type TaskCreateOrConnectWithoutContentsInput = {
+  where: Prisma.TaskWhereUniqueInput
+  create: Prisma.XOR<Prisma.TaskCreateWithoutContentsInput, Prisma.TaskUncheckedCreateWithoutContentsInput>
+}
+
+export type TaskUpsertWithoutContentsInput = {
+  update: Prisma.XOR<Prisma.TaskUpdateWithoutContentsInput, Prisma.TaskUncheckedUpdateWithoutContentsInput>
+  create: Prisma.XOR<Prisma.TaskCreateWithoutContentsInput, Prisma.TaskUncheckedCreateWithoutContentsInput>
+  where?: Prisma.TaskWhereInput
+}
+
+export type TaskUpdateToOneWithWhereWithoutContentsInput = {
+  where?: Prisma.TaskWhereInput
+  data: Prisma.XOR<Prisma.TaskUpdateWithoutContentsInput, Prisma.TaskUncheckedUpdateWithoutContentsInput>
+}
+
+export type TaskUpdateWithoutContentsInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assigneeds?: Prisma.AssigneedsUpdateManyWithoutTaskNestedInput
+  members?: Prisma.TaskMemberUpdateManyWithoutTaskNestedInput
+  comments?: Prisma.CommentsUpdateManyWithoutTaskNestedInput
+  tags?: Prisma.TaskTagUpdateManyWithoutTaskNestedInput
+  board?: Prisma.BoardUpdateOneRequiredWithoutTasksNestedInput
+  creator?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
+  cycle?: Prisma.CycleUpdateOneWithoutTasksNestedInput
+  workflowStage?: Prisma.WorkflowStageUpdateOneWithoutTasksNestedInput
+  user?: Prisma.UserUpdateOneWithoutTaskNestedInput
+}
+
+export type TaskUncheckedUpdateWithoutContentsInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
+  censorId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  creatorId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  workflowStageId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  assigneeds?: Prisma.AssigneedsUncheckedUpdateManyWithoutTaskNestedInput
+  members?: Prisma.TaskMemberUncheckedUpdateManyWithoutTaskNestedInput
+  comments?: Prisma.CommentsUncheckedUpdateManyWithoutTaskNestedInput
+  tags?: Prisma.TaskTagUncheckedUpdateManyWithoutTaskNestedInput
+}
+
+export type TaskCreateWithoutMembersInput = {
+  id?: bigint | number
+  uuid?: string
+  title: string
+  position: number
+  description?: string | null
+  estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: string | null
+  acceptanceCriteria?: string | null
+  isDelete?: boolean
+  priority?: number
+  createdAt?: Date | string
+  dueDate?: Date | string | null
+  updatedAt?: Date | string
+  assigneeds?: Prisma.AssigneedsCreateNestedManyWithoutTaskInput
+  comments?: Prisma.CommentsCreateNestedManyWithoutTaskInput
+  tags?: Prisma.TaskTagCreateNestedManyWithoutTaskInput
+  contents?: Prisma.TaskContentCreateNestedManyWithoutTaskInput
+  board: Prisma.BoardCreateNestedOneWithoutTasksInput
+  creator: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
+  cycle?: Prisma.CycleCreateNestedOneWithoutTasksInput
+  workflowStage?: Prisma.WorkflowStageCreateNestedOneWithoutTasksInput
+  user?: Prisma.UserCreateNestedOneWithoutTaskInput
+}
+
+export type TaskUncheckedCreateWithoutMembersInput = {
+  id?: bigint | number
+  uuid?: string
+  title: string
+  position: number
+  description?: string | null
+  estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: string | null
+  acceptanceCriteria?: string | null
+  isDelete?: boolean
+  priority?: number
+  censorId?: bigint | number | null
+  createdAt?: Date | string
+  dueDate?: Date | string | null
+  updatedAt?: Date | string
+  creatorId: bigint | number
+  cycleId?: bigint | number | null
+  workflowStageId?: bigint | number | null
+  boardId: bigint | number
+  assigneeds?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutTaskInput
+  comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutTaskInput
+  tags?: Prisma.TaskTagUncheckedCreateNestedManyWithoutTaskInput
+  contents?: Prisma.TaskContentUncheckedCreateNestedManyWithoutTaskInput
+}
+
+export type TaskCreateOrConnectWithoutMembersInput = {
+  where: Prisma.TaskWhereUniqueInput
+  create: Prisma.XOR<Prisma.TaskCreateWithoutMembersInput, Prisma.TaskUncheckedCreateWithoutMembersInput>
+}
+
+export type TaskUpsertWithoutMembersInput = {
+  update: Prisma.XOR<Prisma.TaskUpdateWithoutMembersInput, Prisma.TaskUncheckedUpdateWithoutMembersInput>
+  create: Prisma.XOR<Prisma.TaskCreateWithoutMembersInput, Prisma.TaskUncheckedCreateWithoutMembersInput>
+  where?: Prisma.TaskWhereInput
+}
+
+export type TaskUpdateToOneWithWhereWithoutMembersInput = {
+  where?: Prisma.TaskWhereInput
+  data: Prisma.XOR<Prisma.TaskUpdateWithoutMembersInput, Prisma.TaskUncheckedUpdateWithoutMembersInput>
+}
+
+export type TaskUpdateWithoutMembersInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assigneeds?: Prisma.AssigneedsUpdateManyWithoutTaskNestedInput
+  comments?: Prisma.CommentsUpdateManyWithoutTaskNestedInput
+  tags?: Prisma.TaskTagUpdateManyWithoutTaskNestedInput
+  contents?: Prisma.TaskContentUpdateManyWithoutTaskNestedInput
+  board?: Prisma.BoardUpdateOneRequiredWithoutTasksNestedInput
+  creator?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
+  cycle?: Prisma.CycleUpdateOneWithoutTasksNestedInput
+  workflowStage?: Prisma.WorkflowStageUpdateOneWithoutTasksNestedInput
+  user?: Prisma.UserUpdateOneWithoutTaskNestedInput
+}
+
+export type TaskUncheckedUpdateWithoutMembersInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
+  censorId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  creatorId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  workflowStageId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  assigneeds?: Prisma.AssigneedsUncheckedUpdateManyWithoutTaskNestedInput
+  comments?: Prisma.CommentsUncheckedUpdateManyWithoutTaskNestedInput
+  tags?: Prisma.TaskTagUncheckedUpdateManyWithoutTaskNestedInput
+  contents?: Prisma.TaskContentUncheckedUpdateManyWithoutTaskNestedInput
+}
+
 export type TaskCreateWithoutTagsInput = {
   id?: bigint | number
   uuid?: string
   title: string
   position: number
   description?: string | null
+  estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: string | null
+  acceptanceCriteria?: string | null
   isDelete?: boolean
   priority?: number
   createdAt?: Date | string
   dueDate?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   assigneeds?: Prisma.AssigneedsCreateNestedManyWithoutTaskInput
-  files?: Prisma.FilesCreateNestedManyWithoutTaskInput
+  members?: Prisma.TaskMemberCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsCreateNestedManyWithoutTaskInput
+  contents?: Prisma.TaskContentCreateNestedManyWithoutTaskInput
   board: Prisma.BoardCreateNestedOneWithoutTasksInput
   creator: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
   cycle?: Prisma.CycleCreateNestedOneWithoutTasksInput
+  workflowStage?: Prisma.WorkflowStageCreateNestedOneWithoutTasksInput
   user?: Prisma.UserCreateNestedOneWithoutTaskInput
 }
 
@@ -1176,18 +1698,23 @@ export type TaskUncheckedCreateWithoutTagsInput = {
   title: string
   position: number
   description?: string | null
+  estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: string | null
+  acceptanceCriteria?: string | null
   isDelete?: boolean
   priority?: number
   censorId?: bigint | number | null
   createdAt?: Date | string
   dueDate?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   creatorId: bigint | number
   cycleId?: bigint | number | null
+  workflowStageId?: bigint | number | null
   boardId: bigint | number
   assigneeds?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutTaskInput
-  files?: Prisma.FilesUncheckedCreateNestedManyWithoutTaskInput
+  members?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutTaskInput
+  contents?: Prisma.TaskContentUncheckedCreateNestedManyWithoutTaskInput
 }
 
 export type TaskCreateOrConnectWithoutTagsInput = {
@@ -1212,17 +1739,22 @@ export type TaskUpdateWithoutTagsInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assigneeds?: Prisma.AssigneedsUpdateManyWithoutTaskNestedInput
-  files?: Prisma.FilesUpdateManyWithoutTaskNestedInput
+  members?: Prisma.TaskMemberUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUpdateManyWithoutTaskNestedInput
+  contents?: Prisma.TaskContentUpdateManyWithoutTaskNestedInput
   board?: Prisma.BoardUpdateOneRequiredWithoutTasksNestedInput
   creator?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
   cycle?: Prisma.CycleUpdateOneWithoutTasksNestedInput
+  workflowStage?: Prisma.WorkflowStageUpdateOneWithoutTasksNestedInput
   user?: Prisma.UserUpdateOneWithoutTaskNestedInput
 }
 
@@ -1232,18 +1764,23 @@ export type TaskUncheckedUpdateWithoutTagsInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   censorId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   creatorId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  workflowStageId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   assigneeds?: Prisma.AssigneedsUncheckedUpdateManyWithoutTaskNestedInput
-  files?: Prisma.FilesUncheckedUpdateManyWithoutTaskNestedInput
+  members?: Prisma.TaskMemberUncheckedUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutTaskNestedInput
+  contents?: Prisma.TaskContentUncheckedUpdateManyWithoutTaskNestedInput
 }
 
 export type TaskCreateWithoutCommentsInput = {
@@ -1252,17 +1789,22 @@ export type TaskCreateWithoutCommentsInput = {
   title: string
   position: number
   description?: string | null
+  estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: string | null
+  acceptanceCriteria?: string | null
   isDelete?: boolean
   priority?: number
   createdAt?: Date | string
   dueDate?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   assigneeds?: Prisma.AssigneedsCreateNestedManyWithoutTaskInput
-  files?: Prisma.FilesCreateNestedManyWithoutTaskInput
+  members?: Prisma.TaskMemberCreateNestedManyWithoutTaskInput
   tags?: Prisma.TaskTagCreateNestedManyWithoutTaskInput
+  contents?: Prisma.TaskContentCreateNestedManyWithoutTaskInput
   board: Prisma.BoardCreateNestedOneWithoutTasksInput
   creator: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
   cycle?: Prisma.CycleCreateNestedOneWithoutTasksInput
+  workflowStage?: Prisma.WorkflowStageCreateNestedOneWithoutTasksInput
   user?: Prisma.UserCreateNestedOneWithoutTaskInput
 }
 
@@ -1272,18 +1814,23 @@ export type TaskUncheckedCreateWithoutCommentsInput = {
   title: string
   position: number
   description?: string | null
+  estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: string | null
+  acceptanceCriteria?: string | null
   isDelete?: boolean
   priority?: number
   censorId?: bigint | number | null
   createdAt?: Date | string
   dueDate?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   creatorId: bigint | number
   cycleId?: bigint | number | null
+  workflowStageId?: bigint | number | null
   boardId: bigint | number
   assigneeds?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutTaskInput
-  files?: Prisma.FilesUncheckedCreateNestedManyWithoutTaskInput
+  members?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutTaskInput
   tags?: Prisma.TaskTagUncheckedCreateNestedManyWithoutTaskInput
+  contents?: Prisma.TaskContentUncheckedCreateNestedManyWithoutTaskInput
 }
 
 export type TaskCreateOrConnectWithoutCommentsInput = {
@@ -1308,17 +1855,22 @@ export type TaskUpdateWithoutCommentsInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assigneeds?: Prisma.AssigneedsUpdateManyWithoutTaskNestedInput
-  files?: Prisma.FilesUpdateManyWithoutTaskNestedInput
+  members?: Prisma.TaskMemberUpdateManyWithoutTaskNestedInput
   tags?: Prisma.TaskTagUpdateManyWithoutTaskNestedInput
+  contents?: Prisma.TaskContentUpdateManyWithoutTaskNestedInput
   board?: Prisma.BoardUpdateOneRequiredWithoutTasksNestedInput
   creator?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
   cycle?: Prisma.CycleUpdateOneWithoutTasksNestedInput
+  workflowStage?: Prisma.WorkflowStageUpdateOneWithoutTasksNestedInput
   user?: Prisma.UserUpdateOneWithoutTaskNestedInput
 }
 
@@ -1328,114 +1880,23 @@ export type TaskUncheckedUpdateWithoutCommentsInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   censorId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   creatorId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  workflowStageId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   assigneeds?: Prisma.AssigneedsUncheckedUpdateManyWithoutTaskNestedInput
-  files?: Prisma.FilesUncheckedUpdateManyWithoutTaskNestedInput
+  members?: Prisma.TaskMemberUncheckedUpdateManyWithoutTaskNestedInput
   tags?: Prisma.TaskTagUncheckedUpdateManyWithoutTaskNestedInput
-}
-
-export type TaskCreateWithoutFilesInput = {
-  id?: bigint | number
-  uuid?: string
-  title: string
-  position: number
-  description?: string | null
-  isDelete?: boolean
-  priority?: number
-  createdAt?: Date | string
-  dueDate?: Date | string | null
-  updatedAt?: Date | string | null
-  assigneeds?: Prisma.AssigneedsCreateNestedManyWithoutTaskInput
-  comments?: Prisma.CommentsCreateNestedManyWithoutTaskInput
-  tags?: Prisma.TaskTagCreateNestedManyWithoutTaskInput
-  board: Prisma.BoardCreateNestedOneWithoutTasksInput
-  creator: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
-  cycle?: Prisma.CycleCreateNestedOneWithoutTasksInput
-  user?: Prisma.UserCreateNestedOneWithoutTaskInput
-}
-
-export type TaskUncheckedCreateWithoutFilesInput = {
-  id?: bigint | number
-  uuid?: string
-  title: string
-  position: number
-  description?: string | null
-  isDelete?: boolean
-  priority?: number
-  censorId?: bigint | number | null
-  createdAt?: Date | string
-  dueDate?: Date | string | null
-  updatedAt?: Date | string | null
-  creatorId: bigint | number
-  cycleId?: bigint | number | null
-  boardId: bigint | number
-  assigneeds?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutTaskInput
-  comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutTaskInput
-  tags?: Prisma.TaskTagUncheckedCreateNestedManyWithoutTaskInput
-}
-
-export type TaskCreateOrConnectWithoutFilesInput = {
-  where: Prisma.TaskWhereUniqueInput
-  create: Prisma.XOR<Prisma.TaskCreateWithoutFilesInput, Prisma.TaskUncheckedCreateWithoutFilesInput>
-}
-
-export type TaskUpsertWithoutFilesInput = {
-  update: Prisma.XOR<Prisma.TaskUpdateWithoutFilesInput, Prisma.TaskUncheckedUpdateWithoutFilesInput>
-  create: Prisma.XOR<Prisma.TaskCreateWithoutFilesInput, Prisma.TaskUncheckedCreateWithoutFilesInput>
-  where?: Prisma.TaskWhereInput
-}
-
-export type TaskUpdateToOneWithWhereWithoutFilesInput = {
-  where?: Prisma.TaskWhereInput
-  data: Prisma.XOR<Prisma.TaskUpdateWithoutFilesInput, Prisma.TaskUncheckedUpdateWithoutFilesInput>
-}
-
-export type TaskUpdateWithoutFilesInput = {
-  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  uuid?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  position?: Prisma.IntFieldUpdateOperationsInput | number
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  priority?: Prisma.IntFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  assigneeds?: Prisma.AssigneedsUpdateManyWithoutTaskNestedInput
-  comments?: Prisma.CommentsUpdateManyWithoutTaskNestedInput
-  tags?: Prisma.TaskTagUpdateManyWithoutTaskNestedInput
-  board?: Prisma.BoardUpdateOneRequiredWithoutTasksNestedInput
-  creator?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
-  cycle?: Prisma.CycleUpdateOneWithoutTasksNestedInput
-  user?: Prisma.UserUpdateOneWithoutTaskNestedInput
-}
-
-export type TaskUncheckedUpdateWithoutFilesInput = {
-  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  uuid?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  position?: Prisma.IntFieldUpdateOperationsInput | number
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  priority?: Prisma.IntFieldUpdateOperationsInput | number
-  censorId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  creatorId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
-  boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  assigneeds?: Prisma.AssigneedsUncheckedUpdateManyWithoutTaskNestedInput
-  comments?: Prisma.CommentsUncheckedUpdateManyWithoutTaskNestedInput
-  tags?: Prisma.TaskTagUncheckedUpdateManyWithoutTaskNestedInput
+  contents?: Prisma.TaskContentUncheckedUpdateManyWithoutTaskNestedInput
 }
 
 export type TaskCreateWithoutAssigneedsInput = {
@@ -1444,17 +1905,22 @@ export type TaskCreateWithoutAssigneedsInput = {
   title: string
   position: number
   description?: string | null
+  estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: string | null
+  acceptanceCriteria?: string | null
   isDelete?: boolean
   priority?: number
   createdAt?: Date | string
   dueDate?: Date | string | null
-  updatedAt?: Date | string | null
-  files?: Prisma.FilesCreateNestedManyWithoutTaskInput
+  updatedAt?: Date | string
+  members?: Prisma.TaskMemberCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsCreateNestedManyWithoutTaskInput
   tags?: Prisma.TaskTagCreateNestedManyWithoutTaskInput
+  contents?: Prisma.TaskContentCreateNestedManyWithoutTaskInput
   board: Prisma.BoardCreateNestedOneWithoutTasksInput
   creator: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
   cycle?: Prisma.CycleCreateNestedOneWithoutTasksInput
+  workflowStage?: Prisma.WorkflowStageCreateNestedOneWithoutTasksInput
   user?: Prisma.UserCreateNestedOneWithoutTaskInput
 }
 
@@ -1464,18 +1930,23 @@ export type TaskUncheckedCreateWithoutAssigneedsInput = {
   title: string
   position: number
   description?: string | null
+  estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: string | null
+  acceptanceCriteria?: string | null
   isDelete?: boolean
   priority?: number
   censorId?: bigint | number | null
   createdAt?: Date | string
   dueDate?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   creatorId: bigint | number
   cycleId?: bigint | number | null
+  workflowStageId?: bigint | number | null
   boardId: bigint | number
-  files?: Prisma.FilesUncheckedCreateNestedManyWithoutTaskInput
+  members?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutTaskInput
   tags?: Prisma.TaskTagUncheckedCreateNestedManyWithoutTaskInput
+  contents?: Prisma.TaskContentUncheckedCreateNestedManyWithoutTaskInput
 }
 
 export type TaskCreateOrConnectWithoutAssigneedsInput = {
@@ -1500,17 +1971,22 @@ export type TaskUpdateWithoutAssigneedsInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  files?: Prisma.FilesUpdateManyWithoutTaskNestedInput
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  members?: Prisma.TaskMemberUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUpdateManyWithoutTaskNestedInput
   tags?: Prisma.TaskTagUpdateManyWithoutTaskNestedInput
+  contents?: Prisma.TaskContentUpdateManyWithoutTaskNestedInput
   board?: Prisma.BoardUpdateOneRequiredWithoutTasksNestedInput
   creator?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
   cycle?: Prisma.CycleUpdateOneWithoutTasksNestedInput
+  workflowStage?: Prisma.WorkflowStageUpdateOneWithoutTasksNestedInput
   user?: Prisma.UserUpdateOneWithoutTaskNestedInput
 }
 
@@ -1520,18 +1996,23 @@ export type TaskUncheckedUpdateWithoutAssigneedsInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   censorId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   creatorId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  workflowStageId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
-  files?: Prisma.FilesUncheckedUpdateManyWithoutTaskNestedInput
+  members?: Prisma.TaskMemberUncheckedUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutTaskNestedInput
   tags?: Prisma.TaskTagUncheckedUpdateManyWithoutTaskNestedInput
+  contents?: Prisma.TaskContentUncheckedUpdateManyWithoutTaskNestedInput
 }
 
 export type TaskCreateManyCreatorInput = {
@@ -1540,13 +2021,17 @@ export type TaskCreateManyCreatorInput = {
   title: string
   position: number
   description?: string | null
+  estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: string | null
+  acceptanceCriteria?: string | null
   isDelete?: boolean
   priority?: number
   censorId?: bigint | number | null
   createdAt?: Date | string
   dueDate?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   cycleId?: bigint | number | null
+  workflowStageId?: bigint | number | null
   boardId: bigint | number
 }
 
@@ -1556,13 +2041,17 @@ export type TaskCreateManyUserInput = {
   title: string
   position: number
   description?: string | null
+  estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: string | null
+  acceptanceCriteria?: string | null
   isDelete?: boolean
   priority?: number
   createdAt?: Date | string
   dueDate?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   creatorId: bigint | number
   cycleId?: bigint | number | null
+  workflowStageId?: bigint | number | null
   boardId: bigint | number
 }
 
@@ -1572,17 +2061,22 @@ export type TaskUpdateWithoutCreatorInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assigneeds?: Prisma.AssigneedsUpdateManyWithoutTaskNestedInput
-  files?: Prisma.FilesUpdateManyWithoutTaskNestedInput
+  members?: Prisma.TaskMemberUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUpdateManyWithoutTaskNestedInput
   tags?: Prisma.TaskTagUpdateManyWithoutTaskNestedInput
+  contents?: Prisma.TaskContentUpdateManyWithoutTaskNestedInput
   board?: Prisma.BoardUpdateOneRequiredWithoutTasksNestedInput
   cycle?: Prisma.CycleUpdateOneWithoutTasksNestedInput
+  workflowStage?: Prisma.WorkflowStageUpdateOneWithoutTasksNestedInput
   user?: Prisma.UserUpdateOneWithoutTaskNestedInput
 }
 
@@ -1592,18 +2086,23 @@ export type TaskUncheckedUpdateWithoutCreatorInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   censorId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  workflowStageId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   assigneeds?: Prisma.AssigneedsUncheckedUpdateManyWithoutTaskNestedInput
-  files?: Prisma.FilesUncheckedUpdateManyWithoutTaskNestedInput
+  members?: Prisma.TaskMemberUncheckedUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutTaskNestedInput
   tags?: Prisma.TaskTagUncheckedUpdateManyWithoutTaskNestedInput
+  contents?: Prisma.TaskContentUncheckedUpdateManyWithoutTaskNestedInput
 }
 
 export type TaskUncheckedUpdateManyWithoutCreatorInput = {
@@ -1612,13 +2111,17 @@ export type TaskUncheckedUpdateManyWithoutCreatorInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   censorId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  workflowStageId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
 }
 
@@ -1628,18 +2131,23 @@ export type TaskUpdateWithoutUserInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assigneeds?: Prisma.AssigneedsUpdateManyWithoutTaskNestedInput
-  files?: Prisma.FilesUpdateManyWithoutTaskNestedInput
+  members?: Prisma.TaskMemberUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUpdateManyWithoutTaskNestedInput
   tags?: Prisma.TaskTagUpdateManyWithoutTaskNestedInput
+  contents?: Prisma.TaskContentUpdateManyWithoutTaskNestedInput
   board?: Prisma.BoardUpdateOneRequiredWithoutTasksNestedInput
   creator?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
   cycle?: Prisma.CycleUpdateOneWithoutTasksNestedInput
+  workflowStage?: Prisma.WorkflowStageUpdateOneWithoutTasksNestedInput
 }
 
 export type TaskUncheckedUpdateWithoutUserInput = {
@@ -1648,18 +2156,23 @@ export type TaskUncheckedUpdateWithoutUserInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   creatorId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  workflowStageId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   assigneeds?: Prisma.AssigneedsUncheckedUpdateManyWithoutTaskNestedInput
-  files?: Prisma.FilesUncheckedUpdateManyWithoutTaskNestedInput
+  members?: Prisma.TaskMemberUncheckedUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutTaskNestedInput
   tags?: Prisma.TaskTagUncheckedUpdateManyWithoutTaskNestedInput
+  contents?: Prisma.TaskContentUncheckedUpdateManyWithoutTaskNestedInput
 }
 
 export type TaskUncheckedUpdateManyWithoutUserInput = {
@@ -1668,13 +2181,17 @@ export type TaskUncheckedUpdateManyWithoutUserInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   creatorId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  workflowStageId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
 }
 
@@ -1684,14 +2201,18 @@ export type TaskCreateManyBoardInput = {
   title: string
   position: number
   description?: string | null
+  estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: string | null
+  acceptanceCriteria?: string | null
   isDelete?: boolean
   priority?: number
   censorId?: bigint | number | null
   createdAt?: Date | string
   dueDate?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   creatorId: bigint | number
   cycleId?: bigint | number | null
+  workflowStageId?: bigint | number | null
 }
 
 export type TaskUpdateWithoutBoardInput = {
@@ -1700,17 +2221,22 @@ export type TaskUpdateWithoutBoardInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assigneeds?: Prisma.AssigneedsUpdateManyWithoutTaskNestedInput
-  files?: Prisma.FilesUpdateManyWithoutTaskNestedInput
+  members?: Prisma.TaskMemberUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUpdateManyWithoutTaskNestedInput
   tags?: Prisma.TaskTagUpdateManyWithoutTaskNestedInput
+  contents?: Prisma.TaskContentUpdateManyWithoutTaskNestedInput
   creator?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
   cycle?: Prisma.CycleUpdateOneWithoutTasksNestedInput
+  workflowStage?: Prisma.WorkflowStageUpdateOneWithoutTasksNestedInput
   user?: Prisma.UserUpdateOneWithoutTaskNestedInput
 }
 
@@ -1720,18 +2246,23 @@ export type TaskUncheckedUpdateWithoutBoardInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   censorId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   creatorId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  workflowStageId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   assigneeds?: Prisma.AssigneedsUncheckedUpdateManyWithoutTaskNestedInput
-  files?: Prisma.FilesUncheckedUpdateManyWithoutTaskNestedInput
+  members?: Prisma.TaskMemberUncheckedUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutTaskNestedInput
   tags?: Prisma.TaskTagUncheckedUpdateManyWithoutTaskNestedInput
+  contents?: Prisma.TaskContentUncheckedUpdateManyWithoutTaskNestedInput
 }
 
 export type TaskUncheckedUpdateManyWithoutBoardInput = {
@@ -1740,14 +2271,18 @@ export type TaskUncheckedUpdateManyWithoutBoardInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   censorId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   creatorId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  workflowStageId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
 }
 
 export type TaskCreateManyCycleInput = {
@@ -1756,13 +2291,17 @@ export type TaskCreateManyCycleInput = {
   title: string
   position: number
   description?: string | null
+  estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: string | null
+  acceptanceCriteria?: string | null
   isDelete?: boolean
   priority?: number
   censorId?: bigint | number | null
   createdAt?: Date | string
   dueDate?: Date | string | null
-  updatedAt?: Date | string | null
+  updatedAt?: Date | string
   creatorId: bigint | number
+  workflowStageId?: bigint | number | null
   boardId: bigint | number
 }
 
@@ -1772,17 +2311,22 @@ export type TaskUpdateWithoutCycleInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assigneeds?: Prisma.AssigneedsUpdateManyWithoutTaskNestedInput
-  files?: Prisma.FilesUpdateManyWithoutTaskNestedInput
+  members?: Prisma.TaskMemberUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUpdateManyWithoutTaskNestedInput
   tags?: Prisma.TaskTagUpdateManyWithoutTaskNestedInput
+  contents?: Prisma.TaskContentUpdateManyWithoutTaskNestedInput
   board?: Prisma.BoardUpdateOneRequiredWithoutTasksNestedInput
   creator?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
+  workflowStage?: Prisma.WorkflowStageUpdateOneWithoutTasksNestedInput
   user?: Prisma.UserUpdateOneWithoutTaskNestedInput
 }
 
@@ -1792,18 +2336,23 @@ export type TaskUncheckedUpdateWithoutCycleInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   censorId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   creatorId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  workflowStageId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   assigneeds?: Prisma.AssigneedsUncheckedUpdateManyWithoutTaskNestedInput
-  files?: Prisma.FilesUncheckedUpdateManyWithoutTaskNestedInput
+  members?: Prisma.TaskMemberUncheckedUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutTaskNestedInput
   tags?: Prisma.TaskTagUncheckedUpdateManyWithoutTaskNestedInput
+  contents?: Prisma.TaskContentUncheckedUpdateManyWithoutTaskNestedInput
 }
 
 export type TaskUncheckedUpdateManyWithoutCycleInput = {
@@ -1812,13 +2361,107 @@ export type TaskUncheckedUpdateManyWithoutCycleInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priority?: Prisma.IntFieldUpdateOperationsInput | number
   censorId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   creatorId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  workflowStageId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+}
+
+export type TaskCreateManyWorkflowStageInput = {
+  id?: bigint | number
+  uuid?: string
+  title: string
+  position: number
+  description?: string | null
+  estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: string | null
+  acceptanceCriteria?: string | null
+  isDelete?: boolean
+  priority?: number
+  censorId?: bigint | number | null
+  createdAt?: Date | string
+  dueDate?: Date | string | null
+  updatedAt?: Date | string
+  creatorId: bigint | number
+  cycleId?: bigint | number | null
+  boardId: bigint | number
+}
+
+export type TaskUpdateWithoutWorkflowStageInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assigneeds?: Prisma.AssigneedsUpdateManyWithoutTaskNestedInput
+  members?: Prisma.TaskMemberUpdateManyWithoutTaskNestedInput
+  comments?: Prisma.CommentsUpdateManyWithoutTaskNestedInput
+  tags?: Prisma.TaskTagUpdateManyWithoutTaskNestedInput
+  contents?: Prisma.TaskContentUpdateManyWithoutTaskNestedInput
+  board?: Prisma.BoardUpdateOneRequiredWithoutTasksNestedInput
+  creator?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
+  cycle?: Prisma.CycleUpdateOneWithoutTasksNestedInput
+  user?: Prisma.UserUpdateOneWithoutTaskNestedInput
+}
+
+export type TaskUncheckedUpdateWithoutWorkflowStageInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
+  censorId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  creatorId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  assigneeds?: Prisma.AssigneedsUncheckedUpdateManyWithoutTaskNestedInput
+  members?: Prisma.TaskMemberUncheckedUpdateManyWithoutTaskNestedInput
+  comments?: Prisma.CommentsUncheckedUpdateManyWithoutTaskNestedInput
+  tags?: Prisma.TaskTagUncheckedUpdateManyWithoutTaskNestedInput
+  contents?: Prisma.TaskContentUncheckedUpdateManyWithoutTaskNestedInput
+}
+
+export type TaskUncheckedUpdateManyWithoutWorkflowStageInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
+  censorId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  creatorId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
 }
 
@@ -1829,16 +2472,18 @@ export type TaskUncheckedUpdateManyWithoutCycleInput = {
 
 export type TaskCountOutputType = {
   assigneeds: number
-  files: number
+  members: number
   comments: number
   tags: number
+  contents: number
 }
 
 export type TaskCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   assigneeds?: boolean | TaskCountOutputTypeCountAssigneedsArgs
-  files?: boolean | TaskCountOutputTypeCountFilesArgs
+  members?: boolean | TaskCountOutputTypeCountMembersArgs
   comments?: boolean | TaskCountOutputTypeCountCommentsArgs
   tags?: boolean | TaskCountOutputTypeCountTagsArgs
+  contents?: boolean | TaskCountOutputTypeCountContentsArgs
 }
 
 /**
@@ -1861,8 +2506,8 @@ export type TaskCountOutputTypeCountAssigneedsArgs<ExtArgs extends runtime.Types
 /**
  * TaskCountOutputType without action
  */
-export type TaskCountOutputTypeCountFilesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.FilesWhereInput
+export type TaskCountOutputTypeCountMembersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TaskMemberWhereInput
 }
 
 /**
@@ -1879,6 +2524,13 @@ export type TaskCountOutputTypeCountTagsArgs<ExtArgs extends runtime.Types.Exten
   where?: Prisma.TaskTagWhereInput
 }
 
+/**
+ * TaskCountOutputType without action
+ */
+export type TaskCountOutputTypeCountContentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TaskContentWhereInput
+}
+
 
 export type TaskSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1886,6 +2538,9 @@ export type TaskSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   title?: boolean
   position?: boolean
   description?: boolean
+  estimate?: boolean
+  estimateUnit?: boolean
+  acceptanceCriteria?: boolean
   isDelete?: boolean
   priority?: boolean
   censorId?: boolean
@@ -1894,14 +2549,17 @@ export type TaskSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   updatedAt?: boolean
   creatorId?: boolean
   cycleId?: boolean
+  workflowStageId?: boolean
   boardId?: boolean
   assigneeds?: boolean | Prisma.Task$assigneedsArgs<ExtArgs>
-  files?: boolean | Prisma.Task$filesArgs<ExtArgs>
+  members?: boolean | Prisma.Task$membersArgs<ExtArgs>
   comments?: boolean | Prisma.Task$commentsArgs<ExtArgs>
   tags?: boolean | Prisma.Task$tagsArgs<ExtArgs>
+  contents?: boolean | Prisma.Task$contentsArgs<ExtArgs>
   board?: boolean | Prisma.BoardDefaultArgs<ExtArgs>
   creator?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   cycle?: boolean | Prisma.Task$cycleArgs<ExtArgs>
+  workflowStage?: boolean | Prisma.Task$workflowStageArgs<ExtArgs>
   user?: boolean | Prisma.Task$userArgs<ExtArgs>
   _count?: boolean | Prisma.TaskCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["task"]>
@@ -1912,6 +2570,9 @@ export type TaskSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   title?: boolean
   position?: boolean
   description?: boolean
+  estimate?: boolean
+  estimateUnit?: boolean
+  acceptanceCriteria?: boolean
   isDelete?: boolean
   priority?: boolean
   censorId?: boolean
@@ -1920,10 +2581,12 @@ export type TaskSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   updatedAt?: boolean
   creatorId?: boolean
   cycleId?: boolean
+  workflowStageId?: boolean
   boardId?: boolean
   board?: boolean | Prisma.BoardDefaultArgs<ExtArgs>
   creator?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   cycle?: boolean | Prisma.Task$cycleArgs<ExtArgs>
+  workflowStage?: boolean | Prisma.Task$workflowStageArgs<ExtArgs>
   user?: boolean | Prisma.Task$userArgs<ExtArgs>
 }, ExtArgs["result"]["task"]>
 
@@ -1933,6 +2596,9 @@ export type TaskSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   title?: boolean
   position?: boolean
   description?: boolean
+  estimate?: boolean
+  estimateUnit?: boolean
+  acceptanceCriteria?: boolean
   isDelete?: boolean
   priority?: boolean
   censorId?: boolean
@@ -1941,10 +2607,12 @@ export type TaskSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   updatedAt?: boolean
   creatorId?: boolean
   cycleId?: boolean
+  workflowStageId?: boolean
   boardId?: boolean
   board?: boolean | Prisma.BoardDefaultArgs<ExtArgs>
   creator?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   cycle?: boolean | Prisma.Task$cycleArgs<ExtArgs>
+  workflowStage?: boolean | Prisma.Task$workflowStageArgs<ExtArgs>
   user?: boolean | Prisma.Task$userArgs<ExtArgs>
 }, ExtArgs["result"]["task"]>
 
@@ -1954,6 +2622,9 @@ export type TaskSelectScalar = {
   title?: boolean
   position?: boolean
   description?: boolean
+  estimate?: boolean
+  estimateUnit?: boolean
+  acceptanceCriteria?: boolean
   isDelete?: boolean
   priority?: boolean
   censorId?: boolean
@@ -1962,18 +2633,21 @@ export type TaskSelectScalar = {
   updatedAt?: boolean
   creatorId?: boolean
   cycleId?: boolean
+  workflowStageId?: boolean
   boardId?: boolean
 }
 
-export type TaskOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "uuid" | "title" | "position" | "description" | "isDelete" | "priority" | "censorId" | "createdAt" | "dueDate" | "updatedAt" | "creatorId" | "cycleId" | "boardId", ExtArgs["result"]["task"]>
+export type TaskOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "uuid" | "title" | "position" | "description" | "estimate" | "estimateUnit" | "acceptanceCriteria" | "isDelete" | "priority" | "censorId" | "createdAt" | "dueDate" | "updatedAt" | "creatorId" | "cycleId" | "workflowStageId" | "boardId", ExtArgs["result"]["task"]>
 export type TaskInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   assigneeds?: boolean | Prisma.Task$assigneedsArgs<ExtArgs>
-  files?: boolean | Prisma.Task$filesArgs<ExtArgs>
+  members?: boolean | Prisma.Task$membersArgs<ExtArgs>
   comments?: boolean | Prisma.Task$commentsArgs<ExtArgs>
   tags?: boolean | Prisma.Task$tagsArgs<ExtArgs>
+  contents?: boolean | Prisma.Task$contentsArgs<ExtArgs>
   board?: boolean | Prisma.BoardDefaultArgs<ExtArgs>
   creator?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   cycle?: boolean | Prisma.Task$cycleArgs<ExtArgs>
+  workflowStage?: boolean | Prisma.Task$workflowStageArgs<ExtArgs>
   user?: boolean | Prisma.Task$userArgs<ExtArgs>
   _count?: boolean | Prisma.TaskCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1981,12 +2655,14 @@ export type TaskIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   board?: boolean | Prisma.BoardDefaultArgs<ExtArgs>
   creator?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   cycle?: boolean | Prisma.Task$cycleArgs<ExtArgs>
+  workflowStage?: boolean | Prisma.Task$workflowStageArgs<ExtArgs>
   user?: boolean | Prisma.Task$userArgs<ExtArgs>
 }
 export type TaskIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   board?: boolean | Prisma.BoardDefaultArgs<ExtArgs>
   creator?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   cycle?: boolean | Prisma.Task$cycleArgs<ExtArgs>
+  workflowStage?: boolean | Prisma.Task$workflowStageArgs<ExtArgs>
   user?: boolean | Prisma.Task$userArgs<ExtArgs>
 }
 
@@ -1994,12 +2670,14 @@ export type $TaskPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   name: "Task"
   objects: {
     assigneeds: Prisma.$AssigneedsPayload<ExtArgs>[]
-    files: Prisma.$FilesPayload<ExtArgs>[]
+    members: Prisma.$TaskMemberPayload<ExtArgs>[]
     comments: Prisma.$CommentsPayload<ExtArgs>[]
     tags: Prisma.$TaskTagPayload<ExtArgs>[]
+    contents: Prisma.$TaskContentPayload<ExtArgs>[]
     board: Prisma.$BoardPayload<ExtArgs>
     creator: Prisma.$UserPayload<ExtArgs>
     cycle: Prisma.$CyclePayload<ExtArgs> | null
+    workflowStage: Prisma.$WorkflowStagePayload<ExtArgs> | null
     user: Prisma.$UserPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -2008,14 +2686,18 @@ export type $TaskPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     title: string
     position: number
     description: string | null
+    estimate: runtime.Decimal | null
+    estimateUnit: string | null
+    acceptanceCriteria: string | null
     isDelete: boolean
     priority: number
     censorId: bigint | null
     createdAt: Date
     dueDate: Date | null
-    updatedAt: Date | null
+    updatedAt: Date
     creatorId: bigint
     cycleId: bigint | null
+    workflowStageId: bigint | null
     boardId: bigint
   }, ExtArgs["result"]["task"]>
   composites: {}
@@ -2412,12 +3094,14 @@ readonly fields: TaskFieldRefs;
 export interface Prisma__TaskClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   assigneeds<T extends Prisma.Task$assigneedsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$assigneedsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssigneedsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  files<T extends Prisma.Task$filesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$filesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FilesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  members<T extends Prisma.Task$membersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$membersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   comments<T extends Prisma.Task$commentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   tags<T extends Prisma.Task$tagsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$tagsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskTagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  contents<T extends Prisma.Task$contentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$contentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskContentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   board<T extends Prisma.BoardDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BoardDefaultArgs<ExtArgs>>): Prisma.Prisma__BoardClient<runtime.Types.Result.GetResult<Prisma.$BoardPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   creator<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   cycle<T extends Prisma.Task$cycleArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$cycleArgs<ExtArgs>>): Prisma.Prisma__CycleClient<runtime.Types.Result.GetResult<Prisma.$CyclePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  workflowStage<T extends Prisma.Task$workflowStageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$workflowStageArgs<ExtArgs>>): Prisma.Prisma__WorkflowStageClient<runtime.Types.Result.GetResult<Prisma.$WorkflowStagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   user<T extends Prisma.Task$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2453,6 +3137,9 @@ export interface TaskFieldRefs {
   readonly title: Prisma.FieldRef<"Task", 'String'>
   readonly position: Prisma.FieldRef<"Task", 'Int'>
   readonly description: Prisma.FieldRef<"Task", 'String'>
+  readonly estimate: Prisma.FieldRef<"Task", 'Decimal'>
+  readonly estimateUnit: Prisma.FieldRef<"Task", 'String'>
+  readonly acceptanceCriteria: Prisma.FieldRef<"Task", 'String'>
   readonly isDelete: Prisma.FieldRef<"Task", 'Boolean'>
   readonly priority: Prisma.FieldRef<"Task", 'Int'>
   readonly censorId: Prisma.FieldRef<"Task", 'BigInt'>
@@ -2461,6 +3148,7 @@ export interface TaskFieldRefs {
   readonly updatedAt: Prisma.FieldRef<"Task", 'DateTime'>
   readonly creatorId: Prisma.FieldRef<"Task", 'BigInt'>
   readonly cycleId: Prisma.FieldRef<"Task", 'BigInt'>
+  readonly workflowStageId: Prisma.FieldRef<"Task", 'BigInt'>
   readonly boardId: Prisma.FieldRef<"Task", 'BigInt'>
 }
     
@@ -2887,27 +3575,27 @@ export type Task$assigneedsArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
- * Task.files
+ * Task.members
  */
-export type Task$filesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Task$membersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Files
+   * Select specific fields to fetch from the TaskMember
    */
-  select?: Prisma.FilesSelect<ExtArgs> | null
+  select?: Prisma.TaskMemberSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Files
+   * Omit specific fields from the TaskMember
    */
-  omit?: Prisma.FilesOmit<ExtArgs> | null
+  omit?: Prisma.TaskMemberOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.FilesInclude<ExtArgs> | null
-  where?: Prisma.FilesWhereInput
-  orderBy?: Prisma.FilesOrderByWithRelationInput | Prisma.FilesOrderByWithRelationInput[]
-  cursor?: Prisma.FilesWhereUniqueInput
+  include?: Prisma.TaskMemberInclude<ExtArgs> | null
+  where?: Prisma.TaskMemberWhereInput
+  orderBy?: Prisma.TaskMemberOrderByWithRelationInput | Prisma.TaskMemberOrderByWithRelationInput[]
+  cursor?: Prisma.TaskMemberWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.FilesScalarFieldEnum | Prisma.FilesScalarFieldEnum[]
+  distinct?: Prisma.TaskMemberScalarFieldEnum | Prisma.TaskMemberScalarFieldEnum[]
 }
 
 /**
@@ -2959,6 +3647,30 @@ export type Task$tagsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 }
 
 /**
+ * Task.contents
+ */
+export type Task$contentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TaskContent
+   */
+  select?: Prisma.TaskContentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TaskContent
+   */
+  omit?: Prisma.TaskContentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TaskContentInclude<ExtArgs> | null
+  where?: Prisma.TaskContentWhereInput
+  orderBy?: Prisma.TaskContentOrderByWithRelationInput | Prisma.TaskContentOrderByWithRelationInput[]
+  cursor?: Prisma.TaskContentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TaskContentScalarFieldEnum | Prisma.TaskContentScalarFieldEnum[]
+}
+
+/**
  * Task.cycle
  */
 export type Task$cycleArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2975,6 +3687,25 @@ export type Task$cycleArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    */
   include?: Prisma.CycleInclude<ExtArgs> | null
   where?: Prisma.CycleWhereInput
+}
+
+/**
+ * Task.workflowStage
+ */
+export type Task$workflowStageArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkflowStage
+   */
+  select?: Prisma.WorkflowStageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkflowStage
+   */
+  omit?: Prisma.WorkflowStageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkflowStageInclude<ExtArgs> | null
+  where?: Prisma.WorkflowStageWhereInput
 }
 
 /**

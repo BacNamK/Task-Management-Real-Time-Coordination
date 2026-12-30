@@ -100,12 +100,20 @@ export class NotificationRepository {
       });
 
       if (!check.entityId) return null;
+      const permission = await tx.permission.findUniqueOrThrow({
+        where: { permissionKey: 'RESTRICTED' },
+        select: { id: true },
+      });
+      const defaultPermission = await tx.projectPermission.findUniqueOrThrow({
+        where: { permissionId: permission.id },
+        select: { id: true },
+      });
 
       return tx.projectMember.create({
         data: {
           role: 'MEMBER',
           userId: BigInt(user_Id),
-          permissionId: 1,
+          projectPermissionId: defaultPermission.id,
           projectId: BigInt(check.entityId),
         },
       });
@@ -158,3 +166,4 @@ export class NotificationRepository {
     );
   }
 }
+

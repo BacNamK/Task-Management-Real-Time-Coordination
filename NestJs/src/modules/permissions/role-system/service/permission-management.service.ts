@@ -36,18 +36,20 @@ export class PermissionManagementService {
 
   async list(userId: string) {
     await this.authorize(userId);
-    return prisma.systemPermission.findMany({
+    return prisma.permission.findMany({
       orderBy: { permissionKey: 'asc' },
     });
   }
 
   async create(
     userId: string,
-    body: { permissionKey: string; description: string },
+    body: { permissionKey: string; description: string; scope?: `systems` | `projects` },
   ) {
     await this.authorize(userId);
     try {
-      return await prisma.systemPermission.create({ data: body });
+      return await prisma.permission.create({
+        data: { ...body, scope: body.scope ?? 'systems' },
+      });
     } catch {
       throw ExceptionHandler.conflict('PERMISSION_KEY_ALREADY_EXISTS');
     }
@@ -56,15 +58,15 @@ export class PermissionManagementService {
   async update(
     userId: string,
     permissionId: number,
-    body: { permissionKey?: string; description?: string },
+    body: { permissionKey?: string; description?: string; scope?: `systems` | `projects` },
   ) {
     await this.authorize(userId);
-    const permission = await prisma.systemPermission.findUnique({
+    const permission = await prisma.permission.findUnique({
       where: { id: permissionId },
     });
     if (!permission) throw ExceptionHandler.notFound('PERMISSION_NOT_FOUND');
     try {
-      return await prisma.systemPermission.update({
+      return await prisma.permission.update({
         where: { id: permissionId },
         data: body,
       });
@@ -75,7 +77,7 @@ export class PermissionManagementService {
 
   async delete(userId: string, permissionId: number) {
     await this.authorize(userId);
-    const permission = await prisma.systemPermission.findUnique({
+    const permission = await prisma.permission.findUnique({
       where: { id: permissionId },
       include: { _count: { select: { rolePermissions: true } } },
     });
@@ -83,7 +85,8 @@ export class PermissionManagementService {
     if (permission._count.rolePermissions > 0) {
       throw ExceptionHandler.conflict('PERMISSION_ASSIGNED_TO_ONE_OR_MORE_ROLES');
     }
-    await prisma.systemPermission.delete({ where: { id: permissionId } });
+    await prisma.permission.delete({ where: { id: permissionId } });
     return { success: true };
   }
 }
+
