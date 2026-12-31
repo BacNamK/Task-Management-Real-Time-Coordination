@@ -7,8 +7,8 @@ export class UsersService {
 
   async getByField(value: string) {
     if (value.includes('@')) {
-      return await this.Repository.findUserByEmail(value);
+      return await this.Repository.findPublicByEmail(value);
     }
-    return await this.Repository.findUserByName(value);
+    return await this.Repository.findByName(value);
   }
 }

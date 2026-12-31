@@ -1,59 +1,67 @@
 import { ExceptionHandler } from '../../../common/exceptions/exception-handler.js';
 import { Injectable } from '@nestjs/common';
-import { projectRepository } from '../project.Repository.js';
+import { ProjectRepository } from '../project.Repository.js';
 import { ChatRepository } from '../../chat/chat.repository.js';
 import { serializeBigInt } from '../../../common/utils/bigint.util.js';
-import { projectMembersService } from './project-members.service.js';
+import { ProjectMembersService } from '../../project_members/project_members.service.js';
 
 @Injectable()
-export class projectService {
+export class ProjectService {
   constructor(
-    private readonly Repository: projectRepository,
-    private readonly ChatRepository: ChatRepository,
-    private readonly membersService: projectMembersService,
+    private readonly projectRepository: ProjectRepository,
+    private readonly chatRepository: ChatRepository,
+    private readonly membersService: ProjectMembersService,
   ) {}
 
   async create(projectName: string, userId: string) {
-    const project = await this.Repository.create(projectName, userId);
+    const project = await this.projectRepository.create(projectName, userId);
 
     if (!project) {
       throw ExceptionHandler.badRequest('CREATE_PROJECT_FAILED');
     }
 
-    await this.ChatRepository.createRoom(BigInt(project.id));
+    await this.membersService.createOwnerMembership(project.id, userId);
+    await this.chatRepository.createRoom(BigInt(project.id));
 
     return serializeBigInt(project);
   }
 
-  async gets(userId: string) {
-    if (!userId || !/^\d+$/.test(userId)) {
-      throw ExceptionHandler.unauthorized('INVALID_USER_ID');
-    }
-    return this.Repository.gets(userId);
-  }
-
-  async target(uuid: string) {
+  async findByUuid(uuid: string) {
     if (!uuid) {
       throw ExceptionHandler.badRequest('UUID_REQUIRED');
     }
 
-    const project = await this.Repository.target(uuid);
+    const project = await this.projectRepository.findByUuid(uuid);
     if (!project) {
       throw ExceptionHandler.notFound('PROJECT_NOT_FOUND');
     }
 
-    return project;
-  }
-
-  async checkMember(projectUuid: string, userName: string) {
-    return this.membersService.checkMember(projectUuid, userName);
-  }
-
-  async addMember(projectUuid: string, userId: string, actorId: string) {
-    return this.membersService.addMember(projectUuid, userId, actorId);
+    return serializeBigInt({
+      id: project.id,
+      uuid: project.uuid,
+      name: project.name,
+      createdAt: project.createdAt,
+      description: project.description,
+      boards: project.boards.map((board) => ({
+        id: board.id.toString(),
+        title: board.title,
+        createdAt: board.createdAt,
+        description: board.description,
+        _count: {
+          cycle: board._count.cycles,
+          tasks: board._count.tasks,
+        },
+      })),
+      chatRooms: project.chatRooms.map((room) => ({
+        id: room.id.toString(),
+        uuid: room.uuid,
+        name: room.name,
+        isdirect: room.isDirect,
+      })),
+    });
   }
 
   async verify(userId: string, projectUuid: string) {
-    return await this.Repository.findActionRequest(userId, projectUuid);
+    return this.projectRepository.findInvitationPreview(userId, projectUuid);
   }
 }

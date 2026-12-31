@@ -11,7 +11,7 @@ import type { Namespace, Socket } from 'socket.io';
 import { WsAuthGuard } from '../modules/auth/ws.auth.guard.js';
 import { PresenceService } from './presence/presence.service.js';
 import { UserId } from '../common/decorators/decorator-id.js';
-import { projectRepository } from '../modules/projects/project.Repository.js';
+import { ProjectMembersService } from '../modules/project_members/project_members.service.js';
 
 // kết nối 1 sử lí các sự kiện thông báo,trực tuyến,tin nhắn,gọi
 
@@ -28,7 +28,7 @@ export class ConnectionOne
   constructor(
     private readonly wsAuthGuard: WsAuthGuard,
     private readonly presenceService: PresenceService,
-    private readonly projectRepository: projectRepository,
+    private readonly projectMembersService: ProjectMembersService,
   ) {}
 
   @WebSocketServer()
@@ -59,7 +59,7 @@ export class ConnectionOne
 
     const projectUuids =
       typeof userId === 'string'
-        ? await this.projectRepository.returnProjectsMemberUuid(userId)
+        ? await this.projectMembersService.findMemberProjectUuids(userId)
         : [];
     this.server.to(projectUuids).emit('userOff', userId);
   }

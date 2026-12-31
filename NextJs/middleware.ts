@@ -14,13 +14,16 @@ export default auth((req) => {
     const authRoutes = ['/login', '/register', '/signup', '/forgot-password', '/reset-password'];
     const isOnAuthRoute = authRoutes.some((route) => pathname.startsWith(route));
 
-    // Đã đăng nhập mà vào trang auth -> đẩy về /home
+    const publicRoutes = ['/'];
+    const isPublicRoute = publicRoutes.includes(pathname);
+
+    // Đã đăng nhập mà vào trang auth -> đẩy về ứng dụng
     if (isOnAuthRoute && isLoggedIn) {
-        return NextResponse.redirect(new URL('/home', nextUrl));
+        return NextResponse.redirect(new URL('/projects', nextUrl));
     }
 
-    // Chưa đăng nhập mà vào trang không phải auth -> đẩy về /login
-    if (!isLoggedIn && !isOnAuthRoute) {
+    // Landing page vẫn truy cập được khi chưa đăng nhập.
+    if (!isLoggedIn && !isOnAuthRoute && !isPublicRoute) {
         return NextResponse.redirect(new URL('/login', nextUrl));
     }
 
@@ -31,6 +34,6 @@ export default auth((req) => {
 // Loại trừ các path phục vụ auth khỏi matcher
 export const config = {
     matcher: [
-        '/((?!api/auth|login|register|signup|forgot-password|reset-password|_next/static|_next/image|favicon.ico).*)',
+        '/((?!api/auth|api/socket|login|register|signup|forgot-password|reset-password|_next/static|_next/image|favicon.ico).*)',
     ],
 };

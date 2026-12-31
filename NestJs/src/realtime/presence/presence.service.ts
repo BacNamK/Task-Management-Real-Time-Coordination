@@ -3,7 +3,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { Socket } from 'socket.io';
 import { Redis } from 'ioredis';
 import { REDIS_CLIENT } from '../../infrastructure/redis/redis.constants.js';
-import { projectRepository } from '../../modules/projects/project.Repository.js';
+import { ProjectMembersService } from '../../modules/project_members/project_members.service.js';
 
 const PRESENCE_TTL_MS = 120_000;
 const CLEAR_PRESENCE_IF_SOCKET_MATCHES = `
@@ -23,7 +23,7 @@ export class PresenceService {
   constructor(
     @Inject(REDIS_CLIENT)
     private readonly redis: Redis,
-    private readonly ProjectRepository: projectRepository,
+    private readonly projectMembersService: ProjectMembersService,
   ) {}
 
   async refreshPresence(
@@ -47,7 +47,7 @@ export class PresenceService {
     if (!hasOtherConnections) {
       const userId = this.getUserId(client);
       const projectUuids =
-        await this.ProjectRepository.returnProjectsMemberUuid(userId);
+        await this.projectMembersService.findMemberProjectUuids(userId);
 
       const projectKeys = projectUuids.map(
         (projectUuid: string) => `projectActive:${projectUuid}`,
@@ -78,7 +78,7 @@ export class PresenceService {
 
   async setPersenceProjects(userId: string): Promise<string[]> {
     const projectUuids: string[] =
-      await this.ProjectRepository.returnProjectsMemberUuid(userId);
+      await this.projectMembersService.findMemberProjectUuids(userId);
 
     for (const projectUuid of projectUuids) {
       await this.redis.zadd(

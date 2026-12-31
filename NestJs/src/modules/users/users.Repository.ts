@@ -96,6 +96,14 @@ export class UsersRepository {
         },
       });
 
+      await tx.project.create({
+        data: {
+          name: `Workspaces for ${name}`,
+          ownerId: createdUser.id,
+          isSpecial: true,
+        },
+      });
+
       return tx.user.findUnique({
         where: { id: createdUser.id },
         select: {

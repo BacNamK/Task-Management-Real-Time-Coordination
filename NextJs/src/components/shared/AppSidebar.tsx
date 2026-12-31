@@ -15,7 +15,7 @@ import {
 import { useRouter } from 'next/navigation';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
-import { useNotifications } from '../context/ContextProvide';
+import { useNotifications } from '@/providers/AppProviders';
 
 type SidebarUser = {
     id: string;

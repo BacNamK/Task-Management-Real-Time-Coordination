@@ -2,18 +2,18 @@ import { ExceptionHandler } from '../../common/exceptions/exception-handler.js';
 import { Injectable } from '@nestjs/common';
 import { prisma } from '../../infrastructure/database/prisma.client.js';
 import { CycleRepository } from '../cycles/cycle.Repository.js';
-import { projectRepository } from '../projects/project.Repository.js';
+import { ProjectRepository } from '../projects/project.Repository.js';
 import { serializeBigInt } from '../../common/utils/bigint.util.js';
 
 @Injectable()
 export class BoardRepository {
   constructor(
     private readonly cycleRepository: CycleRepository,
-    private readonly projectRepository: projectRepository,
+    private readonly projectRepository: ProjectRepository,
   ) {}
 
   async create(boarName: string, projectUuid: string) {
-    const project = await this.projectRepository.findProject(projectUuid);
+    const project = await this.projectRepository.findIdByUuid(projectUuid);
 
     if (!project) {
       throw ExceptionHandler.notFound('PROJECT_NOT_FOUND');

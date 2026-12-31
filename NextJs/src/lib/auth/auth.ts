@@ -2,8 +2,8 @@ import NextAuth, { type DefaultSession } from 'next-auth';
 import type { JWT } from 'next-auth/jwt';
 
 import authConfig from './auth.config';
-import { AuthUserType } from '../../feature/user/service/user.type';
-import { authClient } from '../../service/authClient.api';
+import { AuthUserType } from '../../features/user/service/user.type';
+import { authClient } from '../server/auth-client';
 declare module 'next-auth' {
     interface User {
         role?: string;
