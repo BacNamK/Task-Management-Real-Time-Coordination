@@ -1,12 +1,20 @@
 'use server';
 
 import { api } from '../../../lib/server/api-client';
-import type { projectMember, projectMemberSearchResult } from '../../project/service/project.type';
+import type {
+    projectCollections,
+    projectMember,
+    projectMemberSearchResult,
+} from '../../project/service/project.type';
 
 const PROJECT_MEMBERS_API_PATH = '/project-members';
 
 export async function getMembers(projectUuid: string) {
     return api.get<projectMember[]>(`${PROJECT_MEMBERS_API_PATH}/${encodeURIComponent(projectUuid)}`);
+}
+
+export async function getAll() {
+    return api.get<projectCollections>(PROJECT_MEMBERS_API_PATH);
 }
 
 export async function checkMember(projectUuid: string, userName: string) {

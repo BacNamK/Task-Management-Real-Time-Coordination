@@ -9,6 +9,7 @@ export type AuthUserRecord = {
 export type AuthUserResponse = {
   uuid: string;
   name: string;
+  email: string;
   image: string | null;
   role: string | undefined;
 };

@@ -85,9 +85,9 @@ const Overview = ({ data }: { data: projectDetail }) => {
                     {boards.length > 0 ? (
                         <ul className="divide-y divide-slate-100">
                             {boards.slice(0, 4).map((board) => (
-                                <li key={board.id}>
+                                <li key={board.uuid}>
                                     <Link
-                                        href={`/projects/${data.uuid}/${board.id}`}
+                                        href={`/projects/${data.uuid}/${board.uuid}`}
                                         className="group flex items-center justify-between gap-3 py-3"
                                     >
                                         <span className="truncate text-sm font-medium text-slate-700 transition group-hover:text-indigo-600">

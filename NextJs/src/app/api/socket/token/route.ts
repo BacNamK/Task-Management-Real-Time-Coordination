@@ -10,9 +10,9 @@ const privateKey = readFileSync(join(process.cwd(), 'keys', 'private.pem'), 'utf
 
 export async function GET() {
     const session = await auth();
-    const userId = session?.user?.uuid;
+    const userUuid = session?.user?.uuid;
 
-    if (!userId) {
+    if (!userUuid) {
         return NextResponse.json(
             { message: 'UNAUTHORIZED' },
             { status: 401, headers: { 'Cache-Control': 'no-store' } }
@@ -20,7 +20,7 @@ export async function GET() {
     }
 
     const token = jwt.sign(
-        { sub: userId, userId, tokenUse: 'websocket' },
+        { sub: userUuid, userUuid, tokenUse: 'websocket' },
         privateKey,
         {
             algorithm: 'RS256',

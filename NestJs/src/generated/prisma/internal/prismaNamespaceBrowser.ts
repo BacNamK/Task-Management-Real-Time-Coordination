@@ -242,6 +242,7 @@ export type ProjectMemberScalarFieldEnum = (typeof ProjectMemberScalarFieldEnum)
 
 export const BoardScalarFieldEnum = {
   id: 'id',
+  uuid: 'uuid',
   title: 'title',
   projectId: 'projectId',
   description: 'description',
@@ -280,6 +281,7 @@ export type BoardMemberScalarFieldEnum = (typeof BoardMemberScalarFieldEnum)[key
 
 export const CycleScalarFieldEnum = {
   id: 'id',
+  uuid: 'uuid',
   title: 'title',
   position: 'position',
   status: 'status',
@@ -295,6 +297,7 @@ export type CycleScalarFieldEnum = (typeof CycleScalarFieldEnum)[keyof typeof Cy
 
 export const WorkflowStageScalarFieldEnum = {
   id: 'id',
+  uuid: 'uuid',
   boardId: 'boardId',
   name: 'name',
   position: 'position',

@@ -1,4 +1,4 @@
-import { getAll } from '@/features/project/service/project.action';
+import { getAll } from '@/features/project-members/service/project-members.action';
 import ProjectPageClient from '@/features/project/PageClient';
 
 const Page = async () => {

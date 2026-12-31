@@ -10,6 +10,7 @@ import { Inject } from '@nestjs/common';
 
 import { UsersRepository } from '../users/users.Repository.js';
 import type { AuthUserRecord, RequestCustom } from './auth-users.types.js';
+import { serializeBigInt } from '../../common/utils/bigint.util.js';
 
 @Injectable()
 export class AuthMiddleware implements NestMiddleware {
@@ -59,16 +60,17 @@ export class AuthMiddleware implements NestMiddleware {
         throw ExceptionHandler.unauthorized('USER_UUID_MISMATCH');
       }
 
-      let user = (await this.redisClient.get(
-        `AuthUser:${userUuid}`,
-      )) as AuthUserRecord | null;
+      const cachedUser = await this.redisClient.get(`AuthUser:${userUuid}`);
+      let user = cachedUser
+        ? (JSON.parse(cachedUser) as AuthUserRecord)
+        : null;
 
       if (!user) {
-        user = ((await this.usersRepository.findAuthByUuid(userUuid)) ||
+        user = ((await this.usersRepository.findUserByPublicUuid(userUuid)) ||
           null) as AuthUserRecord | null;
         await this.redisClient.set(
           `AuthUser:${userUuid}`,
-          JSON.stringify(user),
+          JSON.stringify(serializeBigInt(user)),
           'EX',
           60 * 5,
         );

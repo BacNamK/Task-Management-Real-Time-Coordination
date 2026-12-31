@@ -23,9 +23,9 @@ export class ApiError extends Error {
 async function request<T>(endpoint: string, options: RequestOptions = {}): Promise<T> {
     const { body, headers, ...rest } = options;
     const session = await getSessionUser();
-    const userId = session?.user?.uuid;
+    const userUuid = session?.user?.uuid;
 
-    if (!userId) {
+    if (!userUuid) {
         redirect('/login');
     }
 
@@ -34,8 +34,8 @@ async function request<T>(endpoint: string, options: RequestOptions = {}): Promi
         headers: {
             ...headers,
             'Content-Type': 'application/json',
-            'User-Id': userId,
-            Authorization: `Bearer ${await getServiceToken(userId)}`,
+            'User-Uuid': userUuid,
+            Authorization: `Bearer ${await getServiceToken(userUuid)}`,
         },
         body: body === undefined ? undefined : JSON.stringify(body),
     });

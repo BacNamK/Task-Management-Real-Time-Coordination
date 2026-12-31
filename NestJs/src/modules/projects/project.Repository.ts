@@ -1,4 +1,3 @@
-import { ExceptionHandler } from '../../common/exceptions/exception-handler.js';
 import { Injectable } from '@nestjs/common';
 import { prisma } from '../../infrastructure/database/prisma.client.js';
 
@@ -6,11 +5,24 @@ import { prisma } from '../../infrastructure/database/prisma.client.js';
 export class ProjectRepository {
   constructor() {}
 
-  async create(projectName: string, userId: string) {
+  async create(projectName: string, userId: bigint) {
     return await prisma.$transaction(async (tx) => {
       const project = await tx.project.create({
         data: {
           name: projectName.trim(),
+        },
+      });
+      return project;
+    });
+  }
+
+  async createSpecialProject(projectName: string, userId: bigint) {
+    return await prisma.$transaction(async (tx) => {
+      const project = await tx.project.create({
+        data: {
+          name: projectName.trim(),
+          ownerId: userId,
+          isSpecial: true,
         },
       });
       return project;
@@ -23,14 +35,12 @@ export class ProjectRepository {
         uuid: uuid,
       },
       select: {
-        id: true,
         uuid: true,
         name: true,
         createdAt: true,
         description: true,
         boards: {
           select: {
-            id: true,
             title: true,
             createdAt: true,
             description: true,
@@ -44,7 +54,6 @@ export class ProjectRepository {
         },
         chatRooms: {
           select: {
-            id: true,
             uuid: true,
             name: true,
             isDirect: true,
@@ -52,7 +61,6 @@ export class ProjectRepository {
         },
       },
     });
-
   }
 
   async findIdByUuid(projectUuid: string) {

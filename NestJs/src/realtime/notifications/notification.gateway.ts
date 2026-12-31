@@ -14,7 +14,7 @@ export class NotificationGateway {
   server: Namespace;
 
   payloadUserActives(userId: string, data: unknown): void {
-    const payload = JSON.parse(serializeBigInt(data));
+    const payload = serializeBigInt(data);
     this.server.to(`user:${userId}`).emit('notification', payload);
   }
 
@@ -25,7 +25,7 @@ export class NotificationGateway {
     }>,
   ): void {
     for (const notification of notifications) {
-      const payload = JSON.parse(serializeBigInt(notification));
+      const payload = serializeBigInt(notification);
       for (const { recipientId } of notification.receipts) {
         this.server
           .to(`user:${recipientId.toString()}`)

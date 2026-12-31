@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ProjectController } from './project.Controller.js';
-import { ProjectService } from './service/project.Service.js';
+import { ProjectService } from './project.Service.js';
 import { ProjectRepository } from './project.Repository.js';
 import { ChatRepository } from '../chat/chat.repository.js';
 import { notificationModule } from '../../realtime/notifications/noitification.module.js';

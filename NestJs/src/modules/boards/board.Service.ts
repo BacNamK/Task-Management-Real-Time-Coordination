@@ -18,13 +18,11 @@ export class BoardService {
       throw ExceptionHandler.badRequest('PROJECT_UUID_IS_REQUIRED');
     }
 
-    const board = JSON.parse(
-      await this.boardRepository.create(name, projectUuid),
-    ) as { id: string };
+    const board = (await this.boardRepository.create(name, projectUuid)) as {
+      id: bigint | string;
+    };
 
-    const cycle = JSON.parse(
-      await this.cycleRepository.create(BigInt(board.id)),
-    );
+    const cycle = await this.cycleRepository.create(BigInt(board.id));
 
     return { ...board, cycle };
   }
@@ -37,7 +35,9 @@ export class BoardService {
     // return await BoardRepository.update(boardId, projectUuid, data);
   }
 
-  async addCycle(boardId: string | bigint) {
-    return await this.cycleRepository.create(BigInt(boardId));
+  async addCycle(boardUuid: string) {
+    const board = await this.boardRepository.findByUuid(boardUuid);
+    if (!board) return;
+    return await this.cycleRepository.create(board.id);
   }
 }

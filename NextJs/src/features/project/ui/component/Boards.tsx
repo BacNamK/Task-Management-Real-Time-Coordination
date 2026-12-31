@@ -16,8 +16,8 @@ const Boards = ({ boards, projectUuid }: Props) => {
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
                     {boards.map((board) => (
                         <Link
-                            href={`/projects/${projectUuid}/${board.id}?view=boards`}
-                            key={board.id}
+                            href={`/projects/${projectUuid}/${board.uuid}?view=boards`}
+                            key={board.uuid}
                             className="group flex min-w-0 flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md"
                         >
                             <div className="flex items-center justify-between gap-2">

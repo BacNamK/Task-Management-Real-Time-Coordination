@@ -40,6 +40,7 @@ export type CycleSumAggregateOutputType = {
 
 export type CycleMinAggregateOutputType = {
   id: bigint | null
+  uuid: string | null
   title: string | null
   position: number | null
   status: boolean | null
@@ -52,6 +53,7 @@ export type CycleMinAggregateOutputType = {
 
 export type CycleMaxAggregateOutputType = {
   id: bigint | null
+  uuid: string | null
   title: string | null
   position: number | null
   status: boolean | null
@@ -64,6 +66,7 @@ export type CycleMaxAggregateOutputType = {
 
 export type CycleCountAggregateOutputType = {
   id: number
+  uuid: number
   title: number
   position: number
   status: number
@@ -90,6 +93,7 @@ export type CycleSumAggregateInputType = {
 
 export type CycleMinAggregateInputType = {
   id?: true
+  uuid?: true
   title?: true
   position?: true
   status?: true
@@ -102,6 +106,7 @@ export type CycleMinAggregateInputType = {
 
 export type CycleMaxAggregateInputType = {
   id?: true
+  uuid?: true
   title?: true
   position?: true
   status?: true
@@ -114,6 +119,7 @@ export type CycleMaxAggregateInputType = {
 
 export type CycleCountAggregateInputType = {
   id?: true
+  uuid?: true
   title?: true
   position?: true
   status?: true
@@ -213,6 +219,7 @@ export type CycleGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 
 export type CycleGroupByOutputType = {
   id: bigint
+  uuid: string
   title: string
   position: number
   status: boolean
@@ -248,6 +255,7 @@ export type CycleWhereInput = {
   OR?: Prisma.CycleWhereInput[]
   NOT?: Prisma.CycleWhereInput | Prisma.CycleWhereInput[]
   id?: Prisma.BigIntFilter<"Cycle"> | bigint | number
+  uuid?: Prisma.StringFilter<"Cycle"> | string
   title?: Prisma.StringFilter<"Cycle"> | string
   position?: Prisma.IntFilter<"Cycle"> | number
   status?: Prisma.BoolFilter<"Cycle"> | boolean
@@ -262,6 +270,7 @@ export type CycleWhereInput = {
 
 export type CycleOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  uuid?: Prisma.SortOrder
   title?: Prisma.SortOrder
   position?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -276,6 +285,7 @@ export type CycleOrderByWithRelationInput = {
 
 export type CycleWhereUniqueInput = Prisma.AtLeast<{
   id?: bigint | number
+  uuid?: string
   AND?: Prisma.CycleWhereInput | Prisma.CycleWhereInput[]
   OR?: Prisma.CycleWhereInput[]
   NOT?: Prisma.CycleWhereInput | Prisma.CycleWhereInput[]
@@ -289,10 +299,11 @@ export type CycleWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Cycle"> | Date | string
   board?: Prisma.XOR<Prisma.BoardScalarRelationFilter, Prisma.BoardWhereInput>
   tasks?: Prisma.TaskListRelationFilter
-}, "id">
+}, "id" | "uuid">
 
 export type CycleOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  uuid?: Prisma.SortOrder
   title?: Prisma.SortOrder
   position?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -313,6 +324,7 @@ export type CycleScalarWhereWithAggregatesInput = {
   OR?: Prisma.CycleScalarWhereWithAggregatesInput[]
   NOT?: Prisma.CycleScalarWhereWithAggregatesInput | Prisma.CycleScalarWhereWithAggregatesInput[]
   id?: Prisma.BigIntWithAggregatesFilter<"Cycle"> | bigint | number
+  uuid?: Prisma.StringWithAggregatesFilter<"Cycle"> | string
   title?: Prisma.StringWithAggregatesFilter<"Cycle"> | string
   position?: Prisma.IntWithAggregatesFilter<"Cycle"> | number
   status?: Prisma.BoolWithAggregatesFilter<"Cycle"> | boolean
@@ -325,6 +337,7 @@ export type CycleScalarWhereWithAggregatesInput = {
 
 export type CycleCreateInput = {
   id?: bigint | number
+  uuid?: string
   title: string
   position?: number
   status?: boolean
@@ -338,6 +351,7 @@ export type CycleCreateInput = {
 
 export type CycleUncheckedCreateInput = {
   id?: bigint | number
+  uuid?: string
   title: string
   position?: number
   status?: boolean
@@ -351,6 +365,7 @@ export type CycleUncheckedCreateInput = {
 
 export type CycleUpdateInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -364,6 +379,7 @@ export type CycleUpdateInput = {
 
 export type CycleUncheckedUpdateInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -377,6 +393,7 @@ export type CycleUncheckedUpdateInput = {
 
 export type CycleCreateManyInput = {
   id?: bigint | number
+  uuid?: string
   title: string
   position?: number
   status?: boolean
@@ -389,6 +406,7 @@ export type CycleCreateManyInput = {
 
 export type CycleUpdateManyMutationInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -400,6 +418,7 @@ export type CycleUpdateManyMutationInput = {
 
 export type CycleUncheckedUpdateManyInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -422,6 +441,7 @@ export type CycleOrderByRelationAggregateInput = {
 
 export type CycleCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  uuid?: Prisma.SortOrder
   title?: Prisma.SortOrder
   position?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -440,6 +460,7 @@ export type CycleAvgOrderByAggregateInput = {
 
 export type CycleMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  uuid?: Prisma.SortOrder
   title?: Prisma.SortOrder
   position?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -452,6 +473,7 @@ export type CycleMaxOrderByAggregateInput = {
 
 export type CycleMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  uuid?: Prisma.SortOrder
   title?: Prisma.SortOrder
   position?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -533,6 +555,7 @@ export type CycleUpdateOneWithoutTasksNestedInput = {
 
 export type CycleCreateWithoutBoardInput = {
   id?: bigint | number
+  uuid?: string
   title: string
   position?: number
   status?: boolean
@@ -545,6 +568,7 @@ export type CycleCreateWithoutBoardInput = {
 
 export type CycleUncheckedCreateWithoutBoardInput = {
   id?: bigint | number
+  uuid?: string
   title: string
   position?: number
   status?: boolean
@@ -586,6 +610,7 @@ export type CycleScalarWhereInput = {
   OR?: Prisma.CycleScalarWhereInput[]
   NOT?: Prisma.CycleScalarWhereInput | Prisma.CycleScalarWhereInput[]
   id?: Prisma.BigIntFilter<"Cycle"> | bigint | number
+  uuid?: Prisma.StringFilter<"Cycle"> | string
   title?: Prisma.StringFilter<"Cycle"> | string
   position?: Prisma.IntFilter<"Cycle"> | number
   status?: Prisma.BoolFilter<"Cycle"> | boolean
@@ -598,6 +623,7 @@ export type CycleScalarWhereInput = {
 
 export type CycleCreateWithoutTasksInput = {
   id?: bigint | number
+  uuid?: string
   title: string
   position?: number
   status?: boolean
@@ -610,6 +636,7 @@ export type CycleCreateWithoutTasksInput = {
 
 export type CycleUncheckedCreateWithoutTasksInput = {
   id?: bigint | number
+  uuid?: string
   title: string
   position?: number
   status?: boolean
@@ -638,6 +665,7 @@ export type CycleUpdateToOneWithWhereWithoutTasksInput = {
 
 export type CycleUpdateWithoutTasksInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -650,6 +678,7 @@ export type CycleUpdateWithoutTasksInput = {
 
 export type CycleUncheckedUpdateWithoutTasksInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -662,6 +691,7 @@ export type CycleUncheckedUpdateWithoutTasksInput = {
 
 export type CycleCreateManyBoardInput = {
   id?: bigint | number
+  uuid?: string
   title: string
   position?: number
   status?: boolean
@@ -673,6 +703,7 @@ export type CycleCreateManyBoardInput = {
 
 export type CycleUpdateWithoutBoardInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -685,6 +716,7 @@ export type CycleUpdateWithoutBoardInput = {
 
 export type CycleUncheckedUpdateWithoutBoardInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -697,6 +729,7 @@ export type CycleUncheckedUpdateWithoutBoardInput = {
 
 export type CycleUncheckedUpdateManyWithoutBoardInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -739,6 +772,7 @@ export type CycleCountOutputTypeCountTasksArgs<ExtArgs extends runtime.Types.Ext
 
 export type CycleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  uuid?: boolean
   title?: boolean
   position?: boolean
   status?: boolean
@@ -754,6 +788,7 @@ export type CycleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 
 export type CycleSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  uuid?: boolean
   title?: boolean
   position?: boolean
   status?: boolean
@@ -767,6 +802,7 @@ export type CycleSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 
 export type CycleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  uuid?: boolean
   title?: boolean
   position?: boolean
   status?: boolean
@@ -780,6 +816,7 @@ export type CycleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 
 export type CycleSelectScalar = {
   id?: boolean
+  uuid?: boolean
   title?: boolean
   position?: boolean
   status?: boolean
@@ -790,7 +827,7 @@ export type CycleSelectScalar = {
   updatedAt?: boolean
 }
 
-export type CycleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "position" | "status" | "startDate" | "endDate" | "boardId" | "createdAt" | "updatedAt", ExtArgs["result"]["cycle"]>
+export type CycleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "uuid" | "title" | "position" | "status" | "startDate" | "endDate" | "boardId" | "createdAt" | "updatedAt", ExtArgs["result"]["cycle"]>
 export type CycleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   board?: boolean | Prisma.BoardDefaultArgs<ExtArgs>
   tasks?: boolean | Prisma.Cycle$tasksArgs<ExtArgs>
@@ -811,6 +848,7 @@ export type $CyclePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: bigint
+    uuid: string
     title: string
     position: number
     status: boolean
@@ -1245,6 +1283,7 @@ export interface Prisma__CycleClient<T, Null = never, ExtArgs extends runtime.Ty
  */
 export interface CycleFieldRefs {
   readonly id: Prisma.FieldRef<"Cycle", 'BigInt'>
+  readonly uuid: Prisma.FieldRef<"Cycle", 'String'>
   readonly title: Prisma.FieldRef<"Cycle", 'String'>
   readonly position: Prisma.FieldRef<"Cycle", 'Int'>
   readonly status: Prisma.FieldRef<"Cycle", 'Boolean'>

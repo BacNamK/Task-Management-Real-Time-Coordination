@@ -45,6 +45,7 @@ export class TaskRepository {
     });
     return serializeBigInt(tasks);
   }
+
   async update(id: bigint, data: any) {
     const task = await prisma.task.update({
       where: {

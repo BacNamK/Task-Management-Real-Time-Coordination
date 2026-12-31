@@ -1,29 +1,47 @@
-import { ExceptionHandler } from '../../../common/exceptions/exception-handler.js';
+import { ExceptionHandler } from '../../common/exceptions/exception-handler.js';
 import { Injectable } from '@nestjs/common';
-import { ProjectRepository } from '../project.Repository.js';
-import { ChatRepository } from '../../chat/chat.repository.js';
-import { serializeBigInt } from '../../../common/utils/bigint.util.js';
-import { ProjectMembersService } from '../../project_members/project_members.service.js';
+import { ProjectRepository } from './project.Repository.js';
+import { ChatRepository } from '../chat/chat.repository.js';
+import { serializeBigInt } from '../../common/utils/bigint.util.js';
+import { ProjectMemberService } from '../project_members/project-member.service.js';
 
 @Injectable()
 export class ProjectService {
   constructor(
     private readonly projectRepository: ProjectRepository,
     private readonly chatRepository: ChatRepository,
-    private readonly membersService: ProjectMembersService,
+    private readonly projectMemberService: ProjectMemberService,
   ) {}
 
-  async create(projectName: string, userId: string) {
+  async create(projectName: string, userId: bigint) {
     const project = await this.projectRepository.create(projectName, userId);
 
     if (!project) {
       throw ExceptionHandler.badRequest('CREATE_PROJECT_FAILED');
     }
 
-    await this.membersService.createOwnerMembership(project.id, userId);
+    await this.projectMemberService.createOwnerMembership(project.id, userId);
     await this.chatRepository.createRoom(BigInt(project.id));
 
-    return serializeBigInt(project);
+    return serializeBigInt({
+      uuid: project.uuid,
+      name: project.name,
+      description: project.description,
+      createdAt: project.createdAt,
+    });
+  }
+
+  async createSpecialProject(projectName: string, userId: bigint) {
+    const project = await this.projectRepository.createSpecialProject(
+      projectName,
+      userId,
+    );
+
+    if (!project) {
+      throw ExceptionHandler.badRequest('CREATE_PROJECT_FAILED');
+    }
+
+    await this.projectMemberService.createOwnerMembership(project.id, userId);
   }
 
   async findByUuid(uuid: string) {
@@ -36,14 +54,15 @@ export class ProjectService {
       throw ExceptionHandler.notFound('PROJECT_NOT_FOUND');
     }
 
+    const members = await this.projectMemberService.findMembers(project.uuid);
+
     return serializeBigInt({
-      id: project.id,
       uuid: project.uuid,
       name: project.name,
       createdAt: project.createdAt,
       description: project.description,
+      members,
       boards: project.boards.map((board) => ({
-        id: board.id.toString(),
         title: board.title,
         createdAt: board.createdAt,
         description: board.description,
@@ -53,7 +72,6 @@ export class ProjectService {
         },
       })),
       chatRooms: project.chatRooms.map((room) => ({
-        id: room.id.toString(),
         uuid: room.uuid,
         name: room.name,
         isdirect: room.isDirect,

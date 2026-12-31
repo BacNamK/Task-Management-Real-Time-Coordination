@@ -1,23 +1,25 @@
-import { Body, Controller, Get, Post, Query, Res } from '@nestjs/common';
-import type { Response } from 'express';
-import { UsersRepository } from '../users/users.Repository.js';
+import { Body, Controller, Get, Post, Query } from '@nestjs/common';
+import { UsersService } from '../users/users.Service.js';
+
 import { EnsureUserDto } from './ensure-user.dto.js';
-import type { AuthUserRecord, AuthUserResponse } from './auth-users.types.js';
+import type { AuthUserResponse } from './auth-users.types.js';
 import { ExceptionHandler } from '../../common/exceptions/exception-handler.js';
 
 @Controller('auth/users')
 export class AuthUsersController {
-  constructor(private readonly usersRepository: UsersRepository) {}
+  constructor(private readonly usersService: UsersService) {}
 
   @Get()
   async get(@Query('email') email: string): Promise<AuthUserResponse | any> {
-    const user = await this.usersRepository.findPublicByEmail(email);
+    const user = (await this.usersService.getByField(email)) as
+      AuthUserResponse | any;
 
     if (!user) throw ExceptionHandler.notFound('USER_NOT_FOUND');
 
     return {
       uuid: user.uuid,
       name: user.name,
+      email: user.email,
       image: user.avatar,
       role: user.roleUsers[0]?.role.roleName,
     };
@@ -27,16 +29,16 @@ export class AuthUsersController {
   @Post('/ensure')
   async ensure(@Body() body: EnsureUserDto): Promise<AuthUserResponse | any> {
     try {
-      return await this.usersRepository.ensurePublic(
+      return await this.usersService.ensureAuthUser(
         body.name,
         body.email,
         body.picture ?? null,
-        body.provider,
-        body.providerAccountId,
+        body.provider ?? 'google',
+        body.providerAccountId ?? body.email,
       );
     } catch (error: any) {
       if (error.code === 'P2002') {
-        return await this.usersRepository.findPublicByEmail(body.email);
+        return await this.usersService.getByField(body.email);
       }
       throw ExceptionHandler.internal('FAILED_TO_ENSURE_USER');
     }

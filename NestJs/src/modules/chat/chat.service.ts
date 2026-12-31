@@ -18,7 +18,7 @@ export class ChatService {
     } | null>(`user-profile:${data.senderId}`)) ?? null;
 
     if (!user) {
-      const senderProflie = await this.UserRepository.findById(data.senderId);
+      const senderProflie = await this.UserRepository.findUserByInternalId(data.senderId);
       await this.CacheManage.set(
         `user-profile:${data.senderId}`,
         senderProflie,

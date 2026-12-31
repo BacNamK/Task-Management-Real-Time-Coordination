@@ -14,9 +14,9 @@ export class BoardController {
     return await this.boardRepository.get(uuid);
   }
 
-  @Get('/:id')
-  async find(@Param('id') boardId: string) {
-    return await this.boardRepository.find(boardId);
+  @Get('/:uuid')
+  async find(@Param('uuid') boardUuid: string) {
+    return await this.boardRepository.find(boardUuid);
   }
 
   @Post('/create')
@@ -28,7 +28,7 @@ export class BoardController {
   }
 
   @Post('/addCycle')
-  async addCycle(@Query('boardId') boardId: bigint) {
-    return await this.boardService.addCycle(boardId);
+  async addCycle(@Query('boardUuid') boardUuid: string) {
+    return await this.boardService.addCycle(boardUuid);
   }
 }

@@ -40,6 +40,7 @@ export type WorkflowStageSumAggregateOutputType = {
 
 export type WorkflowStageMinAggregateOutputType = {
   id: bigint | null
+  uuid: string | null
   boardId: bigint | null
   name: string | null
   position: number | null
@@ -51,6 +52,7 @@ export type WorkflowStageMinAggregateOutputType = {
 
 export type WorkflowStageMaxAggregateOutputType = {
   id: bigint | null
+  uuid: string | null
   boardId: bigint | null
   name: string | null
   position: number | null
@@ -62,6 +64,7 @@ export type WorkflowStageMaxAggregateOutputType = {
 
 export type WorkflowStageCountAggregateOutputType = {
   id: number
+  uuid: number
   boardId: number
   name: number
   position: number
@@ -87,6 +90,7 @@ export type WorkflowStageSumAggregateInputType = {
 
 export type WorkflowStageMinAggregateInputType = {
   id?: true
+  uuid?: true
   boardId?: true
   name?: true
   position?: true
@@ -98,6 +102,7 @@ export type WorkflowStageMinAggregateInputType = {
 
 export type WorkflowStageMaxAggregateInputType = {
   id?: true
+  uuid?: true
   boardId?: true
   name?: true
   position?: true
@@ -109,6 +114,7 @@ export type WorkflowStageMaxAggregateInputType = {
 
 export type WorkflowStageCountAggregateInputType = {
   id?: true
+  uuid?: true
   boardId?: true
   name?: true
   position?: true
@@ -207,6 +213,7 @@ export type WorkflowStageGroupByArgs<ExtArgs extends runtime.Types.Extensions.In
 
 export type WorkflowStageGroupByOutputType = {
   id: bigint
+  uuid: string
   boardId: bigint
   name: string
   position: number
@@ -241,6 +248,7 @@ export type WorkflowStageWhereInput = {
   OR?: Prisma.WorkflowStageWhereInput[]
   NOT?: Prisma.WorkflowStageWhereInput | Prisma.WorkflowStageWhereInput[]
   id?: Prisma.BigIntFilter<"WorkflowStage"> | bigint | number
+  uuid?: Prisma.StringFilter<"WorkflowStage"> | string
   boardId?: Prisma.BigIntFilter<"WorkflowStage"> | bigint | number
   name?: Prisma.StringFilter<"WorkflowStage"> | string
   position?: Prisma.IntFilter<"WorkflowStage"> | number
@@ -254,6 +262,7 @@ export type WorkflowStageWhereInput = {
 
 export type WorkflowStageOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  uuid?: Prisma.SortOrder
   boardId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   position?: Prisma.SortOrder
@@ -267,6 +276,7 @@ export type WorkflowStageOrderByWithRelationInput = {
 
 export type WorkflowStageWhereUniqueInput = Prisma.AtLeast<{
   id?: bigint | number
+  uuid?: string
   boardId_position?: Prisma.WorkflowStageBoardIdPositionCompoundUniqueInput
   AND?: Prisma.WorkflowStageWhereInput | Prisma.WorkflowStageWhereInput[]
   OR?: Prisma.WorkflowStageWhereInput[]
@@ -280,10 +290,11 @@ export type WorkflowStageWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"WorkflowStage"> | Date | string
   board?: Prisma.XOR<Prisma.BoardScalarRelationFilter, Prisma.BoardWhereInput>
   tasks?: Prisma.TaskListRelationFilter
-}, "id" | "boardId_position">
+}, "id" | "uuid" | "boardId_position">
 
 export type WorkflowStageOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  uuid?: Prisma.SortOrder
   boardId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   position?: Prisma.SortOrder
@@ -303,6 +314,7 @@ export type WorkflowStageScalarWhereWithAggregatesInput = {
   OR?: Prisma.WorkflowStageScalarWhereWithAggregatesInput[]
   NOT?: Prisma.WorkflowStageScalarWhereWithAggregatesInput | Prisma.WorkflowStageScalarWhereWithAggregatesInput[]
   id?: Prisma.BigIntWithAggregatesFilter<"WorkflowStage"> | bigint | number
+  uuid?: Prisma.StringWithAggregatesFilter<"WorkflowStage"> | string
   boardId?: Prisma.BigIntWithAggregatesFilter<"WorkflowStage"> | bigint | number
   name?: Prisma.StringWithAggregatesFilter<"WorkflowStage"> | string
   position?: Prisma.IntWithAggregatesFilter<"WorkflowStage"> | number
@@ -314,6 +326,7 @@ export type WorkflowStageScalarWhereWithAggregatesInput = {
 
 export type WorkflowStageCreateInput = {
   id?: bigint | number
+  uuid?: string
   name: string
   position?: number
   color?: string | null
@@ -326,6 +339,7 @@ export type WorkflowStageCreateInput = {
 
 export type WorkflowStageUncheckedCreateInput = {
   id?: bigint | number
+  uuid?: string
   boardId: bigint | number
   name: string
   position?: number
@@ -338,6 +352,7 @@ export type WorkflowStageUncheckedCreateInput = {
 
 export type WorkflowStageUpdateInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -350,6 +365,7 @@ export type WorkflowStageUpdateInput = {
 
 export type WorkflowStageUncheckedUpdateInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
@@ -362,6 +378,7 @@ export type WorkflowStageUncheckedUpdateInput = {
 
 export type WorkflowStageCreateManyInput = {
   id?: bigint | number
+  uuid?: string
   boardId: bigint | number
   name: string
   position?: number
@@ -373,6 +390,7 @@ export type WorkflowStageCreateManyInput = {
 
 export type WorkflowStageUpdateManyMutationInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -383,6 +401,7 @@ export type WorkflowStageUpdateManyMutationInput = {
 
 export type WorkflowStageUncheckedUpdateManyInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
@@ -409,6 +428,7 @@ export type WorkflowStageBoardIdPositionCompoundUniqueInput = {
 
 export type WorkflowStageCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  uuid?: Prisma.SortOrder
   boardId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   position?: Prisma.SortOrder
@@ -426,6 +446,7 @@ export type WorkflowStageAvgOrderByAggregateInput = {
 
 export type WorkflowStageMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  uuid?: Prisma.SortOrder
   boardId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   position?: Prisma.SortOrder
@@ -437,6 +458,7 @@ export type WorkflowStageMaxOrderByAggregateInput = {
 
 export type WorkflowStageMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  uuid?: Prisma.SortOrder
   boardId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   position?: Prisma.SortOrder
@@ -517,6 +539,7 @@ export type WorkflowStageUpdateOneWithoutTasksNestedInput = {
 
 export type WorkflowStageCreateWithoutBoardInput = {
   id?: bigint | number
+  uuid?: string
   name: string
   position?: number
   color?: string | null
@@ -528,6 +551,7 @@ export type WorkflowStageCreateWithoutBoardInput = {
 
 export type WorkflowStageUncheckedCreateWithoutBoardInput = {
   id?: bigint | number
+  uuid?: string
   name: string
   position?: number
   color?: string | null
@@ -568,6 +592,7 @@ export type WorkflowStageScalarWhereInput = {
   OR?: Prisma.WorkflowStageScalarWhereInput[]
   NOT?: Prisma.WorkflowStageScalarWhereInput | Prisma.WorkflowStageScalarWhereInput[]
   id?: Prisma.BigIntFilter<"WorkflowStage"> | bigint | number
+  uuid?: Prisma.StringFilter<"WorkflowStage"> | string
   boardId?: Prisma.BigIntFilter<"WorkflowStage"> | bigint | number
   name?: Prisma.StringFilter<"WorkflowStage"> | string
   position?: Prisma.IntFilter<"WorkflowStage"> | number
@@ -579,6 +604,7 @@ export type WorkflowStageScalarWhereInput = {
 
 export type WorkflowStageCreateWithoutTasksInput = {
   id?: bigint | number
+  uuid?: string
   name: string
   position?: number
   color?: string | null
@@ -590,6 +616,7 @@ export type WorkflowStageCreateWithoutTasksInput = {
 
 export type WorkflowStageUncheckedCreateWithoutTasksInput = {
   id?: bigint | number
+  uuid?: string
   boardId: bigint | number
   name: string
   position?: number
@@ -617,6 +644,7 @@ export type WorkflowStageUpdateToOneWithWhereWithoutTasksInput = {
 
 export type WorkflowStageUpdateWithoutTasksInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -628,6 +656,7 @@ export type WorkflowStageUpdateWithoutTasksInput = {
 
 export type WorkflowStageUncheckedUpdateWithoutTasksInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
@@ -639,6 +668,7 @@ export type WorkflowStageUncheckedUpdateWithoutTasksInput = {
 
 export type WorkflowStageCreateManyBoardInput = {
   id?: bigint | number
+  uuid?: string
   name: string
   position?: number
   color?: string | null
@@ -649,6 +679,7 @@ export type WorkflowStageCreateManyBoardInput = {
 
 export type WorkflowStageUpdateWithoutBoardInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -660,6 +691,7 @@ export type WorkflowStageUpdateWithoutBoardInput = {
 
 export type WorkflowStageUncheckedUpdateWithoutBoardInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -671,6 +703,7 @@ export type WorkflowStageUncheckedUpdateWithoutBoardInput = {
 
 export type WorkflowStageUncheckedUpdateManyWithoutBoardInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   position?: Prisma.IntFieldUpdateOperationsInput | number
   color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -712,6 +745,7 @@ export type WorkflowStageCountOutputTypeCountTasksArgs<ExtArgs extends runtime.T
 
 export type WorkflowStageSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  uuid?: boolean
   boardId?: boolean
   name?: boolean
   position?: boolean
@@ -726,6 +760,7 @@ export type WorkflowStageSelect<ExtArgs extends runtime.Types.Extensions.Interna
 
 export type WorkflowStageSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  uuid?: boolean
   boardId?: boolean
   name?: boolean
   position?: boolean
@@ -738,6 +773,7 @@ export type WorkflowStageSelectCreateManyAndReturn<ExtArgs extends runtime.Types
 
 export type WorkflowStageSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  uuid?: boolean
   boardId?: boolean
   name?: boolean
   position?: boolean
@@ -750,6 +786,7 @@ export type WorkflowStageSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
 
 export type WorkflowStageSelectScalar = {
   id?: boolean
+  uuid?: boolean
   boardId?: boolean
   name?: boolean
   position?: boolean
@@ -759,7 +796,7 @@ export type WorkflowStageSelectScalar = {
   updatedAt?: boolean
 }
 
-export type WorkflowStageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "boardId" | "name" | "position" | "color" | "isComplete" | "createdAt" | "updatedAt", ExtArgs["result"]["workflowStage"]>
+export type WorkflowStageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "uuid" | "boardId" | "name" | "position" | "color" | "isComplete" | "createdAt" | "updatedAt", ExtArgs["result"]["workflowStage"]>
 export type WorkflowStageInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   board?: boolean | Prisma.BoardDefaultArgs<ExtArgs>
   tasks?: boolean | Prisma.WorkflowStage$tasksArgs<ExtArgs>
@@ -780,6 +817,7 @@ export type $WorkflowStagePayload<ExtArgs extends runtime.Types.Extensions.Inter
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: bigint
+    uuid: string
     boardId: bigint
     name: string
     position: number
@@ -1213,6 +1251,7 @@ export interface Prisma__WorkflowStageClient<T, Null = never, ExtArgs extends ru
  */
 export interface WorkflowStageFieldRefs {
   readonly id: Prisma.FieldRef<"WorkflowStage", 'BigInt'>
+  readonly uuid: Prisma.FieldRef<"WorkflowStage", 'String'>
   readonly boardId: Prisma.FieldRef<"WorkflowStage", 'BigInt'>
   readonly name: Prisma.FieldRef<"WorkflowStage", 'String'>
   readonly position: Prisma.FieldRef<"WorkflowStage", 'Int'>

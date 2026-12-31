@@ -256,6 +256,7 @@ model projectMember {
 
 model Board {
   id                  BigInt       @id @default(autoincrement())
+  uuid                String       @unique @default(dbgenerated("gen_random_uuid()")) @db.Text
   title               String       @db.VarChar(255)
   projectId           BigInt       @map("project_id")
   description         String?      @db.Text
@@ -308,6 +309,7 @@ model BoardMember {
 
 model Cycle {
   id        BigInt    @id @default(autoincrement())
+  uuid      String    @unique @default(dbgenerated("gen_random_uuid()")) @db.Text
   title     String    @db.VarChar
   position  Int       @default(0)
   status    Boolean   @default(true)
@@ -325,6 +327,7 @@ model Cycle {
 
 model WorkflowStage {
   id        BigInt   @id @default(autoincrement())
+  uuid      String    @unique @default(dbgenerated("gen_random_uuid()")) @db.Text
   boardId   BigInt   @map("board_id")
   name      String   @db.VarChar(100)
   position  Int      @default(0)

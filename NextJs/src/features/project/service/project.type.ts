@@ -1,5 +1,4 @@
 export interface project {
-    id: String;
     uuid: string;
     name: string;
     createdAt: Date;
@@ -24,25 +23,25 @@ export interface projectCollections {
 }
 
 export interface projectMember {
-    id?: string | number;
+    uuid?: string;
     name?: string | null;
     role?: string | null;
     avatar?: string | null;
     user?: {
-        id?: string | number;
+        uuid?: string;
         name?: string | null;
         image?: string | null;
     } | null;
 }
 
 export type projectMemberSearchResult =
-    | { user: { id: string; name: string | null; image: string | null }; projectId: string }
+    | { user: { uuid: string; name: string | null; image: string | null }; projectUuid: string }
     | { message: string }
     | string;
 
 export interface projectDetail extends project {
     boards: Array<{
-        id: string;
+        uuid: string;
         title: string;
         description: string;
         chatRooms: any;

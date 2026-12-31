@@ -6,7 +6,7 @@ import { ExceptionHandler } from '../../common/exceptions/exception-handler.js';
 export class UsersRepository {
   constructor() {}
 
-  async findAuthByUuid(userUuid: string) {
+  async findUserByPublicUuid(userUuid: string) {
     return await prisma.user.findUnique({
       where: { uuid: userUuid },
       select: {
@@ -18,9 +18,9 @@ export class UsersRepository {
     });
   }
 
-  async findById(userId: string) {
+  async findUserByInternalId(internalUserId: string) {
     return await prisma.user.findUnique({
-      where: { id: BigInt(userId) },
+      where: { id: BigInt(internalUserId) },
       select: {
         name: true,
         avatar: true,
@@ -34,12 +34,13 @@ export class UsersRepository {
       select: { name: true, avatar: true, id: true, uuid: true },
     });
   }
-  async findPublicByEmail(email: string) {
+  async findAuthUserByEmail(email: string) {
     return await prisma.user.findUnique({
       where: { email },
       select: {
         uuid: true,
         name: true,
+        email: true,
         avatar: true,
         roleUsers: {
           select: {
@@ -52,14 +53,14 @@ export class UsersRepository {
     });
   }
 
-  async ensurePublic(
+  async ensureAuthUser(
     name: string,
     email: string,
     avatar: string | null,
-    provider = 'google',
-    providerAccountId = email,
+    provider: string,
+    providerAccountId: string,
   ) {
-    await prisma.$transaction(async (tx) => {
+    return prisma.$transaction(async (tx) => {
       const createdUser = await tx.user.create({
         data: { name, email, avatar },
       });
@@ -107,8 +108,10 @@ export class UsersRepository {
       return tx.user.findUnique({
         where: { id: createdUser.id },
         select: {
+          id: true,
           uuid: true,
           name: true,
+          email: true,
           avatar: true,
           roleUsers: { select: { role: { select: { roleName: true } } } },
         },

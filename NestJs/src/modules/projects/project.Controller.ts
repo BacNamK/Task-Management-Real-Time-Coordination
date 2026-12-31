@@ -1,25 +1,18 @@
 import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
-import { ProjectService } from './service/project.Service.js';
+import { ProjectService } from './project.Service.js';
 import { CreateDto } from './project.Dto.js';
 import { UserId } from '../../common/decorators/decorator-id.js';
 import { ProjectNotificationService } from './service/project-notification.service.js';
-import { ProjectMembersService } from '../project_members/project_members.service.js';
 @Controller('/projects')
 export class ProjectController {
   constructor(
     private readonly projectService: ProjectService,
     private readonly projectNotificationService: ProjectNotificationService,
-    private readonly projectMembersService: ProjectMembersService,
   ) {}
 
   @Post('/create')
-  async create(@Body() body: CreateDto, @UserId() userId: string) {
+  async create(@Body() body: CreateDto, @UserId() userId: bigint) {
     return this.projectService.create(body.projectName, userId);
-  }
-
-  @Get()
-  async findMany(@UserId() userId: string) {
-    return this.projectMembersService.findManyByMember(userId);
   }
 
   @Get('/target')
@@ -29,7 +22,7 @@ export class ProjectController {
 
   @Post('/acceptinvite')
   async acceptAction(
-    @UserId() userId: string,
+    @UserId() userId: bigint,
     @Body() Body: { acctionId: string },
   ) {
     const result = await this.projectNotificationService.acceptInviteProject(

@@ -1,5 +1,7 @@
-export function serializeBigInt(data: any): string {
-  return JSON.stringify(data, (_, value) =>
-    typeof value === 'bigint' ? value.toString() : value,
-  );
+export function serializeBigInt<T>(data: T): T {
+  return JSON.parse(
+    JSON.stringify(data, (_, value) =>
+      typeof value === 'bigint' ? value.toString() : value,
+    ),
+  ) as T;
 }

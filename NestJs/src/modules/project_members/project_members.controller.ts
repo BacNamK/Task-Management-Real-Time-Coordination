@@ -1,5 +1,5 @@
 import { Controller, Get, Param, Post, Query } from '@nestjs/common';
-import { ProjectMembersService } from './project_members.service.js';
+import { ProjectMemberService } from './project-member.service.js';
 import { UserId } from '../../common/decorators/decorator-id.js';
 import { NotificationGateway } from '../../realtime/notifications/notification.gateway.js';
 import { serializeBigInt } from '../../common/utils/bigint.util.js';
@@ -7,22 +7,27 @@ import { serializeBigInt } from '../../common/utils/bigint.util.js';
 @Controller('/project-members')
 export class ProjectMembersController {
   constructor(
-    private readonly projectMembersService: ProjectMembersService,
+    private readonly projectMemberService: ProjectMemberService,
     private readonly notificationGateway: NotificationGateway,
   ) {}
+
+  @Get()
+  async findManyByMember(@UserId() userId: string) {
+    return this.projectMemberService.findManyByMember(userId);
+  }
 
   @Get('/check')
   async findCandidate(
     @Query('projectUuid') projectUuid: string,
     @Query('userName') userName: string,
   ) {
-    const result = await this.projectMembersService.findCandidate(projectUuid, userName);
+    const result = await this.projectMemberService.findCandidate(projectUuid, userName);
     return result ? serializeBigInt(result) : result;
   }
 
   @Get('/:projectUuid')
   async findMembers(@Param('projectUuid') projectUuid: string) {
-    return this.projectMembersService.findMembers(projectUuid);
+    return this.projectMemberService.findMembers(projectUuid);
   }
 
   @Post('/invite')
@@ -31,7 +36,7 @@ export class ProjectMembersController {
     @Query('userId') userId: string,
     @UserId() actorId: string,
   ) {
-    const result = await this.projectMembersService.createInvitation(
+    const result = await this.projectMemberService.createInvitation(
       projectUuid,
       userId,
       actorId,

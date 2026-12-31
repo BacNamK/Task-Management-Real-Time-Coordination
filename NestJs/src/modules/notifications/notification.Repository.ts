@@ -61,12 +61,12 @@ export class NotificationRepository {
     }));
   }
 
-  async acceptInviteProject(acctionId: string, user_Id: string) {
+  async acceptInviteProject(acctionId: string, userId: bigint) {
     const check = await prisma.actionRequest.findFirst({
       where: {
         id: acctionId,
         notificationReceipt: {
-          recipientId: BigInt(user_Id),
+          recipientId: userId,
         },
       },
       select: {
@@ -112,7 +112,7 @@ export class NotificationRepository {
       return tx.projectMember.create({
         data: {
           role: 'MEMBER',
-          userId: BigInt(user_Id),
+          userId: userId,
           projectPermissionId: defaultPermission.id,
           projectId: BigInt(check.entityId),
         },
@@ -166,4 +166,3 @@ export class NotificationRepository {
     );
   }
 }
-

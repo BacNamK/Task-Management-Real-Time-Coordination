@@ -7,7 +7,7 @@ import { UsersRepository } from '../users/users.Repository.js';
 export class ProjectMembersRepository {
   constructor(private readonly usersRepository: UsersRepository) {}
 
-  async createOwnerMembership(projectId: bigint, userId: string) {
+  async createOwnerMembership(projectId: bigint, userId: bigint) {
     const permission = await prisma.permission.findUniqueOrThrow({
       where: { permissionKey: 'EDIT' },
       select: { id: true },
@@ -65,14 +65,14 @@ export class ProjectMembersRepository {
         members: {
           select: {
             role: true,
-            user: { select: { id: true, name: true, avatar: true } },
+            user: { select: { uuid: true, name: true, avatar: true } },
           },
         },
       },
     });
     if (!project) throw ExceptionHandler.notFound('PROJECT_NOT_FOUND');
     return project.members.map(({ role, user }) => ({
-      id: user.id.toString(),
+      uuid: user.uuid,
       name: user.name,
       avatar: user.avatar,
       role,

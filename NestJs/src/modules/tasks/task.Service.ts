@@ -14,8 +14,8 @@ export class TaskService {
       const result = await this.taskRepository.create(dataRequest, userId);
 
       if (result) {
-        const createdTask = JSON.parse(result) as {
-          id: string;
+        const createdTask = result as {
+          id: bigint | string;
           title: string;
         };
         // Thông báo

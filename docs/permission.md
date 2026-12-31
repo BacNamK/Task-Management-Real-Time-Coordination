@@ -89,8 +89,8 @@ flowchart TD
     A[Request từ người dùng] --> B{Bearer token hợp lệ?}
     B -- Không --> X[401 Unauthorized]
     B -- Có --> C{Route /auth?}
-    C -- Có --> D[Cho phép xử lý auth<br/>không cần User-Id]
-    C -- Không --> E{User-Id UUID khớp claim userId?}
+    C -- Có --> D[Cho phép xử lý auth<br/>không cần User-Uuid]
+    C -- Không --> E{User-Uuid khớp claim uuid?}
     E -- Không --> X
     E -- Có --> F[Tra User trong database]
     F --> G{Tìm thấy user?}
@@ -113,6 +113,6 @@ flowchart TD
 |---|---|---|
 | Vai trò hệ thống | `Role` → `RoleUserSys` | Gán một hoặc nhiều role cho user; role liên kết với `SystemPermission` qua `RolePermission`. |
 | Quyền dự án | `projectMember.role` và `projectMember.permissionId` | Vai trò và permission gắn với một user trong một project cụ thể. Enum hiện có: `OWNER`, `MODER`, `MEMBER`. |
-| Xác thực request | Bearer JWT và `User-Id` | Middleware xác minh token; với route nghiệp vụ, UUID trong header phải trùng claim `userId`, sau đó tra user và gắn ID nội bộ vào request. |
+| Xác thực request | Bearer JWT và `User-Uuid` | Middleware xác minh token; với route nghiệp vụ, UUID trong header phải trùng claim `uuid`, sau đó tra user và gắn ID nội bộ vào request. |
 
 > **Lưu ý:** Schema định nghĩa các quan hệ role/permission, nhưng riêng `RoleUserRepository` hiện chỉ truy vấn role của user. Không nên xem việc khai báo schema là bằng chứng rằng mọi endpoint đã kiểm tra permission. Hãy xác minh từng service/controller trước khi coi quyền là đã được áp dụng đầy đủ.

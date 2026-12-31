@@ -1,17 +1,9 @@
 'use server';
 
 import { api } from '../../../lib/server/api-client';
-import type {
-    project,
-    projectCollections,
-    projectDetail,
-} from './project.type';
+import type { project, projectDetail } from './project.type';
 
 const PROJECT_API_PATH = '/projects';
-
-export async function getAll() {
-    return api.get<projectCollections>(PROJECT_API_PATH);
-}
 
 export async function target(uuid: string) {
     return api.get<projectDetail>(`${PROJECT_API_PATH}/target?uuid=${encodeURIComponent(uuid)}`);

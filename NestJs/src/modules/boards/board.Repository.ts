@@ -43,6 +43,7 @@ export class BoardRepository {
             cycles: {
               select: {
                 id: true,
+                uuid: true,
                 title: true,
                 position: true,
                 columns: true,
@@ -56,6 +57,7 @@ export class BoardRepository {
             tasks: {
               select: {
                 id: true,
+                uuid: true,
                 title: true,
                 position: true,
                 description: true,
@@ -70,6 +72,7 @@ export class BoardRepository {
                     user: {
                       select: {
                         id: true,
+                        uuid: true,
                         name: true,
                         avatar: true,
                       },
@@ -85,17 +88,26 @@ export class BoardRepository {
     return serializeBigInt(board);
   }
 
-  async find(boardId: string) {
+  async findByUuid(boardUuid: string) {
+    return prisma.board.findUnique({
+      where: { uuid: boardUuid },
+      select: { id: true },
+    });
+  }
+
+  async find(boardUuid: string) {
     const board = await prisma.board.findUnique({
       where: {
-        id: BigInt(boardId),
+        uuid: boardUuid,
       },
       select: {
         id: true,
+        uuid: true,
         title: true,
         cycles: {
           select: {
             id: true,
+            uuid: true,
             title: true,
             position: true,
             columns: true,
@@ -108,17 +120,15 @@ export class BoardRepository {
         tasks: {
           select: {
             id: true,
+            uuid: true,
             title: true,
             position: true,
             description: true,
             priority: true,
             createdAt: true,
             dueDate: true,
-            cycleId: true,
-            boardId: true,
             user: {
               select: {
-                id: true,
                 name: true,
                 avatar: true,
               },
@@ -129,6 +139,7 @@ export class BoardRepository {
                 user: {
                   select: {
                     id: true,
+                    uuid: true,
                     name: true,
                     avatar: true,
                   },

@@ -7,7 +7,7 @@ export class ProjectNotificationService {
     private readonly notificationRepository: NotificationRepository,
   ) {}
 
-  async acceptInviteProject(actionId: string, userId: string) {
+  async acceptInviteProject(actionId: string, userId: bigint) {
     return this.notificationRepository.acceptInviteProject(actionId, userId);
   }
 }

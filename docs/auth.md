@@ -12,7 +12,7 @@ Tìm user theo email để Next.js có thể kiểm tra tài khoản trong luồ
 - **Query:** `email` — email cần tìm.
 - **Thành công:** `200 OK`, trả về `uuid`, `name`, `email`, `image`, `role`.
 - **Không tìm thấy:** `404`, message `USER_NOT_FOUND`.
-- **Lưu ý:** Middleware không yêu cầu `User-Id` cho route `/auth`, nhưng vẫn yêu cầu Bearer token hợp lệ.
+- **Lưu ý:** Middleware không yêu cầu `User-Uuid` cho route `/auth`, nhưng vẫn yêu cầu Bearer token hợp lệ.
 
 Ví dụ response:
 
@@ -55,7 +55,7 @@ Backend xác thực kết nối Socket.IO trong namespace `/connect1`.
 
 - Client gửi token qua `handshake.auth.token` (hoặc query `token`).
 - Token được kiểm tra chữ ký RS256 bằng public key.
-- Token phải có `issuer: nextjs-bff`, `audience: nestjs-websocket`, `tokenUse: websocket`, `userId` dạng chuỗi và `sub` trùng với `userId`.
+- Token phải có `issuer: nextjs-bff`, `audience: nestjs-websocket`, `tokenUse: websocket`, `userUuid` dạng chuỗi và `sub` trùng với `userUuid`.
 - Khi xác thực thành công, payload được lưu vào `socket.data.user`.
 - Lỗi có thể trả về: `TOKEN_NOT_FOUND`, `INVALID_TOKEN`, `UNAUTHENTICATED_SOCKET`.
 
@@ -64,8 +64,8 @@ Backend xác thực kết nối Socket.IO trong namespace `/connect1`.
 - `AuthMiddleware` được áp dụng cho mọi route.
 - Mọi HTTP request (ngoại trừ đường dẫn `/socket.io`) cần có Bearer token hợp lệ.
 - JWT dịch vụ được xác minh bằng public key, chỉ chấp nhận RS256 và kiểm tra `issuer: nextjs-bff`, `audience: nestjs-api` cùng thời hạn token.
-- Các route `/auth/...` không yêu cầu `User-Id`; chúng vẫn cần Bearer token hợp lệ.
-- Các route còn lại cần header `User-Id` chứa UUID công khai. UUID này phải trùng với claim `userId` trong JWT đã xác minh.
+- Các route `/auth/...` không yêu cầu `User-Uuid`; chúng vẫn cần Bearer token hợp lệ.
+- Các route còn lại cần header `User-Uuid` chứa UUID công khai. UUID này phải trùng với claim `uuid` trong JWT đã xác minh.
 - Sau khi đối chiếu, middleware tra UUID trong database. Nếu không tìm thấy user, request bị từ chối với `401`.
 - Middleware gắn ID nội bộ dạng số vào `req.userId`; controller/service tiếp tục dùng ID nội bộ hiện tại. UUID không được dùng thay ID nội bộ trong các nghiệp vụ.
 - Token không có hoặc không hợp lệ trả lỗi xác thực `401`.
@@ -74,7 +74,7 @@ Backend xác thực kết nối Socket.IO trong namespace `/connect1`.
 
 1. Next.js gọi `GET /auth/users?email=...`; nếu user chưa tồn tại, gọi `POST /auth/users/ensure`.
 2. Cả hai endpoint trả UUID trong trường `uuid`. Next.js lưu UUID vào session.
-3. Khi gọi API nghiệp vụ, Next.js gửi UUID trong header `User-Id` và trong service JWT.
+3. Khi gọi API nghiệp vụ, Next.js gửi UUID trong header `User-Uuid` và trong service JWT.
 4. NestJS xác minh token, so khớp hai UUID, tra user trong database và gắn ID nội bộ vào `req.userId`.
 5. Các repository và nghiệp vụ tiếp tục xử lý bằng ID nội bộ; response API không tự động chuyển ID đó thành UUID.
 

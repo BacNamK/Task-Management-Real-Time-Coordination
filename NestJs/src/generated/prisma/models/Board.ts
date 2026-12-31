@@ -40,6 +40,7 @@ export type BoardSumAggregateOutputType = {
 
 export type BoardMinAggregateOutputType = {
   id: bigint | null
+  uuid: string | null
   title: string | null
   projectId: bigint | null
   description: string | null
@@ -52,6 +53,7 @@ export type BoardMinAggregateOutputType = {
 
 export type BoardMaxAggregateOutputType = {
   id: bigint | null
+  uuid: string | null
   title: string | null
   projectId: bigint | null
   description: string | null
@@ -64,6 +66,7 @@ export type BoardMaxAggregateOutputType = {
 
 export type BoardCountAggregateOutputType = {
   id: number
+  uuid: number
   title: number
   projectId: number
   description: number
@@ -90,6 +93,7 @@ export type BoardSumAggregateInputType = {
 
 export type BoardMinAggregateInputType = {
   id?: true
+  uuid?: true
   title?: true
   projectId?: true
   description?: true
@@ -102,6 +106,7 @@ export type BoardMinAggregateInputType = {
 
 export type BoardMaxAggregateInputType = {
   id?: true
+  uuid?: true
   title?: true
   projectId?: true
   description?: true
@@ -114,6 +119,7 @@ export type BoardMaxAggregateInputType = {
 
 export type BoardCountAggregateInputType = {
   id?: true
+  uuid?: true
   title?: true
   projectId?: true
   description?: true
@@ -213,6 +219,7 @@ export type BoardGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 
 export type BoardGroupByOutputType = {
   id: bigint
+  uuid: string
   title: string
   projectId: bigint
   description: string | null
@@ -248,6 +255,7 @@ export type BoardWhereInput = {
   OR?: Prisma.BoardWhereInput[]
   NOT?: Prisma.BoardWhereInput | Prisma.BoardWhereInput[]
   id?: Prisma.BigIntFilter<"Board"> | bigint | number
+  uuid?: Prisma.StringFilter<"Board"> | string
   title?: Prisma.StringFilter<"Board"> | string
   projectId?: Prisma.BigIntFilter<"Board"> | bigint | number
   description?: Prisma.StringNullableFilter<"Board"> | string | null
@@ -267,6 +275,7 @@ export type BoardWhereInput = {
 
 export type BoardOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  uuid?: Prisma.SortOrder
   title?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -286,6 +295,7 @@ export type BoardOrderByWithRelationInput = {
 
 export type BoardWhereUniqueInput = Prisma.AtLeast<{
   id?: bigint | number
+  uuid?: string
   AND?: Prisma.BoardWhereInput | Prisma.BoardWhereInput[]
   OR?: Prisma.BoardWhereInput[]
   NOT?: Prisma.BoardWhereInput | Prisma.BoardWhereInput[]
@@ -304,10 +314,11 @@ export type BoardWhereUniqueInput = Prisma.AtLeast<{
   cycles?: Prisma.CycleListRelationFilter
   activities?: Prisma.BoardActivityListRelationFilter
   workflowStages?: Prisma.WorkflowStageListRelationFilter
-}, "id">
+}, "id" | "uuid">
 
 export type BoardOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  uuid?: Prisma.SortOrder
   title?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -328,6 +339,7 @@ export type BoardScalarWhereWithAggregatesInput = {
   OR?: Prisma.BoardScalarWhereWithAggregatesInput[]
   NOT?: Prisma.BoardScalarWhereWithAggregatesInput | Prisma.BoardScalarWhereWithAggregatesInput[]
   id?: Prisma.BigIntWithAggregatesFilter<"Board"> | bigint | number
+  uuid?: Prisma.StringWithAggregatesFilter<"Board"> | string
   title?: Prisma.StringWithAggregatesFilter<"Board"> | string
   projectId?: Prisma.BigIntWithAggregatesFilter<"Board"> | bigint | number
   description?: Prisma.StringNullableWithAggregatesFilter<"Board"> | string | null
@@ -340,6 +352,7 @@ export type BoardScalarWhereWithAggregatesInput = {
 
 export type BoardCreateInput = {
   id?: bigint | number
+  uuid?: string
   title: string
   description?: string | null
   isDelete?: boolean
@@ -357,6 +370,7 @@ export type BoardCreateInput = {
 
 export type BoardUncheckedCreateInput = {
   id?: bigint | number
+  uuid?: string
   title: string
   projectId: bigint | number
   description?: string | null
@@ -374,6 +388,7 @@ export type BoardUncheckedCreateInput = {
 
 export type BoardUpdateInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -391,6 +406,7 @@ export type BoardUpdateInput = {
 
 export type BoardUncheckedUpdateInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -408,6 +424,7 @@ export type BoardUncheckedUpdateInput = {
 
 export type BoardCreateManyInput = {
   id?: bigint | number
+  uuid?: string
   title: string
   projectId: bigint | number
   description?: string | null
@@ -420,6 +437,7 @@ export type BoardCreateManyInput = {
 
 export type BoardUpdateManyMutationInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -430,6 +448,7 @@ export type BoardUpdateManyMutationInput = {
 
 export type BoardUncheckedUpdateManyInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -452,6 +471,7 @@ export type BoardOrderByRelationAggregateInput = {
 
 export type BoardCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  uuid?: Prisma.SortOrder
   title?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -470,6 +490,7 @@ export type BoardAvgOrderByAggregateInput = {
 
 export type BoardMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  uuid?: Prisma.SortOrder
   title?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -482,6 +503,7 @@ export type BoardMaxOrderByAggregateInput = {
 
 export type BoardMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  uuid?: Prisma.SortOrder
   title?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   description?: Prisma.SortOrder
@@ -659,6 +681,7 @@ export type BoardUpdateOneRequiredWithoutTasksNestedInput = {
 
 export type BoardCreateWithoutProjectInput = {
   id?: bigint | number
+  uuid?: string
   title: string
   description?: string | null
   isDelete?: boolean
@@ -675,6 +698,7 @@ export type BoardCreateWithoutProjectInput = {
 
 export type BoardUncheckedCreateWithoutProjectInput = {
   id?: bigint | number
+  uuid?: string
   title: string
   description?: string | null
   isDelete?: boolean
@@ -720,6 +744,7 @@ export type BoardScalarWhereInput = {
   OR?: Prisma.BoardScalarWhereInput[]
   NOT?: Prisma.BoardScalarWhereInput | Prisma.BoardScalarWhereInput[]
   id?: Prisma.BigIntFilter<"Board"> | bigint | number
+  uuid?: Prisma.StringFilter<"Board"> | string
   title?: Prisma.StringFilter<"Board"> | string
   projectId?: Prisma.BigIntFilter<"Board"> | bigint | number
   description?: Prisma.StringNullableFilter<"Board"> | string | null
@@ -732,6 +757,7 @@ export type BoardScalarWhereInput = {
 
 export type BoardCreateWithoutCustomMethodologyInput = {
   id?: bigint | number
+  uuid?: string
   title: string
   description?: string | null
   isDelete?: boolean
@@ -748,6 +774,7 @@ export type BoardCreateWithoutCustomMethodologyInput = {
 
 export type BoardUncheckedCreateWithoutCustomMethodologyInput = {
   id?: bigint | number
+  uuid?: string
   title: string
   projectId: bigint | number
   description?: string | null
@@ -790,6 +817,7 @@ export type BoardUpdateManyWithWhereWithoutCustomMethodologyInput = {
 
 export type BoardCreateWithoutActivitiesInput = {
   id?: bigint | number
+  uuid?: string
   title: string
   description?: string | null
   isDelete?: boolean
@@ -806,6 +834,7 @@ export type BoardCreateWithoutActivitiesInput = {
 
 export type BoardUncheckedCreateWithoutActivitiesInput = {
   id?: bigint | number
+  uuid?: string
   title: string
   projectId: bigint | number
   description?: string | null
@@ -838,6 +867,7 @@ export type BoardUpdateToOneWithWhereWithoutActivitiesInput = {
 
 export type BoardUpdateWithoutActivitiesInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -854,6 +884,7 @@ export type BoardUpdateWithoutActivitiesInput = {
 
 export type BoardUncheckedUpdateWithoutActivitiesInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -870,6 +901,7 @@ export type BoardUncheckedUpdateWithoutActivitiesInput = {
 
 export type BoardCreateWithoutMembersInput = {
   id?: bigint | number
+  uuid?: string
   title: string
   description?: string | null
   isDelete?: boolean
@@ -886,6 +918,7 @@ export type BoardCreateWithoutMembersInput = {
 
 export type BoardUncheckedCreateWithoutMembersInput = {
   id?: bigint | number
+  uuid?: string
   title: string
   projectId: bigint | number
   description?: string | null
@@ -918,6 +951,7 @@ export type BoardUpdateToOneWithWhereWithoutMembersInput = {
 
 export type BoardUpdateWithoutMembersInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -934,6 +968,7 @@ export type BoardUpdateWithoutMembersInput = {
 
 export type BoardUncheckedUpdateWithoutMembersInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -950,6 +985,7 @@ export type BoardUncheckedUpdateWithoutMembersInput = {
 
 export type BoardCreateWithoutCyclesInput = {
   id?: bigint | number
+  uuid?: string
   title: string
   description?: string | null
   isDelete?: boolean
@@ -966,6 +1002,7 @@ export type BoardCreateWithoutCyclesInput = {
 
 export type BoardUncheckedCreateWithoutCyclesInput = {
   id?: bigint | number
+  uuid?: string
   title: string
   projectId: bigint | number
   description?: string | null
@@ -998,6 +1035,7 @@ export type BoardUpdateToOneWithWhereWithoutCyclesInput = {
 
 export type BoardUpdateWithoutCyclesInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1014,6 +1052,7 @@ export type BoardUpdateWithoutCyclesInput = {
 
 export type BoardUncheckedUpdateWithoutCyclesInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1030,6 +1069,7 @@ export type BoardUncheckedUpdateWithoutCyclesInput = {
 
 export type BoardCreateWithoutWorkflowStagesInput = {
   id?: bigint | number
+  uuid?: string
   title: string
   description?: string | null
   isDelete?: boolean
@@ -1046,6 +1086,7 @@ export type BoardCreateWithoutWorkflowStagesInput = {
 
 export type BoardUncheckedCreateWithoutWorkflowStagesInput = {
   id?: bigint | number
+  uuid?: string
   title: string
   projectId: bigint | number
   description?: string | null
@@ -1078,6 +1119,7 @@ export type BoardUpdateToOneWithWhereWithoutWorkflowStagesInput = {
 
 export type BoardUpdateWithoutWorkflowStagesInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1094,6 +1136,7 @@ export type BoardUpdateWithoutWorkflowStagesInput = {
 
 export type BoardUncheckedUpdateWithoutWorkflowStagesInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1110,6 +1153,7 @@ export type BoardUncheckedUpdateWithoutWorkflowStagesInput = {
 
 export type BoardCreateWithoutTasksInput = {
   id?: bigint | number
+  uuid?: string
   title: string
   description?: string | null
   isDelete?: boolean
@@ -1126,6 +1170,7 @@ export type BoardCreateWithoutTasksInput = {
 
 export type BoardUncheckedCreateWithoutTasksInput = {
   id?: bigint | number
+  uuid?: string
   title: string
   projectId: bigint | number
   description?: string | null
@@ -1158,6 +1203,7 @@ export type BoardUpdateToOneWithWhereWithoutTasksInput = {
 
 export type BoardUpdateWithoutTasksInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1174,6 +1220,7 @@ export type BoardUpdateWithoutTasksInput = {
 
 export type BoardUncheckedUpdateWithoutTasksInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1190,6 +1237,7 @@ export type BoardUncheckedUpdateWithoutTasksInput = {
 
 export type BoardCreateManyProjectInput = {
   id?: bigint | number
+  uuid?: string
   title: string
   description?: string | null
   isDelete?: boolean
@@ -1201,6 +1249,7 @@ export type BoardCreateManyProjectInput = {
 
 export type BoardUpdateWithoutProjectInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1217,6 +1266,7 @@ export type BoardUpdateWithoutProjectInput = {
 
 export type BoardUncheckedUpdateWithoutProjectInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1233,6 +1283,7 @@ export type BoardUncheckedUpdateWithoutProjectInput = {
 
 export type BoardUncheckedUpdateManyWithoutProjectInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1244,6 +1295,7 @@ export type BoardUncheckedUpdateManyWithoutProjectInput = {
 
 export type BoardCreateManyCustomMethodologyInput = {
   id?: bigint | number
+  uuid?: string
   title: string
   projectId: bigint | number
   description?: string | null
@@ -1255,6 +1307,7 @@ export type BoardCreateManyCustomMethodologyInput = {
 
 export type BoardUpdateWithoutCustomMethodologyInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1271,6 +1324,7 @@ export type BoardUpdateWithoutCustomMethodologyInput = {
 
 export type BoardUncheckedUpdateWithoutCustomMethodologyInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1287,6 +1341,7 @@ export type BoardUncheckedUpdateWithoutCustomMethodologyInput = {
 
 export type BoardUncheckedUpdateManyWithoutCustomMethodologyInput = {
   id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1365,6 +1420,7 @@ export type BoardCountOutputTypeCountWorkflowStagesArgs<ExtArgs extends runtime.
 
 export type BoardSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  uuid?: boolean
   title?: boolean
   projectId?: boolean
   description?: boolean
@@ -1385,6 +1441,7 @@ export type BoardSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 
 export type BoardSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  uuid?: boolean
   title?: boolean
   projectId?: boolean
   description?: boolean
@@ -1399,6 +1456,7 @@ export type BoardSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 
 export type BoardSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  uuid?: boolean
   title?: boolean
   projectId?: boolean
   description?: boolean
@@ -1413,6 +1471,7 @@ export type BoardSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 
 export type BoardSelectScalar = {
   id?: boolean
+  uuid?: boolean
   title?: boolean
   projectId?: boolean
   description?: boolean
@@ -1423,7 +1482,7 @@ export type BoardSelectScalar = {
   customMethodologyId?: boolean
 }
 
-export type BoardOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "projectId" | "description" | "isDelete" | "createdAt" | "updatedAt" | "useGlobalMethodology" | "customMethodologyId", ExtArgs["result"]["board"]>
+export type BoardOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "uuid" | "title" | "projectId" | "description" | "isDelete" | "createdAt" | "updatedAt" | "useGlobalMethodology" | "customMethodologyId", ExtArgs["result"]["board"]>
 export type BoardInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   project?: boolean | Prisma.projectDefaultArgs<ExtArgs>
   customMethodology?: boolean | Prisma.Board$customMethodologyArgs<ExtArgs>
@@ -1456,6 +1515,7 @@ export type $BoardPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: bigint
+    uuid: string
     title: string
     projectId: bigint
     description: string | null
@@ -1895,6 +1955,7 @@ export interface Prisma__BoardClient<T, Null = never, ExtArgs extends runtime.Ty
  */
 export interface BoardFieldRefs {
   readonly id: Prisma.FieldRef<"Board", 'BigInt'>
+  readonly uuid: Prisma.FieldRef<"Board", 'String'>
   readonly title: Prisma.FieldRef<"Board", 'String'>
   readonly projectId: Prisma.FieldRef<"Board", 'BigInt'>
   readonly description: Prisma.FieldRef<"Board", 'String'>

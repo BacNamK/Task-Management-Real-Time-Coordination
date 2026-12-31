@@ -71,7 +71,7 @@ export class WsAuthGuard implements CanActivate {
       throw ExceptionHandler.websocket('INVALID_TOKEN');
     }
 
-    const user = (await this.usersRepository.findAuthByUuid(
+    const user = (await this.usersRepository.findUserByPublicUuid(
       payload.userUuid,
     )) as AuthUserRecord;
     if (!user) {

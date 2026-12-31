@@ -8,8 +8,8 @@ const privateKey = readFileSync(join(process.cwd(), 'keys', 'private.pem'), 'utf
 const tokenCache = new Map<string, { token: string; expiresAt: number }>();
 const refreshPromises = new Map<string, Promise<string>>();
 
-async function createServiceToken(userId?: string): Promise<string> {
-    return jwt.sign({ sub: 'nextjs-bff', userId }, privateKey, {
+async function createServiceToken(userUuid?: string): Promise<string> {
+    return jwt.sign({ sub: 'nextjs-bff', uuid: userUuid }, privateKey, {
         algorithm: 'RS256',
         issuer: 'nextjs-bff',
         audience: 'nestjs-api',
@@ -17,8 +17,8 @@ async function createServiceToken(userId?: string): Promise<string> {
     });
 }
 
-export async function getServiceToken(userId?: string): Promise<string> {
-    const cacheKey = userId ?? '';
+export async function getServiceToken(userUuid?: string): Promise<string> {
+    const cacheKey = userUuid ?? '';
     const cached = tokenCache.get(cacheKey);
 
     if (cached && Date.now() < cached.expiresAt - 30_000) {
@@ -28,7 +28,7 @@ export async function getServiceToken(userId?: string): Promise<string> {
     // Dùng chung một lần tạo token nếu nhiều request đến đồng thời
     let refreshPromise = refreshPromises.get(cacheKey);
     if (!refreshPromise) {
-        refreshPromise = createServiceToken(userId)
+        refreshPromise = createServiceToken(userUuid)
             .then((token) => {
                 tokenCache.set(cacheKey, {
                     token,
