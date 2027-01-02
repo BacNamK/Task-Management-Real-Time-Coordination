@@ -414,6 +414,7 @@ export const ModelName = {
   Cycle: 'Cycle',
   WorkflowStage: 'WorkflowStage',
   Task: 'Task',
+  QuickAccess: 'QuickAccess',
   TaskContent: 'TaskContent',
   TaskMember: 'TaskMember',
   Tags: 'Tags',
@@ -442,7 +443,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "roleUserSys" | "role" | "permission" | "rolePermission" | "projectPermission" | "session" | "oAuthAccount" | "project" | "methodology" | "projectMember" | "board" | "boardActivity" | "boardMember" | "cycle" | "workflowStage" | "task" | "taskContent" | "taskMember" | "tags" | "taskTag" | "comments" | "files" | "assigneeds" | "chatRoom" | "message" | "chatRoomParticipant" | "notification" | "notificationReceipt" | "actionRequest"
+    modelProps: "user" | "roleUserSys" | "role" | "permission" | "rolePermission" | "projectPermission" | "session" | "oAuthAccount" | "project" | "methodology" | "projectMember" | "board" | "boardActivity" | "boardMember" | "cycle" | "workflowStage" | "task" | "quickAccess" | "taskContent" | "taskMember" | "tags" | "taskTag" | "comments" | "files" | "assigneeds" | "chatRoom" | "message" | "chatRoomParticipant" | "notification" | "notificationReceipt" | "actionRequest"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1704,6 +1705,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    QuickAccess: {
+      payload: Prisma.$QuickAccessPayload<ExtArgs>
+      fields: Prisma.QuickAccessFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.QuickAccessFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuickAccessPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.QuickAccessFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuickAccessPayload>
+        }
+        findFirst: {
+          args: Prisma.QuickAccessFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuickAccessPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.QuickAccessFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuickAccessPayload>
+        }
+        findMany: {
+          args: Prisma.QuickAccessFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuickAccessPayload>[]
+        }
+        create: {
+          args: Prisma.QuickAccessCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuickAccessPayload>
+        }
+        createMany: {
+          args: Prisma.QuickAccessCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.QuickAccessCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuickAccessPayload>[]
+        }
+        delete: {
+          args: Prisma.QuickAccessDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuickAccessPayload>
+        }
+        update: {
+          args: Prisma.QuickAccessUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuickAccessPayload>
+        }
+        deleteMany: {
+          args: Prisma.QuickAccessDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.QuickAccessUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.QuickAccessUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuickAccessPayload>[]
+        }
+        upsert: {
+          args: Prisma.QuickAccessUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuickAccessPayload>
+        }
+        aggregate: {
+          args: Prisma.QuickAccessAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateQuickAccess>
+        }
+        groupBy: {
+          args: Prisma.QuickAccessGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.QuickAccessGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.QuickAccessCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.QuickAccessCountAggregateOutputType> | number
+        }
+      }
+    }
     TaskContent: {
       payload: Prisma.$TaskContentPayload<ExtArgs>
       fields: Prisma.TaskContentFieldRefs
@@ -2934,10 +3009,21 @@ export const TaskScalarFieldEnum = {
   creatorId: 'creatorId',
   cycleId: 'cycleId',
   workflowStageId: 'workflowStageId',
-  boardId: 'boardId'
+  boardId: 'boardId',
+  projectId: 'projectId'
 } as const
 
 export type TaskScalarFieldEnum = (typeof TaskScalarFieldEnum)[keyof typeof TaskScalarFieldEnum]
+
+
+export const QuickAccessScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  data: 'data'
+} as const
+
+export type QuickAccessScalarFieldEnum = (typeof QuickAccessScalarFieldEnum)[keyof typeof QuickAccessScalarFieldEnum]
 
 
 export const TaskContentScalarFieldEnum = {
@@ -3116,6 +3202,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -3575,6 +3668,7 @@ export type GlobalOmitConfig = {
   cycle?: Prisma.CycleOmit
   workflowStage?: Prisma.WorkflowStageOmit
   task?: Prisma.TaskOmit
+  quickAccess?: Prisma.QuickAccessOmit
   taskContent?: Prisma.TaskContentOmit
   taskMember?: Prisma.TaskMemberOmit
   tags?: Prisma.TagsOmit

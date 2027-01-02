@@ -68,6 +68,7 @@ export const ModelName = {
   Cycle: 'Cycle',
   WorkflowStage: 'WorkflowStage',
   Task: 'Task',
+  QuickAccess: 'QuickAccess',
   TaskContent: 'TaskContent',
   TaskMember: 'TaskMember',
   Tags: 'Tags',
@@ -328,10 +329,21 @@ export const TaskScalarFieldEnum = {
   creatorId: 'creatorId',
   cycleId: 'cycleId',
   workflowStageId: 'workflowStageId',
-  boardId: 'boardId'
+  boardId: 'boardId',
+  projectId: 'projectId'
 } as const
 
 export type TaskScalarFieldEnum = (typeof TaskScalarFieldEnum)[keyof typeof TaskScalarFieldEnum]
+
+
+export const QuickAccessScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  data: 'data'
+} as const
+
+export type QuickAccessScalarFieldEnum = (typeof QuickAccessScalarFieldEnum)[keyof typeof QuickAccessScalarFieldEnum]
 
 
 export const TaskContentScalarFieldEnum = {
@@ -510,6 +522,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {

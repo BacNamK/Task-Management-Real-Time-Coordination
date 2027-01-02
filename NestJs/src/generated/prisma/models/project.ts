@@ -314,6 +314,7 @@ export type projectWhereInput = {
   boards?: Prisma.BoardListRelationFilter
   chatRooms?: Prisma.ChatRoomListRelationFilter
   files?: Prisma.FilesListRelationFilter
+  tasks?: Prisma.TaskListRelationFilter
 }
 
 export type projectOrderByWithRelationInput = {
@@ -339,6 +340,7 @@ export type projectOrderByWithRelationInput = {
   boards?: Prisma.BoardOrderByRelationAggregateInput
   chatRooms?: Prisma.ChatRoomOrderByRelationAggregateInput
   files?: Prisma.FilesOrderByRelationAggregateInput
+  tasks?: Prisma.TaskOrderByRelationAggregateInput
 }
 
 export type projectWhereUniqueInput = Prisma.AtLeast<{
@@ -367,6 +369,7 @@ export type projectWhereUniqueInput = Prisma.AtLeast<{
   boards?: Prisma.BoardListRelationFilter
   chatRooms?: Prisma.ChatRoomListRelationFilter
   files?: Prisma.FilesListRelationFilter
+  tasks?: Prisma.TaskListRelationFilter
 }, "id" | "uuid">
 
 export type projectOrderByWithAggregationInput = {
@@ -437,6 +440,7 @@ export type projectCreateInput = {
   boards?: Prisma.BoardCreateNestedManyWithoutProjectInput
   chatRooms?: Prisma.ChatRoomCreateNestedManyWithoutProjectInput
   files?: Prisma.FilesCreateNestedManyWithoutProjectInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutProjectInput
 }
 
 export type projectUncheckedCreateInput = {
@@ -461,6 +465,7 @@ export type projectUncheckedCreateInput = {
   boards?: Prisma.BoardUncheckedCreateNestedManyWithoutProjectInput
   chatRooms?: Prisma.ChatRoomUncheckedCreateNestedManyWithoutProjectInput
   files?: Prisma.FilesUncheckedCreateNestedManyWithoutProjectInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type projectUpdateInput = {
@@ -485,6 +490,7 @@ export type projectUpdateInput = {
   boards?: Prisma.BoardUpdateManyWithoutProjectNestedInput
   chatRooms?: Prisma.ChatRoomUpdateManyWithoutProjectNestedInput
   files?: Prisma.FilesUpdateManyWithoutProjectNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutProjectNestedInput
 }
 
 export type projectUncheckedUpdateInput = {
@@ -509,6 +515,7 @@ export type projectUncheckedUpdateInput = {
   boards?: Prisma.BoardUncheckedUpdateManyWithoutProjectNestedInput
   chatRooms?: Prisma.ChatRoomUncheckedUpdateManyWithoutProjectNestedInput
   files?: Prisma.FilesUncheckedUpdateManyWithoutProjectNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type projectCreateManyInput = {
@@ -649,6 +656,11 @@ export type ProjectScalarRelationFilter = {
   isNot?: Prisma.projectWhereInput
 }
 
+export type ProjectNullableScalarRelationFilter = {
+  is?: Prisma.projectWhereInput | null
+  isNot?: Prisma.projectWhereInput | null
+}
+
 export type projectCreateNestedManyWithoutOwnerInput = {
   create?: Prisma.XOR<Prisma.projectCreateWithoutOwnerInput, Prisma.projectUncheckedCreateWithoutOwnerInput> | Prisma.projectCreateWithoutOwnerInput[] | Prisma.projectUncheckedCreateWithoutOwnerInput[]
   connectOrCreate?: Prisma.projectCreateOrConnectWithoutOwnerInput | Prisma.projectCreateOrConnectWithoutOwnerInput[]
@@ -749,6 +761,22 @@ export type projectUpdateOneRequiredWithoutBoardsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.projectUpdateToOneWithWhereWithoutBoardsInput, Prisma.projectUpdateWithoutBoardsInput>, Prisma.projectUncheckedUpdateWithoutBoardsInput>
 }
 
+export type projectCreateNestedOneWithoutTasksInput = {
+  create?: Prisma.XOR<Prisma.projectCreateWithoutTasksInput, Prisma.projectUncheckedCreateWithoutTasksInput>
+  connectOrCreate?: Prisma.projectCreateOrConnectWithoutTasksInput
+  connect?: Prisma.projectWhereUniqueInput
+}
+
+export type projectUpdateOneWithoutTasksNestedInput = {
+  create?: Prisma.XOR<Prisma.projectCreateWithoutTasksInput, Prisma.projectUncheckedCreateWithoutTasksInput>
+  connectOrCreate?: Prisma.projectCreateOrConnectWithoutTasksInput
+  upsert?: Prisma.projectUpsertWithoutTasksInput
+  disconnect?: Prisma.projectWhereInput | boolean
+  delete?: Prisma.projectWhereInput | boolean
+  connect?: Prisma.projectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.projectUpdateToOneWithWhereWithoutTasksInput, Prisma.projectUpdateWithoutTasksInput>, Prisma.projectUncheckedUpdateWithoutTasksInput>
+}
+
 export type projectCreateNestedOneWithoutFilesInput = {
   create?: Prisma.XOR<Prisma.projectCreateWithoutFilesInput, Prisma.projectUncheckedCreateWithoutFilesInput>
   connectOrCreate?: Prisma.projectCreateOrConnectWithoutFilesInput
@@ -798,6 +826,7 @@ export type projectCreateWithoutOwnerInput = {
   boards?: Prisma.BoardCreateNestedManyWithoutProjectInput
   chatRooms?: Prisma.ChatRoomCreateNestedManyWithoutProjectInput
   files?: Prisma.FilesCreateNestedManyWithoutProjectInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutProjectInput
 }
 
 export type projectUncheckedCreateWithoutOwnerInput = {
@@ -821,6 +850,7 @@ export type projectUncheckedCreateWithoutOwnerInput = {
   boards?: Prisma.BoardUncheckedCreateNestedManyWithoutProjectInput
   chatRooms?: Prisma.ChatRoomUncheckedCreateNestedManyWithoutProjectInput
   files?: Prisma.FilesUncheckedCreateNestedManyWithoutProjectInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type projectCreateOrConnectWithoutOwnerInput = {
@@ -892,6 +922,7 @@ export type projectCreateWithoutMethodologyInput = {
   boards?: Prisma.BoardCreateNestedManyWithoutProjectInput
   chatRooms?: Prisma.ChatRoomCreateNestedManyWithoutProjectInput
   files?: Prisma.FilesCreateNestedManyWithoutProjectInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutProjectInput
 }
 
 export type projectUncheckedCreateWithoutMethodologyInput = {
@@ -915,6 +946,7 @@ export type projectUncheckedCreateWithoutMethodologyInput = {
   boards?: Prisma.BoardUncheckedCreateNestedManyWithoutProjectInput
   chatRooms?: Prisma.ChatRoomUncheckedCreateNestedManyWithoutProjectInput
   files?: Prisma.FilesUncheckedCreateNestedManyWithoutProjectInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type projectCreateOrConnectWithoutMethodologyInput = {
@@ -954,6 +986,7 @@ export type projectUpdateWithoutMethodologyInput = {
   boards?: Prisma.BoardUpdateManyWithoutProjectNestedInput
   chatRooms?: Prisma.ChatRoomUpdateManyWithoutProjectNestedInput
   files?: Prisma.FilesUpdateManyWithoutProjectNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutProjectNestedInput
 }
 
 export type projectUncheckedUpdateWithoutMethodologyInput = {
@@ -977,6 +1010,7 @@ export type projectUncheckedUpdateWithoutMethodologyInput = {
   boards?: Prisma.BoardUncheckedUpdateManyWithoutProjectNestedInput
   chatRooms?: Prisma.ChatRoomUncheckedUpdateManyWithoutProjectNestedInput
   files?: Prisma.FilesUncheckedUpdateManyWithoutProjectNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type projectCreateWithoutMembersInput = {
@@ -1000,6 +1034,7 @@ export type projectCreateWithoutMembersInput = {
   boards?: Prisma.BoardCreateNestedManyWithoutProjectInput
   chatRooms?: Prisma.ChatRoomCreateNestedManyWithoutProjectInput
   files?: Prisma.FilesCreateNestedManyWithoutProjectInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutProjectInput
 }
 
 export type projectUncheckedCreateWithoutMembersInput = {
@@ -1023,6 +1058,7 @@ export type projectUncheckedCreateWithoutMembersInput = {
   boards?: Prisma.BoardUncheckedCreateNestedManyWithoutProjectInput
   chatRooms?: Prisma.ChatRoomUncheckedCreateNestedManyWithoutProjectInput
   files?: Prisma.FilesUncheckedCreateNestedManyWithoutProjectInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type projectCreateOrConnectWithoutMembersInput = {
@@ -1062,6 +1098,7 @@ export type projectUpdateWithoutMembersInput = {
   boards?: Prisma.BoardUpdateManyWithoutProjectNestedInput
   chatRooms?: Prisma.ChatRoomUpdateManyWithoutProjectNestedInput
   files?: Prisma.FilesUpdateManyWithoutProjectNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutProjectNestedInput
 }
 
 export type projectUncheckedUpdateWithoutMembersInput = {
@@ -1085,6 +1122,7 @@ export type projectUncheckedUpdateWithoutMembersInput = {
   boards?: Prisma.BoardUncheckedUpdateManyWithoutProjectNestedInput
   chatRooms?: Prisma.ChatRoomUncheckedUpdateManyWithoutProjectNestedInput
   files?: Prisma.FilesUncheckedUpdateManyWithoutProjectNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type projectCreateWithoutBoardsInput = {
@@ -1108,6 +1146,7 @@ export type projectCreateWithoutBoardsInput = {
   members?: Prisma.projectMemberCreateNestedManyWithoutProjectInput
   chatRooms?: Prisma.ChatRoomCreateNestedManyWithoutProjectInput
   files?: Prisma.FilesCreateNestedManyWithoutProjectInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutProjectInput
 }
 
 export type projectUncheckedCreateWithoutBoardsInput = {
@@ -1131,6 +1170,7 @@ export type projectUncheckedCreateWithoutBoardsInput = {
   members?: Prisma.projectMemberUncheckedCreateNestedManyWithoutProjectInput
   chatRooms?: Prisma.ChatRoomUncheckedCreateNestedManyWithoutProjectInput
   files?: Prisma.FilesUncheckedCreateNestedManyWithoutProjectInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type projectCreateOrConnectWithoutBoardsInput = {
@@ -1170,6 +1210,7 @@ export type projectUpdateWithoutBoardsInput = {
   members?: Prisma.projectMemberUpdateManyWithoutProjectNestedInput
   chatRooms?: Prisma.ChatRoomUpdateManyWithoutProjectNestedInput
   files?: Prisma.FilesUpdateManyWithoutProjectNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutProjectNestedInput
 }
 
 export type projectUncheckedUpdateWithoutBoardsInput = {
@@ -1191,6 +1232,119 @@ export type projectUncheckedUpdateWithoutBoardsInput = {
   globalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
   methodology?: Prisma.MethodologyUncheckedUpdateManyWithoutProjectNestedInput
   members?: Prisma.projectMemberUncheckedUpdateManyWithoutProjectNestedInput
+  chatRooms?: Prisma.ChatRoomUncheckedUpdateManyWithoutProjectNestedInput
+  files?: Prisma.FilesUncheckedUpdateManyWithoutProjectNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type projectCreateWithoutTasksInput = {
+  id?: bigint | number
+  uuid?: string
+  name: string
+  description?: string | null
+  isDelete?: boolean
+  isSpecial?: boolean
+  createdAt?: Date | string
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  targetDate?: Date | string | null
+  goal?: string | null
+  scope?: string | null
+  successCriteria?: string | null
+  updatedAt?: Date | string
+  globalMethodology?: boolean
+  owner?: Prisma.UserCreateNestedOneWithoutOwnedProjectsInput
+  methodology?: Prisma.MethodologyCreateNestedManyWithoutProjectInput
+  members?: Prisma.projectMemberCreateNestedManyWithoutProjectInput
+  boards?: Prisma.BoardCreateNestedManyWithoutProjectInput
+  chatRooms?: Prisma.ChatRoomCreateNestedManyWithoutProjectInput
+  files?: Prisma.FilesCreateNestedManyWithoutProjectInput
+}
+
+export type projectUncheckedCreateWithoutTasksInput = {
+  id?: bigint | number
+  uuid?: string
+  name: string
+  description?: string | null
+  isDelete?: boolean
+  isSpecial?: boolean
+  createdAt?: Date | string
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  targetDate?: Date | string | null
+  ownerId?: bigint | number | null
+  goal?: string | null
+  scope?: string | null
+  successCriteria?: string | null
+  updatedAt?: Date | string
+  globalMethodology?: boolean
+  methodology?: Prisma.MethodologyUncheckedCreateNestedManyWithoutProjectInput
+  members?: Prisma.projectMemberUncheckedCreateNestedManyWithoutProjectInput
+  boards?: Prisma.BoardUncheckedCreateNestedManyWithoutProjectInput
+  chatRooms?: Prisma.ChatRoomUncheckedCreateNestedManyWithoutProjectInput
+  files?: Prisma.FilesUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type projectCreateOrConnectWithoutTasksInput = {
+  where: Prisma.projectWhereUniqueInput
+  create: Prisma.XOR<Prisma.projectCreateWithoutTasksInput, Prisma.projectUncheckedCreateWithoutTasksInput>
+}
+
+export type projectUpsertWithoutTasksInput = {
+  update: Prisma.XOR<Prisma.projectUpdateWithoutTasksInput, Prisma.projectUncheckedUpdateWithoutTasksInput>
+  create: Prisma.XOR<Prisma.projectCreateWithoutTasksInput, Prisma.projectUncheckedCreateWithoutTasksInput>
+  where?: Prisma.projectWhereInput
+}
+
+export type projectUpdateToOneWithWhereWithoutTasksInput = {
+  where?: Prisma.projectWhereInput
+  data: Prisma.XOR<Prisma.projectUpdateWithoutTasksInput, Prisma.projectUncheckedUpdateWithoutTasksInput>
+}
+
+export type projectUpdateWithoutTasksInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSpecial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  targetDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  goal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  successCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  globalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  owner?: Prisma.UserUpdateOneWithoutOwnedProjectsNestedInput
+  methodology?: Prisma.MethodologyUpdateManyWithoutProjectNestedInput
+  members?: Prisma.projectMemberUpdateManyWithoutProjectNestedInput
+  boards?: Prisma.BoardUpdateManyWithoutProjectNestedInput
+  chatRooms?: Prisma.ChatRoomUpdateManyWithoutProjectNestedInput
+  files?: Prisma.FilesUpdateManyWithoutProjectNestedInput
+}
+
+export type projectUncheckedUpdateWithoutTasksInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSpecial?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  targetDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ownerId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  goal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  successCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  globalMethodology?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  methodology?: Prisma.MethodologyUncheckedUpdateManyWithoutProjectNestedInput
+  members?: Prisma.projectMemberUncheckedUpdateManyWithoutProjectNestedInput
+  boards?: Prisma.BoardUncheckedUpdateManyWithoutProjectNestedInput
   chatRooms?: Prisma.ChatRoomUncheckedUpdateManyWithoutProjectNestedInput
   files?: Prisma.FilesUncheckedUpdateManyWithoutProjectNestedInput
 }
@@ -1216,6 +1370,7 @@ export type projectCreateWithoutFilesInput = {
   members?: Prisma.projectMemberCreateNestedManyWithoutProjectInput
   boards?: Prisma.BoardCreateNestedManyWithoutProjectInput
   chatRooms?: Prisma.ChatRoomCreateNestedManyWithoutProjectInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutProjectInput
 }
 
 export type projectUncheckedCreateWithoutFilesInput = {
@@ -1239,6 +1394,7 @@ export type projectUncheckedCreateWithoutFilesInput = {
   members?: Prisma.projectMemberUncheckedCreateNestedManyWithoutProjectInput
   boards?: Prisma.BoardUncheckedCreateNestedManyWithoutProjectInput
   chatRooms?: Prisma.ChatRoomUncheckedCreateNestedManyWithoutProjectInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type projectCreateOrConnectWithoutFilesInput = {
@@ -1278,6 +1434,7 @@ export type projectUpdateWithoutFilesInput = {
   members?: Prisma.projectMemberUpdateManyWithoutProjectNestedInput
   boards?: Prisma.BoardUpdateManyWithoutProjectNestedInput
   chatRooms?: Prisma.ChatRoomUpdateManyWithoutProjectNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutProjectNestedInput
 }
 
 export type projectUncheckedUpdateWithoutFilesInput = {
@@ -1301,6 +1458,7 @@ export type projectUncheckedUpdateWithoutFilesInput = {
   members?: Prisma.projectMemberUncheckedUpdateManyWithoutProjectNestedInput
   boards?: Prisma.BoardUncheckedUpdateManyWithoutProjectNestedInput
   chatRooms?: Prisma.ChatRoomUncheckedUpdateManyWithoutProjectNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type projectCreateWithoutChatRoomsInput = {
@@ -1324,6 +1482,7 @@ export type projectCreateWithoutChatRoomsInput = {
   members?: Prisma.projectMemberCreateNestedManyWithoutProjectInput
   boards?: Prisma.BoardCreateNestedManyWithoutProjectInput
   files?: Prisma.FilesCreateNestedManyWithoutProjectInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutProjectInput
 }
 
 export type projectUncheckedCreateWithoutChatRoomsInput = {
@@ -1347,6 +1506,7 @@ export type projectUncheckedCreateWithoutChatRoomsInput = {
   members?: Prisma.projectMemberUncheckedCreateNestedManyWithoutProjectInput
   boards?: Prisma.BoardUncheckedCreateNestedManyWithoutProjectInput
   files?: Prisma.FilesUncheckedCreateNestedManyWithoutProjectInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type projectCreateOrConnectWithoutChatRoomsInput = {
@@ -1386,6 +1546,7 @@ export type projectUpdateWithoutChatRoomsInput = {
   members?: Prisma.projectMemberUpdateManyWithoutProjectNestedInput
   boards?: Prisma.BoardUpdateManyWithoutProjectNestedInput
   files?: Prisma.FilesUpdateManyWithoutProjectNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutProjectNestedInput
 }
 
 export type projectUncheckedUpdateWithoutChatRoomsInput = {
@@ -1409,6 +1570,7 @@ export type projectUncheckedUpdateWithoutChatRoomsInput = {
   members?: Prisma.projectMemberUncheckedUpdateManyWithoutProjectNestedInput
   boards?: Prisma.BoardUncheckedUpdateManyWithoutProjectNestedInput
   files?: Prisma.FilesUncheckedUpdateManyWithoutProjectNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type projectCreateManyOwnerInput = {
@@ -1450,6 +1612,7 @@ export type projectUpdateWithoutOwnerInput = {
   boards?: Prisma.BoardUpdateManyWithoutProjectNestedInput
   chatRooms?: Prisma.ChatRoomUpdateManyWithoutProjectNestedInput
   files?: Prisma.FilesUpdateManyWithoutProjectNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutProjectNestedInput
 }
 
 export type projectUncheckedUpdateWithoutOwnerInput = {
@@ -1473,6 +1636,7 @@ export type projectUncheckedUpdateWithoutOwnerInput = {
   boards?: Prisma.BoardUncheckedUpdateManyWithoutProjectNestedInput
   chatRooms?: Prisma.ChatRoomUncheckedUpdateManyWithoutProjectNestedInput
   files?: Prisma.FilesUncheckedUpdateManyWithoutProjectNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type projectUncheckedUpdateManyWithoutOwnerInput = {
@@ -1504,6 +1668,7 @@ export type ProjectCountOutputType = {
   boards: number
   chatRooms: number
   files: number
+  tasks: number
 }
 
 export type ProjectCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1512,6 +1677,7 @@ export type ProjectCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   boards?: boolean | ProjectCountOutputTypeCountBoardsArgs
   chatRooms?: boolean | ProjectCountOutputTypeCountChatRoomsArgs
   files?: boolean | ProjectCountOutputTypeCountFilesArgs
+  tasks?: boolean | ProjectCountOutputTypeCountTasksArgs
 }
 
 /**
@@ -1559,6 +1725,13 @@ export type ProjectCountOutputTypeCountFilesArgs<ExtArgs extends runtime.Types.E
   where?: Prisma.FilesWhereInput
 }
 
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeCountTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TaskWhereInput
+}
+
 
 export type projectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1583,6 +1756,7 @@ export type projectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   boards?: boolean | Prisma.project$boardsArgs<ExtArgs>
   chatRooms?: boolean | Prisma.project$chatRoomsArgs<ExtArgs>
   files?: boolean | Prisma.project$filesArgs<ExtArgs>
+  tasks?: boolean | Prisma.project$tasksArgs<ExtArgs>
   _count?: boolean | Prisma.ProjectCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["project"]>
 
@@ -1653,6 +1827,7 @@ export type projectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   boards?: boolean | Prisma.project$boardsArgs<ExtArgs>
   chatRooms?: boolean | Prisma.project$chatRoomsArgs<ExtArgs>
   files?: boolean | Prisma.project$filesArgs<ExtArgs>
+  tasks?: boolean | Prisma.project$tasksArgs<ExtArgs>
   _count?: boolean | Prisma.ProjectCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type projectIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1671,6 +1846,7 @@ export type $projectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     boards: Prisma.$BoardPayload<ExtArgs>[]
     chatRooms: Prisma.$ChatRoomPayload<ExtArgs>[]
     files: Prisma.$FilesPayload<ExtArgs>[]
+    tasks: Prisma.$TaskPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: bigint
@@ -2089,6 +2265,7 @@ export interface Prisma__projectClient<T, Null = never, ExtArgs extends runtime.
   boards<T extends Prisma.project$boardsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.project$boardsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BoardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   chatRooms<T extends Prisma.project$chatRoomsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.project$chatRoomsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ChatRoomPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   files<T extends Prisma.project$filesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.project$filesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FilesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  tasks<T extends Prisma.project$tasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.project$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2671,6 +2848,30 @@ export type project$filesArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.FilesScalarFieldEnum | Prisma.FilesScalarFieldEnum[]
+}
+
+/**
+ * project.tasks
+ */
+export type project$tasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Task
+   */
+  select?: Prisma.TaskSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Task
+   */
+  omit?: Prisma.TaskOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TaskInclude<ExtArgs> | null
+  where?: Prisma.TaskWhereInput
+  orderBy?: Prisma.TaskOrderByWithRelationInput | Prisma.TaskOrderByWithRelationInput[]
+  cursor?: Prisma.TaskWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TaskScalarFieldEnum | Prisma.TaskScalarFieldEnum[]
 }
 
 /**

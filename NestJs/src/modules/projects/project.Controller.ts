@@ -20,6 +20,11 @@ export class ProjectController {
     return this.projectService.findByUuid(uuid);
   }
 
+  @Get('/yourworkspace')
+  async yourWorkspace(@UserId() userId: bigint) {
+    return this.projectService.findYourWorkspace(userId);
+  }
+
   @Post('/acceptinvite')
   async acceptAction(
     @UserId() userId: bigint,

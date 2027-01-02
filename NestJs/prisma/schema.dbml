@@ -294,11 +294,24 @@ Table task {
   cycle_id bigint
   workflow_stage_id bigint
   board_id bigint [not null]
+  project_id bigint
   indexes {
     (board_id, position)
     creator_id
     cycle_id
     workflow_stage_id
+    project_id
+  }
+}
+
+Table quickaccess {
+  id bigint [pk, increment]
+  user_id bigint [not null]
+  type varchar(50) [not null]
+  data json [not null]
+
+  indexes {
+    user_id
   }
 }
 

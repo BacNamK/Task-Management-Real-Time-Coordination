@@ -63,6 +63,25 @@ export class ProjectRepository {
     });
   }
 
+  async findYourWorkspace(userId: bigint) {
+    return prisma.project.findFirst({
+      where: {
+        ownerId: userId,
+        isSpecial: true,
+        isDelete: false,
+      },
+      orderBy: { createdAt: 'desc' },
+      select: {
+        uuid: true,
+        name: true,
+        createdAt: true,
+        description: true,
+        owner: { select: { name: true, avatar: true } },
+        _count: { select: { members: true, boards: true } },
+      },
+    });
+  }
+
   async findIdByUuid(projectUuid: string) {
     return prisma.project.findUnique({
       where: { uuid: projectUuid },

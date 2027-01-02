@@ -103,6 +103,11 @@ export type WorkflowStage = Prisma.WorkflowStageModel
  */
 export type Task = Prisma.TaskModel
 /**
+ * Model QuickAccess
+ * 
+ */
+export type QuickAccess = Prisma.QuickAccessModel
+/**
  * Model TaskContent
  * 
  */

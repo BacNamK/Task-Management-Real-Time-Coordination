@@ -79,6 +79,14 @@ export class ProjectService {
     });
   }
 
+  async findYourWorkspace(userId: bigint) {
+    const project = await this.projectRepository.findYourWorkspace(userId);
+
+    if (!project) return null;
+
+    return serializeBigInt(project);
+  }
+
   async verify(userId: string, projectUuid: string) {
     return this.projectRepository.findInvitationPreview(userId, projectUuid);
   }

@@ -36,6 +36,7 @@ export type TaskAvgAggregateOutputType = {
   cycleId: number | null
   workflowStageId: number | null
   boardId: number | null
+  projectId: number | null
 }
 
 export type TaskSumAggregateOutputType = {
@@ -48,6 +49,7 @@ export type TaskSumAggregateOutputType = {
   cycleId: bigint | null
   workflowStageId: bigint | null
   boardId: bigint | null
+  projectId: bigint | null
 }
 
 export type TaskMinAggregateOutputType = {
@@ -69,6 +71,7 @@ export type TaskMinAggregateOutputType = {
   cycleId: bigint | null
   workflowStageId: bigint | null
   boardId: bigint | null
+  projectId: bigint | null
 }
 
 export type TaskMaxAggregateOutputType = {
@@ -90,6 +93,7 @@ export type TaskMaxAggregateOutputType = {
   cycleId: bigint | null
   workflowStageId: bigint | null
   boardId: bigint | null
+  projectId: bigint | null
 }
 
 export type TaskCountAggregateOutputType = {
@@ -111,6 +115,7 @@ export type TaskCountAggregateOutputType = {
   cycleId: number
   workflowStageId: number
   boardId: number
+  projectId: number
   _all: number
 }
 
@@ -125,6 +130,7 @@ export type TaskAvgAggregateInputType = {
   cycleId?: true
   workflowStageId?: true
   boardId?: true
+  projectId?: true
 }
 
 export type TaskSumAggregateInputType = {
@@ -137,6 +143,7 @@ export type TaskSumAggregateInputType = {
   cycleId?: true
   workflowStageId?: true
   boardId?: true
+  projectId?: true
 }
 
 export type TaskMinAggregateInputType = {
@@ -158,6 +165,7 @@ export type TaskMinAggregateInputType = {
   cycleId?: true
   workflowStageId?: true
   boardId?: true
+  projectId?: true
 }
 
 export type TaskMaxAggregateInputType = {
@@ -179,6 +187,7 @@ export type TaskMaxAggregateInputType = {
   cycleId?: true
   workflowStageId?: true
   boardId?: true
+  projectId?: true
 }
 
 export type TaskCountAggregateInputType = {
@@ -200,6 +209,7 @@ export type TaskCountAggregateInputType = {
   cycleId?: true
   workflowStageId?: true
   boardId?: true
+  projectId?: true
   _all?: true
 }
 
@@ -308,6 +318,7 @@ export type TaskGroupByOutputType = {
   cycleId: bigint | null
   workflowStageId: bigint | null
   boardId: bigint
+  projectId: bigint | null
   _count: TaskCountAggregateOutputType | null
   _avg: TaskAvgAggregateOutputType | null
   _sum: TaskSumAggregateOutputType | null
@@ -352,6 +363,7 @@ export type TaskWhereInput = {
   cycleId?: Prisma.BigIntNullableFilter<"Task"> | bigint | number | null
   workflowStageId?: Prisma.BigIntNullableFilter<"Task"> | bigint | number | null
   boardId?: Prisma.BigIntFilter<"Task"> | bigint | number
+  projectId?: Prisma.BigIntNullableFilter<"Task"> | bigint | number | null
   assigneeds?: Prisma.AssigneedsListRelationFilter
   members?: Prisma.TaskMemberListRelationFilter
   comments?: Prisma.CommentsListRelationFilter
@@ -362,6 +374,7 @@ export type TaskWhereInput = {
   cycle?: Prisma.XOR<Prisma.CycleNullableScalarRelationFilter, Prisma.CycleWhereInput> | null
   workflowStage?: Prisma.XOR<Prisma.WorkflowStageNullableScalarRelationFilter, Prisma.WorkflowStageWhereInput> | null
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  project?: Prisma.XOR<Prisma.ProjectNullableScalarRelationFilter, Prisma.projectWhereInput> | null
 }
 
 export type TaskOrderByWithRelationInput = {
@@ -383,6 +396,7 @@ export type TaskOrderByWithRelationInput = {
   cycleId?: Prisma.SortOrderInput | Prisma.SortOrder
   workflowStageId?: Prisma.SortOrderInput | Prisma.SortOrder
   boardId?: Prisma.SortOrder
+  projectId?: Prisma.SortOrderInput | Prisma.SortOrder
   assigneeds?: Prisma.AssigneedsOrderByRelationAggregateInput
   members?: Prisma.TaskMemberOrderByRelationAggregateInput
   comments?: Prisma.CommentsOrderByRelationAggregateInput
@@ -393,6 +407,7 @@ export type TaskOrderByWithRelationInput = {
   cycle?: Prisma.CycleOrderByWithRelationInput
   workflowStage?: Prisma.WorkflowStageOrderByWithRelationInput
   user?: Prisma.UserOrderByWithRelationInput
+  project?: Prisma.projectOrderByWithRelationInput
 }
 
 export type TaskWhereUniqueInput = Prisma.AtLeast<{
@@ -417,6 +432,7 @@ export type TaskWhereUniqueInput = Prisma.AtLeast<{
   cycleId?: Prisma.BigIntNullableFilter<"Task"> | bigint | number | null
   workflowStageId?: Prisma.BigIntNullableFilter<"Task"> | bigint | number | null
   boardId?: Prisma.BigIntFilter<"Task"> | bigint | number
+  projectId?: Prisma.BigIntNullableFilter<"Task"> | bigint | number | null
   assigneeds?: Prisma.AssigneedsListRelationFilter
   members?: Prisma.TaskMemberListRelationFilter
   comments?: Prisma.CommentsListRelationFilter
@@ -427,6 +443,7 @@ export type TaskWhereUniqueInput = Prisma.AtLeast<{
   cycle?: Prisma.XOR<Prisma.CycleNullableScalarRelationFilter, Prisma.CycleWhereInput> | null
   workflowStage?: Prisma.XOR<Prisma.WorkflowStageNullableScalarRelationFilter, Prisma.WorkflowStageWhereInput> | null
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  project?: Prisma.XOR<Prisma.ProjectNullableScalarRelationFilter, Prisma.projectWhereInput> | null
 }, "id" | "uuid">
 
 export type TaskOrderByWithAggregationInput = {
@@ -448,6 +465,7 @@ export type TaskOrderByWithAggregationInput = {
   cycleId?: Prisma.SortOrderInput | Prisma.SortOrder
   workflowStageId?: Prisma.SortOrderInput | Prisma.SortOrder
   boardId?: Prisma.SortOrder
+  projectId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.TaskCountOrderByAggregateInput
   _avg?: Prisma.TaskAvgOrderByAggregateInput
   _max?: Prisma.TaskMaxOrderByAggregateInput
@@ -477,6 +495,7 @@ export type TaskScalarWhereWithAggregatesInput = {
   cycleId?: Prisma.BigIntNullableWithAggregatesFilter<"Task"> | bigint | number | null
   workflowStageId?: Prisma.BigIntNullableWithAggregatesFilter<"Task"> | bigint | number | null
   boardId?: Prisma.BigIntWithAggregatesFilter<"Task"> | bigint | number
+  projectId?: Prisma.BigIntNullableWithAggregatesFilter<"Task"> | bigint | number | null
 }
 
 export type TaskCreateInput = {
@@ -503,6 +522,7 @@ export type TaskCreateInput = {
   cycle?: Prisma.CycleCreateNestedOneWithoutTasksInput
   workflowStage?: Prisma.WorkflowStageCreateNestedOneWithoutTasksInput
   user?: Prisma.UserCreateNestedOneWithoutTaskInput
+  project?: Prisma.projectCreateNestedOneWithoutTasksInput
 }
 
 export type TaskUncheckedCreateInput = {
@@ -524,6 +544,7 @@ export type TaskUncheckedCreateInput = {
   cycleId?: bigint | number | null
   workflowStageId?: bigint | number | null
   boardId: bigint | number
+  projectId?: bigint | number | null
   assigneeds?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutTaskInput
   members?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutTaskInput
@@ -555,6 +576,7 @@ export type TaskUpdateInput = {
   cycle?: Prisma.CycleUpdateOneWithoutTasksNestedInput
   workflowStage?: Prisma.WorkflowStageUpdateOneWithoutTasksNestedInput
   user?: Prisma.UserUpdateOneWithoutTaskNestedInput
+  project?: Prisma.projectUpdateOneWithoutTasksNestedInput
 }
 
 export type TaskUncheckedUpdateInput = {
@@ -576,6 +598,7 @@ export type TaskUncheckedUpdateInput = {
   cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   workflowStageId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  projectId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   assigneeds?: Prisma.AssigneedsUncheckedUpdateManyWithoutTaskNestedInput
   members?: Prisma.TaskMemberUncheckedUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutTaskNestedInput
@@ -602,6 +625,7 @@ export type TaskCreateManyInput = {
   cycleId?: bigint | number | null
   workflowStageId?: bigint | number | null
   boardId: bigint | number
+  projectId?: bigint | number | null
 }
 
 export type TaskUpdateManyMutationInput = {
@@ -639,6 +663,7 @@ export type TaskUncheckedUpdateManyInput = {
   cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   workflowStageId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  projectId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
 }
 
 export type TaskListRelationFilter = {
@@ -670,6 +695,7 @@ export type TaskCountOrderByAggregateInput = {
   cycleId?: Prisma.SortOrder
   workflowStageId?: Prisma.SortOrder
   boardId?: Prisma.SortOrder
+  projectId?: Prisma.SortOrder
 }
 
 export type TaskAvgOrderByAggregateInput = {
@@ -682,6 +708,7 @@ export type TaskAvgOrderByAggregateInput = {
   cycleId?: Prisma.SortOrder
   workflowStageId?: Prisma.SortOrder
   boardId?: Prisma.SortOrder
+  projectId?: Prisma.SortOrder
 }
 
 export type TaskMaxOrderByAggregateInput = {
@@ -703,6 +730,7 @@ export type TaskMaxOrderByAggregateInput = {
   cycleId?: Prisma.SortOrder
   workflowStageId?: Prisma.SortOrder
   boardId?: Prisma.SortOrder
+  projectId?: Prisma.SortOrder
 }
 
 export type TaskMinOrderByAggregateInput = {
@@ -724,6 +752,7 @@ export type TaskMinOrderByAggregateInput = {
   cycleId?: Prisma.SortOrder
   workflowStageId?: Prisma.SortOrder
   boardId?: Prisma.SortOrder
+  projectId?: Prisma.SortOrder
 }
 
 export type TaskSumOrderByAggregateInput = {
@@ -736,6 +765,7 @@ export type TaskSumOrderByAggregateInput = {
   cycleId?: Prisma.SortOrder
   workflowStageId?: Prisma.SortOrder
   boardId?: Prisma.SortOrder
+  projectId?: Prisma.SortOrder
 }
 
 export type TaskScalarRelationFilter = {
@@ -824,6 +854,48 @@ export type TaskUncheckedUpdateManyWithoutUserNestedInput = {
   connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
   update?: Prisma.TaskUpdateWithWhereUniqueWithoutUserInput | Prisma.TaskUpdateWithWhereUniqueWithoutUserInput[]
   updateMany?: Prisma.TaskUpdateManyWithWhereWithoutUserInput | Prisma.TaskUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.TaskScalarWhereInput | Prisma.TaskScalarWhereInput[]
+}
+
+export type TaskCreateNestedManyWithoutProjectInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutProjectInput, Prisma.TaskUncheckedCreateWithoutProjectInput> | Prisma.TaskCreateWithoutProjectInput[] | Prisma.TaskUncheckedCreateWithoutProjectInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutProjectInput | Prisma.TaskCreateOrConnectWithoutProjectInput[]
+  createMany?: Prisma.TaskCreateManyProjectInputEnvelope
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+}
+
+export type TaskUncheckedCreateNestedManyWithoutProjectInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutProjectInput, Prisma.TaskUncheckedCreateWithoutProjectInput> | Prisma.TaskCreateWithoutProjectInput[] | Prisma.TaskUncheckedCreateWithoutProjectInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutProjectInput | Prisma.TaskCreateOrConnectWithoutProjectInput[]
+  createMany?: Prisma.TaskCreateManyProjectInputEnvelope
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+}
+
+export type TaskUpdateManyWithoutProjectNestedInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutProjectInput, Prisma.TaskUncheckedCreateWithoutProjectInput> | Prisma.TaskCreateWithoutProjectInput[] | Prisma.TaskUncheckedCreateWithoutProjectInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutProjectInput | Prisma.TaskCreateOrConnectWithoutProjectInput[]
+  upsert?: Prisma.TaskUpsertWithWhereUniqueWithoutProjectInput | Prisma.TaskUpsertWithWhereUniqueWithoutProjectInput[]
+  createMany?: Prisma.TaskCreateManyProjectInputEnvelope
+  set?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  disconnect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  delete?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  update?: Prisma.TaskUpdateWithWhereUniqueWithoutProjectInput | Prisma.TaskUpdateWithWhereUniqueWithoutProjectInput[]
+  updateMany?: Prisma.TaskUpdateManyWithWhereWithoutProjectInput | Prisma.TaskUpdateManyWithWhereWithoutProjectInput[]
+  deleteMany?: Prisma.TaskScalarWhereInput | Prisma.TaskScalarWhereInput[]
+}
+
+export type TaskUncheckedUpdateManyWithoutProjectNestedInput = {
+  create?: Prisma.XOR<Prisma.TaskCreateWithoutProjectInput, Prisma.TaskUncheckedCreateWithoutProjectInput> | Prisma.TaskCreateWithoutProjectInput[] | Prisma.TaskUncheckedCreateWithoutProjectInput[]
+  connectOrCreate?: Prisma.TaskCreateOrConnectWithoutProjectInput | Prisma.TaskCreateOrConnectWithoutProjectInput[]
+  upsert?: Prisma.TaskUpsertWithWhereUniqueWithoutProjectInput | Prisma.TaskUpsertWithWhereUniqueWithoutProjectInput[]
+  createMany?: Prisma.TaskCreateManyProjectInputEnvelope
+  set?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  disconnect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  delete?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  connect?: Prisma.TaskWhereUniqueInput | Prisma.TaskWhereUniqueInput[]
+  update?: Prisma.TaskUpdateWithWhereUniqueWithoutProjectInput | Prisma.TaskUpdateWithWhereUniqueWithoutProjectInput[]
+  updateMany?: Prisma.TaskUpdateManyWithWhereWithoutProjectInput | Prisma.TaskUpdateManyWithWhereWithoutProjectInput[]
   deleteMany?: Prisma.TaskScalarWhereInput | Prisma.TaskScalarWhereInput[]
 }
 
@@ -1054,6 +1126,7 @@ export type TaskCreateWithoutCreatorInput = {
   cycle?: Prisma.CycleCreateNestedOneWithoutTasksInput
   workflowStage?: Prisma.WorkflowStageCreateNestedOneWithoutTasksInput
   user?: Prisma.UserCreateNestedOneWithoutTaskInput
+  project?: Prisma.projectCreateNestedOneWithoutTasksInput
 }
 
 export type TaskUncheckedCreateWithoutCreatorInput = {
@@ -1074,6 +1147,7 @@ export type TaskUncheckedCreateWithoutCreatorInput = {
   cycleId?: bigint | number | null
   workflowStageId?: bigint | number | null
   boardId: bigint | number
+  projectId?: bigint | number | null
   assigneeds?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutTaskInput
   members?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutTaskInput
@@ -1114,6 +1188,7 @@ export type TaskCreateWithoutUserInput = {
   creator: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
   cycle?: Prisma.CycleCreateNestedOneWithoutTasksInput
   workflowStage?: Prisma.WorkflowStageCreateNestedOneWithoutTasksInput
+  project?: Prisma.projectCreateNestedOneWithoutTasksInput
 }
 
 export type TaskUncheckedCreateWithoutUserInput = {
@@ -1134,6 +1209,7 @@ export type TaskUncheckedCreateWithoutUserInput = {
   cycleId?: bigint | number | null
   workflowStageId?: bigint | number | null
   boardId: bigint | number
+  projectId?: bigint | number | null
   assigneeds?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutTaskInput
   members?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutTaskInput
@@ -1189,6 +1265,7 @@ export type TaskScalarWhereInput = {
   cycleId?: Prisma.BigIntNullableFilter<"Task"> | bigint | number | null
   workflowStageId?: Prisma.BigIntNullableFilter<"Task"> | bigint | number | null
   boardId?: Prisma.BigIntFilter<"Task"> | bigint | number
+  projectId?: Prisma.BigIntNullableFilter<"Task"> | bigint | number | null
 }
 
 export type TaskUpsertWithWhereUniqueWithoutUserInput = {
@@ -1205,6 +1282,84 @@ export type TaskUpdateWithWhereUniqueWithoutUserInput = {
 export type TaskUpdateManyWithWhereWithoutUserInput = {
   where: Prisma.TaskScalarWhereInput
   data: Prisma.XOR<Prisma.TaskUpdateManyMutationInput, Prisma.TaskUncheckedUpdateManyWithoutUserInput>
+}
+
+export type TaskCreateWithoutProjectInput = {
+  id?: bigint | number
+  uuid?: string
+  title: string
+  position: number
+  description?: string | null
+  estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: string | null
+  acceptanceCriteria?: string | null
+  isDelete?: boolean
+  priority?: number
+  createdAt?: Date | string
+  dueDate?: Date | string | null
+  updatedAt?: Date | string
+  assigneeds?: Prisma.AssigneedsCreateNestedManyWithoutTaskInput
+  members?: Prisma.TaskMemberCreateNestedManyWithoutTaskInput
+  comments?: Prisma.CommentsCreateNestedManyWithoutTaskInput
+  tags?: Prisma.TaskTagCreateNestedManyWithoutTaskInput
+  contents?: Prisma.TaskContentCreateNestedManyWithoutTaskInput
+  board: Prisma.BoardCreateNestedOneWithoutTasksInput
+  creator: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
+  cycle?: Prisma.CycleCreateNestedOneWithoutTasksInput
+  workflowStage?: Prisma.WorkflowStageCreateNestedOneWithoutTasksInput
+  user?: Prisma.UserCreateNestedOneWithoutTaskInput
+}
+
+export type TaskUncheckedCreateWithoutProjectInput = {
+  id?: bigint | number
+  uuid?: string
+  title: string
+  position: number
+  description?: string | null
+  estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: string | null
+  acceptanceCriteria?: string | null
+  isDelete?: boolean
+  priority?: number
+  censorId?: bigint | number | null
+  createdAt?: Date | string
+  dueDate?: Date | string | null
+  updatedAt?: Date | string
+  creatorId: bigint | number
+  cycleId?: bigint | number | null
+  workflowStageId?: bigint | number | null
+  boardId: bigint | number
+  assigneeds?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutTaskInput
+  members?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutTaskInput
+  comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutTaskInput
+  tags?: Prisma.TaskTagUncheckedCreateNestedManyWithoutTaskInput
+  contents?: Prisma.TaskContentUncheckedCreateNestedManyWithoutTaskInput
+}
+
+export type TaskCreateOrConnectWithoutProjectInput = {
+  where: Prisma.TaskWhereUniqueInput
+  create: Prisma.XOR<Prisma.TaskCreateWithoutProjectInput, Prisma.TaskUncheckedCreateWithoutProjectInput>
+}
+
+export type TaskCreateManyProjectInputEnvelope = {
+  data: Prisma.TaskCreateManyProjectInput | Prisma.TaskCreateManyProjectInput[]
+  skipDuplicates?: boolean
+}
+
+export type TaskUpsertWithWhereUniqueWithoutProjectInput = {
+  where: Prisma.TaskWhereUniqueInput
+  update: Prisma.XOR<Prisma.TaskUpdateWithoutProjectInput, Prisma.TaskUncheckedUpdateWithoutProjectInput>
+  create: Prisma.XOR<Prisma.TaskCreateWithoutProjectInput, Prisma.TaskUncheckedCreateWithoutProjectInput>
+}
+
+export type TaskUpdateWithWhereUniqueWithoutProjectInput = {
+  where: Prisma.TaskWhereUniqueInput
+  data: Prisma.XOR<Prisma.TaskUpdateWithoutProjectInput, Prisma.TaskUncheckedUpdateWithoutProjectInput>
+}
+
+export type TaskUpdateManyWithWhereWithoutProjectInput = {
+  where: Prisma.TaskScalarWhereInput
+  data: Prisma.XOR<Prisma.TaskUpdateManyMutationInput, Prisma.TaskUncheckedUpdateManyWithoutProjectInput>
 }
 
 export type TaskCreateWithoutBoardInput = {
@@ -1230,6 +1385,7 @@ export type TaskCreateWithoutBoardInput = {
   cycle?: Prisma.CycleCreateNestedOneWithoutTasksInput
   workflowStage?: Prisma.WorkflowStageCreateNestedOneWithoutTasksInput
   user?: Prisma.UserCreateNestedOneWithoutTaskInput
+  project?: Prisma.projectCreateNestedOneWithoutTasksInput
 }
 
 export type TaskUncheckedCreateWithoutBoardInput = {
@@ -1250,6 +1406,7 @@ export type TaskUncheckedCreateWithoutBoardInput = {
   creatorId: bigint | number
   cycleId?: bigint | number | null
   workflowStageId?: bigint | number | null
+  projectId?: bigint | number | null
   assigneeds?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutTaskInput
   members?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutTaskInput
@@ -1306,6 +1463,7 @@ export type TaskCreateWithoutCycleInput = {
   creator: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
   workflowStage?: Prisma.WorkflowStageCreateNestedOneWithoutTasksInput
   user?: Prisma.UserCreateNestedOneWithoutTaskInput
+  project?: Prisma.projectCreateNestedOneWithoutTasksInput
 }
 
 export type TaskUncheckedCreateWithoutCycleInput = {
@@ -1326,6 +1484,7 @@ export type TaskUncheckedCreateWithoutCycleInput = {
   creatorId: bigint | number
   workflowStageId?: bigint | number | null
   boardId: bigint | number
+  projectId?: bigint | number | null
   assigneeds?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutTaskInput
   members?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutTaskInput
@@ -1382,6 +1541,7 @@ export type TaskCreateWithoutWorkflowStageInput = {
   creator: Prisma.UserCreateNestedOneWithoutCreatedTasksInput
   cycle?: Prisma.CycleCreateNestedOneWithoutTasksInput
   user?: Prisma.UserCreateNestedOneWithoutTaskInput
+  project?: Prisma.projectCreateNestedOneWithoutTasksInput
 }
 
 export type TaskUncheckedCreateWithoutWorkflowStageInput = {
@@ -1402,6 +1562,7 @@ export type TaskUncheckedCreateWithoutWorkflowStageInput = {
   creatorId: bigint | number
   cycleId?: bigint | number | null
   boardId: bigint | number
+  projectId?: bigint | number | null
   assigneeds?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutTaskInput
   members?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutTaskInput
@@ -1458,6 +1619,7 @@ export type TaskCreateWithoutContentsInput = {
   cycle?: Prisma.CycleCreateNestedOneWithoutTasksInput
   workflowStage?: Prisma.WorkflowStageCreateNestedOneWithoutTasksInput
   user?: Prisma.UserCreateNestedOneWithoutTaskInput
+  project?: Prisma.projectCreateNestedOneWithoutTasksInput
 }
 
 export type TaskUncheckedCreateWithoutContentsInput = {
@@ -1479,6 +1641,7 @@ export type TaskUncheckedCreateWithoutContentsInput = {
   cycleId?: bigint | number | null
   workflowStageId?: bigint | number | null
   boardId: bigint | number
+  projectId?: bigint | number | null
   assigneeds?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutTaskInput
   members?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutTaskInput
@@ -1524,6 +1687,7 @@ export type TaskUpdateWithoutContentsInput = {
   cycle?: Prisma.CycleUpdateOneWithoutTasksNestedInput
   workflowStage?: Prisma.WorkflowStageUpdateOneWithoutTasksNestedInput
   user?: Prisma.UserUpdateOneWithoutTaskNestedInput
+  project?: Prisma.projectUpdateOneWithoutTasksNestedInput
 }
 
 export type TaskUncheckedUpdateWithoutContentsInput = {
@@ -1545,6 +1709,7 @@ export type TaskUncheckedUpdateWithoutContentsInput = {
   cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   workflowStageId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  projectId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   assigneeds?: Prisma.AssigneedsUncheckedUpdateManyWithoutTaskNestedInput
   members?: Prisma.TaskMemberUncheckedUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutTaskNestedInput
@@ -1574,6 +1739,7 @@ export type TaskCreateWithoutMembersInput = {
   cycle?: Prisma.CycleCreateNestedOneWithoutTasksInput
   workflowStage?: Prisma.WorkflowStageCreateNestedOneWithoutTasksInput
   user?: Prisma.UserCreateNestedOneWithoutTaskInput
+  project?: Prisma.projectCreateNestedOneWithoutTasksInput
 }
 
 export type TaskUncheckedCreateWithoutMembersInput = {
@@ -1595,6 +1761,7 @@ export type TaskUncheckedCreateWithoutMembersInput = {
   cycleId?: bigint | number | null
   workflowStageId?: bigint | number | null
   boardId: bigint | number
+  projectId?: bigint | number | null
   assigneeds?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutTaskInput
   tags?: Prisma.TaskTagUncheckedCreateNestedManyWithoutTaskInput
@@ -1640,6 +1807,7 @@ export type TaskUpdateWithoutMembersInput = {
   cycle?: Prisma.CycleUpdateOneWithoutTasksNestedInput
   workflowStage?: Prisma.WorkflowStageUpdateOneWithoutTasksNestedInput
   user?: Prisma.UserUpdateOneWithoutTaskNestedInput
+  project?: Prisma.projectUpdateOneWithoutTasksNestedInput
 }
 
 export type TaskUncheckedUpdateWithoutMembersInput = {
@@ -1661,6 +1829,7 @@ export type TaskUncheckedUpdateWithoutMembersInput = {
   cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   workflowStageId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  projectId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   assigneeds?: Prisma.AssigneedsUncheckedUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutTaskNestedInput
   tags?: Prisma.TaskTagUncheckedUpdateManyWithoutTaskNestedInput
@@ -1690,6 +1859,7 @@ export type TaskCreateWithoutTagsInput = {
   cycle?: Prisma.CycleCreateNestedOneWithoutTasksInput
   workflowStage?: Prisma.WorkflowStageCreateNestedOneWithoutTasksInput
   user?: Prisma.UserCreateNestedOneWithoutTaskInput
+  project?: Prisma.projectCreateNestedOneWithoutTasksInput
 }
 
 export type TaskUncheckedCreateWithoutTagsInput = {
@@ -1711,6 +1881,7 @@ export type TaskUncheckedCreateWithoutTagsInput = {
   cycleId?: bigint | number | null
   workflowStageId?: bigint | number | null
   boardId: bigint | number
+  projectId?: bigint | number | null
   assigneeds?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutTaskInput
   members?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutTaskInput
@@ -1756,6 +1927,7 @@ export type TaskUpdateWithoutTagsInput = {
   cycle?: Prisma.CycleUpdateOneWithoutTasksNestedInput
   workflowStage?: Prisma.WorkflowStageUpdateOneWithoutTasksNestedInput
   user?: Prisma.UserUpdateOneWithoutTaskNestedInput
+  project?: Prisma.projectUpdateOneWithoutTasksNestedInput
 }
 
 export type TaskUncheckedUpdateWithoutTagsInput = {
@@ -1777,6 +1949,7 @@ export type TaskUncheckedUpdateWithoutTagsInput = {
   cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   workflowStageId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  projectId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   assigneeds?: Prisma.AssigneedsUncheckedUpdateManyWithoutTaskNestedInput
   members?: Prisma.TaskMemberUncheckedUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutTaskNestedInput
@@ -1806,6 +1979,7 @@ export type TaskCreateWithoutCommentsInput = {
   cycle?: Prisma.CycleCreateNestedOneWithoutTasksInput
   workflowStage?: Prisma.WorkflowStageCreateNestedOneWithoutTasksInput
   user?: Prisma.UserCreateNestedOneWithoutTaskInput
+  project?: Prisma.projectCreateNestedOneWithoutTasksInput
 }
 
 export type TaskUncheckedCreateWithoutCommentsInput = {
@@ -1827,6 +2001,7 @@ export type TaskUncheckedCreateWithoutCommentsInput = {
   cycleId?: bigint | number | null
   workflowStageId?: bigint | number | null
   boardId: bigint | number
+  projectId?: bigint | number | null
   assigneeds?: Prisma.AssigneedsUncheckedCreateNestedManyWithoutTaskInput
   members?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutTaskInput
   tags?: Prisma.TaskTagUncheckedCreateNestedManyWithoutTaskInput
@@ -1872,6 +2047,7 @@ export type TaskUpdateWithoutCommentsInput = {
   cycle?: Prisma.CycleUpdateOneWithoutTasksNestedInput
   workflowStage?: Prisma.WorkflowStageUpdateOneWithoutTasksNestedInput
   user?: Prisma.UserUpdateOneWithoutTaskNestedInput
+  project?: Prisma.projectUpdateOneWithoutTasksNestedInput
 }
 
 export type TaskUncheckedUpdateWithoutCommentsInput = {
@@ -1893,6 +2069,7 @@ export type TaskUncheckedUpdateWithoutCommentsInput = {
   cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   workflowStageId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  projectId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   assigneeds?: Prisma.AssigneedsUncheckedUpdateManyWithoutTaskNestedInput
   members?: Prisma.TaskMemberUncheckedUpdateManyWithoutTaskNestedInput
   tags?: Prisma.TaskTagUncheckedUpdateManyWithoutTaskNestedInput
@@ -1922,6 +2099,7 @@ export type TaskCreateWithoutAssigneedsInput = {
   cycle?: Prisma.CycleCreateNestedOneWithoutTasksInput
   workflowStage?: Prisma.WorkflowStageCreateNestedOneWithoutTasksInput
   user?: Prisma.UserCreateNestedOneWithoutTaskInput
+  project?: Prisma.projectCreateNestedOneWithoutTasksInput
 }
 
 export type TaskUncheckedCreateWithoutAssigneedsInput = {
@@ -1943,6 +2121,7 @@ export type TaskUncheckedCreateWithoutAssigneedsInput = {
   cycleId?: bigint | number | null
   workflowStageId?: bigint | number | null
   boardId: bigint | number
+  projectId?: bigint | number | null
   members?: Prisma.TaskMemberUncheckedCreateNestedManyWithoutTaskInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutTaskInput
   tags?: Prisma.TaskTagUncheckedCreateNestedManyWithoutTaskInput
@@ -1988,6 +2167,7 @@ export type TaskUpdateWithoutAssigneedsInput = {
   cycle?: Prisma.CycleUpdateOneWithoutTasksNestedInput
   workflowStage?: Prisma.WorkflowStageUpdateOneWithoutTasksNestedInput
   user?: Prisma.UserUpdateOneWithoutTaskNestedInput
+  project?: Prisma.projectUpdateOneWithoutTasksNestedInput
 }
 
 export type TaskUncheckedUpdateWithoutAssigneedsInput = {
@@ -2009,6 +2189,7 @@ export type TaskUncheckedUpdateWithoutAssigneedsInput = {
   cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   workflowStageId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  projectId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   members?: Prisma.TaskMemberUncheckedUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutTaskNestedInput
   tags?: Prisma.TaskTagUncheckedUpdateManyWithoutTaskNestedInput
@@ -2033,6 +2214,7 @@ export type TaskCreateManyCreatorInput = {
   cycleId?: bigint | number | null
   workflowStageId?: bigint | number | null
   boardId: bigint | number
+  projectId?: bigint | number | null
 }
 
 export type TaskCreateManyUserInput = {
@@ -2053,6 +2235,7 @@ export type TaskCreateManyUserInput = {
   cycleId?: bigint | number | null
   workflowStageId?: bigint | number | null
   boardId: bigint | number
+  projectId?: bigint | number | null
 }
 
 export type TaskUpdateWithoutCreatorInput = {
@@ -2078,6 +2261,7 @@ export type TaskUpdateWithoutCreatorInput = {
   cycle?: Prisma.CycleUpdateOneWithoutTasksNestedInput
   workflowStage?: Prisma.WorkflowStageUpdateOneWithoutTasksNestedInput
   user?: Prisma.UserUpdateOneWithoutTaskNestedInput
+  project?: Prisma.projectUpdateOneWithoutTasksNestedInput
 }
 
 export type TaskUncheckedUpdateWithoutCreatorInput = {
@@ -2098,6 +2282,7 @@ export type TaskUncheckedUpdateWithoutCreatorInput = {
   cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   workflowStageId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  projectId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   assigneeds?: Prisma.AssigneedsUncheckedUpdateManyWithoutTaskNestedInput
   members?: Prisma.TaskMemberUncheckedUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutTaskNestedInput
@@ -2123,6 +2308,7 @@ export type TaskUncheckedUpdateManyWithoutCreatorInput = {
   cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   workflowStageId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  projectId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
 }
 
 export type TaskUpdateWithoutUserInput = {
@@ -2148,6 +2334,7 @@ export type TaskUpdateWithoutUserInput = {
   creator?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
   cycle?: Prisma.CycleUpdateOneWithoutTasksNestedInput
   workflowStage?: Prisma.WorkflowStageUpdateOneWithoutTasksNestedInput
+  project?: Prisma.projectUpdateOneWithoutTasksNestedInput
 }
 
 export type TaskUncheckedUpdateWithoutUserInput = {
@@ -2168,6 +2355,7 @@ export type TaskUncheckedUpdateWithoutUserInput = {
   cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   workflowStageId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  projectId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   assigneeds?: Prisma.AssigneedsUncheckedUpdateManyWithoutTaskNestedInput
   members?: Prisma.TaskMemberUncheckedUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutTaskNestedInput
@@ -2186,6 +2374,101 @@ export type TaskUncheckedUpdateManyWithoutUserInput = {
   acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
   priority?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  creatorId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  workflowStageId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  projectId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+}
+
+export type TaskCreateManyProjectInput = {
+  id?: bigint | number
+  uuid?: string
+  title: string
+  position: number
+  description?: string | null
+  estimate?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: string | null
+  acceptanceCriteria?: string | null
+  isDelete?: boolean
+  priority?: number
+  censorId?: bigint | number | null
+  createdAt?: Date | string
+  dueDate?: Date | string | null
+  updatedAt?: Date | string
+  creatorId: bigint | number
+  cycleId?: bigint | number | null
+  workflowStageId?: bigint | number | null
+  boardId: bigint | number
+}
+
+export type TaskUpdateWithoutProjectInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assigneeds?: Prisma.AssigneedsUpdateManyWithoutTaskNestedInput
+  members?: Prisma.TaskMemberUpdateManyWithoutTaskNestedInput
+  comments?: Prisma.CommentsUpdateManyWithoutTaskNestedInput
+  tags?: Prisma.TaskTagUpdateManyWithoutTaskNestedInput
+  contents?: Prisma.TaskContentUpdateManyWithoutTaskNestedInput
+  board?: Prisma.BoardUpdateOneRequiredWithoutTasksNestedInput
+  creator?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
+  cycle?: Prisma.CycleUpdateOneWithoutTasksNestedInput
+  workflowStage?: Prisma.WorkflowStageUpdateOneWithoutTasksNestedInput
+  user?: Prisma.UserUpdateOneWithoutTaskNestedInput
+}
+
+export type TaskUncheckedUpdateWithoutProjectInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
+  censorId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  creatorId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  workflowStageId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  assigneeds?: Prisma.AssigneedsUncheckedUpdateManyWithoutTaskNestedInput
+  members?: Prisma.TaskMemberUncheckedUpdateManyWithoutTaskNestedInput
+  comments?: Prisma.CommentsUncheckedUpdateManyWithoutTaskNestedInput
+  tags?: Prisma.TaskTagUncheckedUpdateManyWithoutTaskNestedInput
+  contents?: Prisma.TaskContentUncheckedUpdateManyWithoutTaskNestedInput
+}
+
+export type TaskUncheckedUpdateManyWithoutProjectInput = {
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estimate?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  estimateUnit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  acceptanceCriteria?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDelete?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  priority?: Prisma.IntFieldUpdateOperationsInput | number
+  censorId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2213,6 +2496,7 @@ export type TaskCreateManyBoardInput = {
   creatorId: bigint | number
   cycleId?: bigint | number | null
   workflowStageId?: bigint | number | null
+  projectId?: bigint | number | null
 }
 
 export type TaskUpdateWithoutBoardInput = {
@@ -2238,6 +2522,7 @@ export type TaskUpdateWithoutBoardInput = {
   cycle?: Prisma.CycleUpdateOneWithoutTasksNestedInput
   workflowStage?: Prisma.WorkflowStageUpdateOneWithoutTasksNestedInput
   user?: Prisma.UserUpdateOneWithoutTaskNestedInput
+  project?: Prisma.projectUpdateOneWithoutTasksNestedInput
 }
 
 export type TaskUncheckedUpdateWithoutBoardInput = {
@@ -2258,6 +2543,7 @@ export type TaskUncheckedUpdateWithoutBoardInput = {
   creatorId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   workflowStageId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  projectId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   assigneeds?: Prisma.AssigneedsUncheckedUpdateManyWithoutTaskNestedInput
   members?: Prisma.TaskMemberUncheckedUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutTaskNestedInput
@@ -2283,6 +2569,7 @@ export type TaskUncheckedUpdateManyWithoutBoardInput = {
   creatorId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   workflowStageId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  projectId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
 }
 
 export type TaskCreateManyCycleInput = {
@@ -2303,6 +2590,7 @@ export type TaskCreateManyCycleInput = {
   creatorId: bigint | number
   workflowStageId?: bigint | number | null
   boardId: bigint | number
+  projectId?: bigint | number | null
 }
 
 export type TaskUpdateWithoutCycleInput = {
@@ -2328,6 +2616,7 @@ export type TaskUpdateWithoutCycleInput = {
   creator?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
   workflowStage?: Prisma.WorkflowStageUpdateOneWithoutTasksNestedInput
   user?: Prisma.UserUpdateOneWithoutTaskNestedInput
+  project?: Prisma.projectUpdateOneWithoutTasksNestedInput
 }
 
 export type TaskUncheckedUpdateWithoutCycleInput = {
@@ -2348,6 +2637,7 @@ export type TaskUncheckedUpdateWithoutCycleInput = {
   creatorId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   workflowStageId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  projectId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   assigneeds?: Prisma.AssigneedsUncheckedUpdateManyWithoutTaskNestedInput
   members?: Prisma.TaskMemberUncheckedUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutTaskNestedInput
@@ -2373,6 +2663,7 @@ export type TaskUncheckedUpdateManyWithoutCycleInput = {
   creatorId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   workflowStageId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  projectId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
 }
 
 export type TaskCreateManyWorkflowStageInput = {
@@ -2393,6 +2684,7 @@ export type TaskCreateManyWorkflowStageInput = {
   creatorId: bigint | number
   cycleId?: bigint | number | null
   boardId: bigint | number
+  projectId?: bigint | number | null
 }
 
 export type TaskUpdateWithoutWorkflowStageInput = {
@@ -2418,6 +2710,7 @@ export type TaskUpdateWithoutWorkflowStageInput = {
   creator?: Prisma.UserUpdateOneRequiredWithoutCreatedTasksNestedInput
   cycle?: Prisma.CycleUpdateOneWithoutTasksNestedInput
   user?: Prisma.UserUpdateOneWithoutTaskNestedInput
+  project?: Prisma.projectUpdateOneWithoutTasksNestedInput
 }
 
 export type TaskUncheckedUpdateWithoutWorkflowStageInput = {
@@ -2438,6 +2731,7 @@ export type TaskUncheckedUpdateWithoutWorkflowStageInput = {
   creatorId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  projectId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   assigneeds?: Prisma.AssigneedsUncheckedUpdateManyWithoutTaskNestedInput
   members?: Prisma.TaskMemberUncheckedUpdateManyWithoutTaskNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutTaskNestedInput
@@ -2463,6 +2757,7 @@ export type TaskUncheckedUpdateManyWithoutWorkflowStageInput = {
   creatorId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   cycleId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   boardId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  projectId?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
 }
 
 
@@ -2551,6 +2846,7 @@ export type TaskSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   cycleId?: boolean
   workflowStageId?: boolean
   boardId?: boolean
+  projectId?: boolean
   assigneeds?: boolean | Prisma.Task$assigneedsArgs<ExtArgs>
   members?: boolean | Prisma.Task$membersArgs<ExtArgs>
   comments?: boolean | Prisma.Task$commentsArgs<ExtArgs>
@@ -2561,6 +2857,7 @@ export type TaskSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   cycle?: boolean | Prisma.Task$cycleArgs<ExtArgs>
   workflowStage?: boolean | Prisma.Task$workflowStageArgs<ExtArgs>
   user?: boolean | Prisma.Task$userArgs<ExtArgs>
+  project?: boolean | Prisma.Task$projectArgs<ExtArgs>
   _count?: boolean | Prisma.TaskCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["task"]>
 
@@ -2583,11 +2880,13 @@ export type TaskSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   cycleId?: boolean
   workflowStageId?: boolean
   boardId?: boolean
+  projectId?: boolean
   board?: boolean | Prisma.BoardDefaultArgs<ExtArgs>
   creator?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   cycle?: boolean | Prisma.Task$cycleArgs<ExtArgs>
   workflowStage?: boolean | Prisma.Task$workflowStageArgs<ExtArgs>
   user?: boolean | Prisma.Task$userArgs<ExtArgs>
+  project?: boolean | Prisma.Task$projectArgs<ExtArgs>
 }, ExtArgs["result"]["task"]>
 
 export type TaskSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -2609,11 +2908,13 @@ export type TaskSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   cycleId?: boolean
   workflowStageId?: boolean
   boardId?: boolean
+  projectId?: boolean
   board?: boolean | Prisma.BoardDefaultArgs<ExtArgs>
   creator?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   cycle?: boolean | Prisma.Task$cycleArgs<ExtArgs>
   workflowStage?: boolean | Prisma.Task$workflowStageArgs<ExtArgs>
   user?: boolean | Prisma.Task$userArgs<ExtArgs>
+  project?: boolean | Prisma.Task$projectArgs<ExtArgs>
 }, ExtArgs["result"]["task"]>
 
 export type TaskSelectScalar = {
@@ -2635,9 +2936,10 @@ export type TaskSelectScalar = {
   cycleId?: boolean
   workflowStageId?: boolean
   boardId?: boolean
+  projectId?: boolean
 }
 
-export type TaskOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "uuid" | "title" | "position" | "description" | "estimate" | "estimateUnit" | "acceptanceCriteria" | "isDelete" | "priority" | "censorId" | "createdAt" | "dueDate" | "updatedAt" | "creatorId" | "cycleId" | "workflowStageId" | "boardId", ExtArgs["result"]["task"]>
+export type TaskOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "uuid" | "title" | "position" | "description" | "estimate" | "estimateUnit" | "acceptanceCriteria" | "isDelete" | "priority" | "censorId" | "createdAt" | "dueDate" | "updatedAt" | "creatorId" | "cycleId" | "workflowStageId" | "boardId" | "projectId", ExtArgs["result"]["task"]>
 export type TaskInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   assigneeds?: boolean | Prisma.Task$assigneedsArgs<ExtArgs>
   members?: boolean | Prisma.Task$membersArgs<ExtArgs>
@@ -2649,6 +2951,7 @@ export type TaskInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   cycle?: boolean | Prisma.Task$cycleArgs<ExtArgs>
   workflowStage?: boolean | Prisma.Task$workflowStageArgs<ExtArgs>
   user?: boolean | Prisma.Task$userArgs<ExtArgs>
+  project?: boolean | Prisma.Task$projectArgs<ExtArgs>
   _count?: boolean | Prisma.TaskCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TaskIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2657,6 +2960,7 @@ export type TaskIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   cycle?: boolean | Prisma.Task$cycleArgs<ExtArgs>
   workflowStage?: boolean | Prisma.Task$workflowStageArgs<ExtArgs>
   user?: boolean | Prisma.Task$userArgs<ExtArgs>
+  project?: boolean | Prisma.Task$projectArgs<ExtArgs>
 }
 export type TaskIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   board?: boolean | Prisma.BoardDefaultArgs<ExtArgs>
@@ -2664,6 +2968,7 @@ export type TaskIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   cycle?: boolean | Prisma.Task$cycleArgs<ExtArgs>
   workflowStage?: boolean | Prisma.Task$workflowStageArgs<ExtArgs>
   user?: boolean | Prisma.Task$userArgs<ExtArgs>
+  project?: boolean | Prisma.Task$projectArgs<ExtArgs>
 }
 
 export type $TaskPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2679,6 +2984,7 @@ export type $TaskPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     cycle: Prisma.$CyclePayload<ExtArgs> | null
     workflowStage: Prisma.$WorkflowStagePayload<ExtArgs> | null
     user: Prisma.$UserPayload<ExtArgs> | null
+    project: Prisma.$projectPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: bigint
@@ -2699,6 +3005,7 @@ export type $TaskPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     cycleId: bigint | null
     workflowStageId: bigint | null
     boardId: bigint
+    projectId: bigint | null
   }, ExtArgs["result"]["task"]>
   composites: {}
 }
@@ -3103,6 +3410,7 @@ export interface Prisma__TaskClient<T, Null = never, ExtArgs extends runtime.Typ
   cycle<T extends Prisma.Task$cycleArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$cycleArgs<ExtArgs>>): Prisma.Prisma__CycleClient<runtime.Types.Result.GetResult<Prisma.$CyclePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   workflowStage<T extends Prisma.Task$workflowStageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$workflowStageArgs<ExtArgs>>): Prisma.Prisma__WorkflowStageClient<runtime.Types.Result.GetResult<Prisma.$WorkflowStagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   user<T extends Prisma.Task$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  project<T extends Prisma.Task$projectArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Task$projectArgs<ExtArgs>>): Prisma.Prisma__projectClient<runtime.Types.Result.GetResult<Prisma.$projectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3150,6 +3458,7 @@ export interface TaskFieldRefs {
   readonly cycleId: Prisma.FieldRef<"Task", 'BigInt'>
   readonly workflowStageId: Prisma.FieldRef<"Task", 'BigInt'>
   readonly boardId: Prisma.FieldRef<"Task", 'BigInt'>
+  readonly projectId: Prisma.FieldRef<"Task", 'BigInt'>
 }
     
 
@@ -3725,6 +4034,25 @@ export type Task$userArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs 
    */
   include?: Prisma.UserInclude<ExtArgs> | null
   where?: Prisma.UserWhereInput
+}
+
+/**
+ * Task.project
+ */
+export type Task$projectArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the project
+   */
+  select?: Prisma.projectSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the project
+   */
+  omit?: Prisma.projectOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.projectInclude<ExtArgs> | null
+  where?: Prisma.projectWhereInput
 }
 
 /**
